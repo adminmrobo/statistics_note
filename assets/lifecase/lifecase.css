@@ -64,3 +64,6 @@ header.cover>img.cv{position:static!important;display:block;width:100%!important
 .lc-dsub{font-size:13.5px;color:#a86f00}.lc-dcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}
 .lc-dcard details{font-size:13.5px}.lc-dcard pre{background:#1f2233;color:#e8ecf7;border-radius:10px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.5}
 @media (max-width:820px){.lc-dgrid{grid-template-columns:1fr}}
+/* GPT 표지(16:9): 잘리지 않게 전체를 보여 줌 */
+header.cover>img.cv{max-width:1040px!important;border-radius:0 0 18px 18px}
+header.lc-mockcover{aspect-ratio:16/9!important;max-width:1040px;margin-left:auto;margin-right:auto}
