@@ -51,3 +51,16 @@ header.cover{aspect-ratio:auto!important;max-height:none!important;min-height:0!
 header.cover::before{display:none}
 header.cover>img.cv{position:static!important;display:block;width:100%!important;height:auto!important;max-width:1600px;margin:0 auto;object-fit:contain!important}
 .hero-side .lc-say>div{background:#fff}
+/* v2: 핵심 개념 애니메이션 · 확률분포 딕셔너리 */
+.lc-no-c{background:#0f8494}
+#concept .lcase{border-color:#bfe3e8;background:linear-gradient(180deg,#f7fdfe,#fff)}
+.lc-dcard{border:1px solid var(--lc-rule);border-radius:18px;background:#fff;padding:16px 18px;margin:0 0 22px;border-left:5px solid #a86f00}
+.lc-dcard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+.lc-dcard h3{margin:0;font-size:19px}.lc-dcard h3 small{font-weight:500;color:var(--lc-muted);font-size:13px;margin-left:4px}
+.lc-dcard code{background:#fff6e5;color:#7a5200;border-radius:6px;padding:1px 8px;font-size:13.5px}
+.lc-dstory{margin:4px 0 10px;color:var(--lc-text)}
+.lc-dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.lc-dtab{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:8px}.lc-dtab th{text-align:left;color:var(--lc-muted);font-weight:600;padding:4px 8px 4px 0;white-space:nowrap;width:1%}.lc-dtab td{padding:4px 0;border-bottom:1px dashed var(--lc-rule)}
+.lc-dsub{font-size:13.5px;color:#a86f00}.lc-dcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}
+.lc-dcard details{font-size:13.5px}.lc-dcard pre{background:#1f2233;color:#e8ecf7;border-radius:10px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.5}
+@media (max-width:820px){.lc-dgrid{grid-template-columns:1fr}}

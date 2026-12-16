@@ -6,3 +6,6 @@
 - `split_ch01.py`: 1장을 1.1~1.4 네 편으로 나누고 강의 그림(`ch01/assets/pdf/`)을 넣는다
 - `cut.py`: 캐릭터 표정 그림(fruitfly-lab-expressions)의 배경을 지운다
 - 차트 엔진: `assets/lifecase/lifeanim.js` (차트 종류: hist, means, ci, bars, line, scatter, curve, walk, box, candle, heat, groups, paired, tree, net)
+- `concepts.py` · `inject_v2.py`: 핵심 개념 애니메이션(#concept — 모집단과 표본, 확률변수, 공분산, 베이즈, 분포 사이의 관계, 1종·2종 오류, 다중검정)과 확률분포 딕셔너리(#dict) 카드를 넣는다. 분포 설명과 관계 설명은 확률분포 딕셔너리(`dictionary_D.json`, `dictionary_EASY.json`)에서 가져왔다
+- 장면형 차트(v2): popsample(모집단→표본→표본분포), bayespop(1만 명 자연 빈도), rvmap(결과→숫자), covrect(편차 곱 넓이), errors(α·β·검정력), multitest(다중검정)
+- `redraw_ch01_figs.py`: 1장 강의 그림 41장을 다시 그린다

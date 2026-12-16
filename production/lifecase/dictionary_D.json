@@ -1,0 +1,852 @@
+[
+ {
+  "id": "bernoulli",
+  "ko": "베르누이",
+  "en": "Bernoulli",
+  "sym": "Bernoulli(p)",
+  "fam": "count",
+  "short": "한 번의 예/아니오",
+  "story": "동전을 한 번 던져 성공이면 1, 실패면 0. 모든 이산 계수 분포의 벽돌입니다.",
+  "sup": "{0, 1}",
+  "f": "P(X=1)=p, P(X=0)=1−p",
+  "mean": "p",
+  "vr": "p(1−p)",
+  "uses": [
+   "클릭·구매·청구 같은 0/1 결과",
+   "로지스틱 회귀의 목표 변수",
+   "A/B 테스트에서 사용자 한 명의 결과",
+   "드롭아웃: 뉴런을 확률 p로 끄는 마스크"
+  ],
+  "py": "X = stats.bernoulli(p=0.3)\nX.pmf([0, 1])                 # [0.7, 0.3]\nX.rvs(size=10, random_state=0)",
+  "links": [
+   "ch03",
+   "claim"
+  ],
+  "sw": {
+   "lab": "p",
+   "vals": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "xr": [
+    0,
+    1
+   ],
+   "disc": true,
+   "fn": "(k,p)=>k===1?p:(k===0?1-p:0)"
+  }
+ },
+ {
+  "id": "binomial",
+  "ko": "이항",
+  "en": "Binomial",
+  "sym": "Bin(n, p)",
+  "fam": "count",
+  "short": "n번 중 성공 횟수",
+  "story": "베르누이를 n번 독립으로 되풀이해 성공 횟수를 셉니다. 포아송과 정규 근사가 모두 여기서 출발합니다.",
+  "sup": "{0, 1, …, n}",
+  "f": "P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ",
+  "mean": "np",
+  "vr": "np(1−p)",
+  "uses": [
+   "로트의 불량품 수",
+   "여론조사 찬성자 수",
+   "전환율 검정(비율 검정)"
+  ],
+  "py": "X = stats.binom(n=10, p=0.3)\nX.pmf(3), X.cdf(3)\nstats.binomtest(k=37, n=100, p=0.3)        # 정확 이항검정\n# 극한: n 크고 p 작으면 포아송과 거의 같음\nstats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)",
+  "links": [
+   "ch03",
+   "poll",
+   "ab"
+  ],
+  "sw": {
+   "lab": "n (p=0.3)",
+   "vals": [
+    5,
+    10,
+    15,
+    20,
+    30,
+    40,
+    50
+   ],
+   "xr": [
+    0,
+    30
+   ],
+   "disc": true,
+   "fn": "(k,n)=>k>n?0:E(lch(n,k)+k*LN(0.3)+(n-k)*LN(0.7))"
+  }
+ },
+ {
+  "id": "geometric",
+  "ko": "기하",
+  "en": "Geometric",
+  "sym": "Geom(p)",
+  "fam": "count",
+  "short": "첫 성공까지 시행 수",
+  "story": "성공할 때까지 몇 번 던져야 하나. 이미 실패한 횟수는 앞날에 영향을 주지 않는 무기억 분포입니다.",
+  "sup": "{1, 2, …}",
+  "f": "P(X=k)=(1−p)ᵏ⁻¹p",
+  "mean": "1/p",
+  "vr": "(1−p)/p²",
+  "uses": [
+   "첫 구매까지 방문 횟수",
+   "네트워크 재전송 횟수",
+   "게임 이탈까지 플레이 판 수"
+  ],
+  "py": "X = stats.geom(p=0.3)          # scipy도 1부터 셈 (시행 수)\nX.pmf(1)                         # 0.3\nX.mean()                         # 1/p = 3.33",
+  "links": [
+   "ch03",
+   "markov"
+  ],
+  "sw": {
+   "lab": "p",
+   "vals": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "xr": [
+    1,
+    15
+   ],
+   "disc": true,
+   "fn": "(k,p)=>k<1?0:Math.pow(1-p,k-1)*p"
+  }
+ },
+ {
+  "id": "negbin",
+  "ko": "음이항",
+  "en": "Negative binomial",
+  "sym": "NB(r, p)",
+  "fam": "count",
+  "short": "r번째 성공까지 실패 수",
+  "story": "기하분포를 r개 더한 것. 실전에서는 분산이 평균보다 큰 건수 자료(과산포)를 다루는 포아송의 대안으로 더 많이 씁니다.",
+  "sup": "{0, 1, 2, …} (실패 수)",
+  "f": "P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ",
+  "mean": "r(1−p)/p",
+  "vr": "r(1−p)/p²",
+  "uses": [
+   "과산포 건수: 보험 청구, 결함, 사고",
+   "유전자 발현 수(RNA-seq)",
+   "고객별 구매 횟수"
+  ],
+  "py": "X = stats.nbinom(n=5, p=0.5)    # n=r, 실패 수를 셈\nX.pmf(0)                          # 0.5**5 = 0.03125\n# 평균 μ, 분산 v로 바꾸기: p = μ/v, r = μ²/(v−μ)\nmu, v = 4.0, 9.0\nstats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0",
+  "links": [
+   "ch03"
+  ],
+  "sw": {
+   "lab": "r (p=0.5)",
+   "vals": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+   ],
+   "xr": [
+    0,
+    25
+   ],
+   "disc": true,
+   "fn": "(k,r)=>E(lch(k+r-1,k)+r*LN(0.5)+k*LN(0.5))"
+  }
+ },
+ {
+  "id": "betabinom",
+  "ko": "베타-이항",
+  "en": "Beta-binomial",
+  "sym": "BetaBin(n, α, β)",
+  "fam": "count",
+  "short": "확률이 흔들리는 이항",
+  "story": "성공확률 p가 사람·매장마다 다르고 그 차이가 베타분포를 따를 때의 성공 횟수입니다. 이항보다 퍼짐이 큽니다.",
+  "sup": "{0, 1, …, n}",
+  "f": "P(X=k)=C(n,k)·B(k+α, n−k+β)/B(α, β)",
+  "mean": "nα/(α+β)",
+  "vr": "nαβ(α+β+n)/[(α+β)²(α+β+1)]",
+  "uses": [
+   "매장·광고별 전환율 차이",
+   "베이즈 A/B 테스트의 예측분포",
+   "선수별 타율 같은 과산포 비율"
+  ],
+  "py": "X = stats.betabinom(n=10, a=2, b=3)\nX.pmf(4), X.mean()\nstats.betabinom(10, 1, 1).pmf([0, 5, 10])   # α=β=1 → 0~10 균등",
+  "links": [
+   "ab",
+   "bthink"
+  ],
+  "sw": {
+   "lab": "α = β (n=10)",
+   "vals": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    20
+   ],
+   "xr": [
+    0,
+    10
+   ],
+   "disc": true,
+   "fn": "(k,a)=>E(lch(10,k)+lbeta(k+a,10-k+a)-lbeta(a,a))"
+  }
+ },
+ {
+  "id": "discunif",
+  "ko": "이산 균등",
+  "en": "Discrete uniform",
+  "sym": "DU{1, …, n}",
+  "fam": "count",
+  "short": "주사위처럼 모두 같은 확률",
+  "story": "n개 값이 모두 1/n의 확률을 갖습니다. 무작위 추첨과 무작위 배정의 기본입니다.",
+  "sup": "{1, …, n}",
+  "f": "P(X=k)=1/n",
+  "mean": "(n+1)/2",
+  "vr": "(n²−1)/12",
+  "uses": [
+   "추첨·무작위 배정",
+   "부트스트랩에서 인덱스 뽑기",
+   "공정성 검정의 귀무가설"
+  ],
+  "py": "X = stats.randint(1, 7)       # 1~6 (끝값 7은 제외)\nX.pmf(3), X.mean()             # 1/6, 3.5\nnp.random.default_rng(0).integers(1, 7, size=10)",
+  "links": [
+   "ch03b"
+  ],
+  "sw": {
+   "lab": "n",
+   "vals": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    10
+   ],
+   "xr": [
+    1,
+    10
+   ],
+   "disc": true,
+   "fn": "(k,n)=>(k>=1&&k<=n)?1/n:0"
+  }
+ },
+ {
+  "id": "poisson",
+  "ko": "포아송",
+  "en": "Poisson",
+  "sym": "Poisson(λ)",
+  "fam": "count",
+  "short": "단위 시간당 드문 사건 수",
+  "story": "넓은 시간·공간에 드문 사건이 흩어져 일어날 때 그 건수. 평균과 분산이 똑같이 λ입니다. 사건 사이 간격은 지수분포입니다.",
+  "sup": "{0, 1, 2, …}",
+  "f": "P(X=k)=e^(−λ)·λᵏ/k!",
+  "mean": "λ",
+  "vr": "λ",
+  "uses": [
+   "시간당 콜·주문·청구 건수",
+   "웹 트래픽, 서버 오류 수",
+   "이상 탐지의 기준선(건수 급증)"
+  ],
+  "py": "X = stats.poisson(mu=4)\nX.pmf(2), X.sf(9)             # P(X>9): 하루 10건 이상일 확률\ncounts = X.rvs(365, random_state=0)\ncounts.mean(), counts.var()   # 둘이 비슷해야 포아송",
+  "links": [
+   "ch03",
+   "anomaly"
+  ],
+  "sw": {
+   "lab": "λ",
+   "vals": [
+    1,
+    2,
+    4,
+    7,
+    10,
+    15
+   ],
+   "xr": [
+    0,
+    30
+   ],
+   "disc": true,
+   "fn": "(k,l)=>E(k*LN(l)-l-lgam(k+1))"
+  }
+ },
+ {
+  "id": "hypergeom",
+  "ko": "초기하",
+  "en": "Hypergeometric",
+  "sym": "HG(N, K, n)",
+  "fam": "count",
+  "short": "되돌려 놓지 않고 뽑기",
+  "story": "N개 중 성공 K개가 든 상자에서 n개를 되돌려 놓지 않고 뽑을 때 성공 개수. 상자가 크면 이항과 같아집니다.",
+  "sup": "max(0, n−N+K) ~ min(n, K)",
+  "f": "P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)",
+  "mean": "nK/N",
+  "vr": "n(K/N)(1−K/N)(N−n)/(N−1)",
+  "uses": [
+   "로트 샘플 검사",
+   "피셔의 정확검정",
+   "유전자 집합 농축 분석"
+  ],
+  "py": "# scipy 순서: M=전체 N, n=성공 개수 K, N=뽑는 수 n  ← 이름 주의\nX = stats.hypergeom(M=50, n=20, N=10)\nX.pmf(4), X.mean()             # 평균 10·20/50 = 4\nstats.fisher_exact([[8, 2], [1, 5]])",
+  "links": [
+   "ch03",
+   "poll"
+  ],
+  "sw": {
+   "lab": "뽑는 수 n (N=50, K=20)",
+   "vals": [
+    2,
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "xr": [
+    0,
+    20
+   ],
+   "disc": true,
+   "fn": "(k,n)=>{const N=50,K=20;if(k<Math.max(0,n-(N-K))||k>Math.min(n,K))return 0;return E(lch(K,k)+lch(N-K,n-k)-lch(N,n));}"
+  }
+ },
+ {
+  "id": "normal",
+  "ko": "정규",
+  "en": "Normal",
+  "sym": "N(μ, σ²)",
+  "fam": "normal",
+  "short": "작은 요인의 합, 종 모양",
+  "story": "작은 요인이 많이 더해진 결과는 원래 분포와 상관없이 종 모양에 다가갑니다(중심극한정리). 그래서 극한 화살표가 대부분 여기로 모입니다.",
+  "sup": "(−∞, ∞)",
+  "f": "f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))",
+  "mean": "μ",
+  "vr": "σ²",
+  "uses": [
+   "측정 오차, 회귀 잔차",
+   "평균의 신뢰구간",
+   "z-점수 이상 탐지",
+   "릿지 회귀의 사전분포(L2)",
+   "가우시안 과정, 가중치 초기화(He·Xavier 정규)"
+  ],
+  "py": "X = stats.norm(loc=170, scale=6)   # scale은 표준편차 σ (분산 아님)\nX.cdf(180) - X.cdf(160)            # 160~180 사이 비율\nX.ppf([0.025, 0.975])\nstats.shapiro(data)                  # 정규성 검정\nstats.probplot(data, dist=\"norm\")    # QQ 플롯 좌표",
+  "links": [
+   "normal",
+   "samp",
+   "anomaly",
+   "ridge",
+   "ts"
+  ],
+  "sw": {
+   "lab": "σ",
+   "vals": [
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    3
+   ],
+   "xr": [
+    -6,
+    6
+   ],
+   "disc": false,
+   "fn": "(x,s)=>nrm(x,0,s)"
+  }
+ },
+ {
+  "id": "stdnormal",
+  "ko": "표준정규",
+  "en": "Standard normal",
+  "sym": "Z ~ N(0, 1)",
+  "fam": "test",
+  "short": "단위를 지운 정규, 검정의 재료",
+  "story": "정규변수에서 평균을 빼고 표준편차로 나누면 표준정규가 됩니다. 카이제곱·t·F·코시가 모두 Z를 재료로 만들어집니다.",
+  "sup": "(−∞, ∞)",
+  "f": "φ(z)=e^(−z²/2)/√(2π)",
+  "mean": "0",
+  "vr": "1",
+  "uses": [
+   "z-검정, 비율 검정",
+   "표준화 점수 비교",
+   "분위수 1.645, 1.96, 2.576",
+   "확산 모델·VAE의 잡음, 재매개변수화 X = μ + σZ"
+  ],
+  "py": "Z = stats.norm()                # loc=0, scale=1\nZ.ppf(0.975)                     # 1.959964\n2 * Z.sf(2.3)                    # 양측 p-값\nstats.zscore(data)               # 자료 표준화",
+  "links": [
+   "normal",
+   "hyp"
+  ],
+  "sw": {
+   "lab": "t(ν)가 Z로 다가감",
+   "vals": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    64
+   ],
+   "xr": [
+    -5,
+    5
+   ],
+   "disc": false,
+   "fn": "(x,v)=>tpdf(x,v)"
+  }
+ },
+ {
+  "id": "lognormal",
+  "ko": "로그정규",
+  "en": "Lognormal",
+  "sym": "LogN(μ, σ²)",
+  "fam": "wait",
+  "short": "곱해서 커지는 양",
+  "story": "여러 비율이 곱해져 커지는 양은 로그를 취하면 정규가 됩니다. 오른쪽 꼬리가 길고 항상 양수입니다.",
+  "sup": "(0, ∞)",
+  "f": "f(y)=1/(yσ√(2π))·e^(−(ln y−μ)²/(2σ²))",
+  "mean": "e^(μ+σ²/2)",
+  "vr": "(e^(σ²)−1)·e^(2μ+σ²)",
+  "uses": [
+   "주가(기하 브라운 운동)",
+   "소득, 보험금, 부동산 가격",
+   "웹 응답 시간"
+  ],
+  "py": "mu, sigma = 0.0, 0.6\nY = stats.lognorm(s=sigma, scale=np.exp(mu))   # s=σ, scale=e^μ\nY.mean(), Y.median()                          # 평균 > 중앙값\ns, loc, scale = stats.lognorm.fit(data, floc=0)\nnp.log(scale)                                  # μ 추정",
+  "links": [
+   "risk",
+   "btc",
+   "charge"
+  ],
+  "sw": {
+   "lab": "σ (μ=0)",
+   "vals": [
+    0.25,
+    0.4,
+    0.6,
+    0.8,
+    1,
+    1.3
+   ],
+   "xr": [
+    0.001,
+    5
+   ],
+   "disc": false,
+   "fn": "(y,s)=>y<=0?0:E(-((LN(y))**2)/(2*s*s))/(y*s*SQ(2*PI))"
+  }
+ },
+ {
+  "id": "beta",
+  "ko": "베타",
+  "en": "Beta",
+  "sym": "Beta(α, β)",
+  "fam": "unit",
+  "short": "확률에 대한 확률",
+  "story": "0과 1 사이 값의 분포. 성공 α−1번, 실패 β−1번을 본 사람의 믿음으로 읽으면 쉽습니다. 이항 자료를 보면 베타가 그대로 갱신됩니다.",
+  "sup": "(0, 1)",
+  "f": "f(x)=x^(α−1)(1−x)^(β−1)/B(α, β)",
+  "mean": "α/(α+β)",
+  "vr": "αβ/[(α+β)²(α+β+1)]",
+  "uses": [
+   "베이즈 A/B 테스트의 사전·사후분포",
+   "톰슨 샘플링(밴딧)",
+   "비율·점유율 자료, 일정 추정(PERT)"
+  ],
+  "py": "prior = stats.beta(a=1, b=1)                 # 균등 사전분포\npost = stats.beta(a=1 + 37, b=1 + 63)          # 100명 중 37명 전환\npost.mean(), post.interval(0.95)\n# B안이 A안보다 좋을 확률\nrng = np.random.default_rng(0)\n(stats.beta(1+45, 1+55).rvs(10**5, random_state=rng) >\n post.rvs(10**5, random_state=rng)).mean()",
+  "links": [
+   "bthink",
+   "ab"
+  ],
+  "sw": {
+   "lab": "α (β=3)",
+   "vals": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    8
+   ],
+   "xr": [
+    0.001,
+    0.999
+   ],
+   "disc": false,
+   "fn": "(x,a)=>E((a-1)*LN(x)+2*LN(1-x)-lbeta(a,3))"
+  }
+ },
+ {
+  "id": "uniform",
+  "ko": "균등",
+  "en": "Uniform",
+  "sym": "U(0, 1)",
+  "fam": "unit",
+  "short": "모든 난수의 출발점",
+  "story": "0과 1 사이 어디나 똑같이. U를 cdf의 역함수에 넣으면 어떤 분포든 뽑을 수 있어(역변환 표집) 모든 시뮬레이션의 출발점이 됩니다.",
+  "sup": "(0, 1)",
+  "f": "f(x)=1",
+  "mean": "1/2",
+  "vr": "1/12",
+  "uses": [
+   "몬테카를로 시뮬레이션",
+   "역변환 표집 (−ln U → 지수)",
+   "귀무가설 아래 p-값의 분포",
+   "가중치 초기화(Xavier 균등), 하이퍼파라미터 무작위 탐색"
+  ],
+  "py": "U = stats.uniform(loc=0, scale=1)     # 구간 [loc, loc+scale]\nu = U.rvs(5, random_state=0)\n-np.log(u) / 2.0                        # 지수(λ=2) 난수\nstats.norm.ppf(u)                       # 표준정규 난수",
+  "links": [
+   "mc"
+  ],
+  "sw": {
+   "lab": "균등 n개의 평균 (중심극한)",
+   "vals": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "xr": [
+    0,
+    1
+   ],
+   "disc": false,
+   "fn": "(x,n)=>Math.max(0,irwinMean(x,n))"
+  }
+ },
+ {
+  "id": "chisq",
+  "ko": "카이제곱",
+  "en": "Chi-squared",
+  "sym": "χ²(ν)",
+  "fam": "test",
+  "short": "표준정규 제곱의 합",
+  "story": "표준정규 ν개를 제곱해 더한 값. 표본분산이 이 분포를 따르기 때문에 분산 추정과 적합도 검정에 쓰입니다.",
+  "sup": "(0, ∞)",
+  "f": "f(x)=x^(ν/2−1)e^(−x/2)/(2^(ν/2)Γ(ν/2))",
+  "mean": "ν",
+  "vr": "2ν",
+  "uses": [
+   "분산의 신뢰구간",
+   "적합도·독립성 검정",
+   "우도비 검정의 기준 분포",
+   "특성 선택(SelectKBest의 chi2 점수)"
+  ],
+  "py": "X = stats.chi2(df=4)\nX.ppf(0.95)                      # 임계값 9.488\nstats.chisquare(observed, expected)\nchi2, p, dof, exp = stats.chi2_contingency(table)\n# 감마의 한 경우: χ²(ν) = Gamma(a=ν/2, scale=2)\nstats.gamma(a=2, scale=2).ppf(0.95)   # 9.488",
+  "links": [
+   "tcf",
+   "dof"
+  ],
+  "sw": {
+   "lab": "ν",
+   "vals": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    12
+   ],
+   "xr": [
+    0.01,
+    25
+   ],
+   "disc": false,
+   "fn": "(x,v)=>gpdf(x,v/2,0.5)"
+  }
+ },
+ {
+  "id": "t",
+  "ko": "스튜던트 t",
+  "en": "Student t",
+  "sym": "t(ν)",
+  "fam": "test",
+  "short": "σ를 모를 때의 Z",
+  "story": "모집단 표준편차를 표본으로 추정하면 Z보다 꼬리가 두꺼운 t가 됩니다. ν=1이면 코시, ν가 커지면 Z입니다. 원 그림에 없어 보충했습니다.",
+  "sup": "(−∞, ∞)",
+  "f": "f(x)=Γ((ν+1)/2)/(√(νπ)Γ(ν/2))·(1+x²/ν)^(−(ν+1)/2)",
+  "mean": "0 (ν>1)",
+  "vr": "ν/(ν−2) (ν>2)",
+  "uses": [
+   "소표본 평균·두 집단 비교",
+   "회귀계수 검정",
+   "두꺼운 꼬리 수익률(GARCH-t)"
+  ],
+  "py": "T = stats.t(df=9)\nT.ppf(0.975)                      # 2.262 (Z는 1.96)\nstats.ttest_1samp(x, popmean=5)\nstats.ttest_ind(a, b, equal_var=False)   # 웰치 검정\ndf, loc, scale = stats.t.fit(returns)     # 수익률 꼬리 적합",
+  "links": [
+   "tcf",
+   "beer",
+   "two",
+   "garch"
+  ],
+  "sw": {
+   "lab": "ν",
+   "vals": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    30
+   ],
+   "xr": [
+    -5,
+    5
+   ],
+   "disc": false,
+   "fn": "(x,v)=>tpdf(x,v)"
+  }
+ },
+ {
+  "id": "f",
+  "ko": "F",
+  "en": "F (Fisher–Snedecor)",
+  "sym": "F(ν₁, ν₂)",
+  "fam": "test",
+  "short": "두 분산의 비",
+  "story": "자유도로 나눈 카이제곱 둘의 비. 집단 간 변동이 집단 안 변동보다 큰지를 재는 분산분석과 회귀 전체 검정의 기준입니다.",
+  "sup": "(0, ∞)",
+  "f": "X=(χ²₁/ν₁)/(χ²₂/ν₂)",
+  "mean": "ν₂/(ν₂−2) (ν₂>2)",
+  "vr": "2ν₂²(ν₁+ν₂−2)/[ν₁(ν₂−2)²(ν₂−4)] (ν₂>4)",
+  "uses": [
+   "일원·이원 분산분석",
+   "회귀모형 전체 유의성",
+   "두 집단 등분산 검정",
+   "중첩 모형 비교, 특성 선택(f_classif)"
+  ],
+  "py": "F = stats.f(dfn=5, dfd=10)\nF.sf(3.2)                          # p-값\nstats.f_oneway(g1, g2, g3)          # 일원 분산분석\nstats.t(10).ppf(0.975)**2, stats.f(1, 10).ppf(0.95)   # 같음: t² = F(1,ν)",
+  "links": [
+   "tcf",
+   "anova"
+  ],
+  "sw": {
+   "lab": "ν₁ (ν₂=10)",
+   "vals": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50
+   ],
+   "xr": [
+    0.01,
+    5
+   ],
+   "disc": false,
+   "fn": "(x,d1)=>{const d2=10;return E(0.5*(d1*LN(d1*x)+d2*LN(d2)-(d1+d2)*LN(d1*x+d2))-LN(x)-lbeta(d1/2,d2/2));}"
+  }
+ },
+ {
+  "id": "gamma",
+  "ko": "감마",
+  "en": "Gamma",
+  "sym": "Gamma(r, λ)",
+  "fam": "wait",
+  "short": "r번째 사건까지 대기시간",
+  "story": "지수 대기시간 r개의 합. r이 정수가 아니어도 되며, 양수이고 오른쪽으로 치우친 양을 유연하게 맞춥니다. 카이제곱과 지수가 모두 감마의 특수 경우입니다.",
+  "sup": "(0, ∞)",
+  "f": "f(x)=λʳ·x^(r−1)·e^(−λx)/Γ(r)",
+  "mean": "r/λ",
+  "vr": "r/λ²",
+  "uses": [
+   "보험금 크기, 강우량",
+   "포아송 비율 λ의 켤레 사전분포",
+   "여러 단계 공정의 총 소요 시간",
+   "베이즈 모형에서 정밀도(1/σ²)의 사전분포"
+  ],
+  "py": "r, lam = 3, 1.0\nX = stats.gamma(a=r, scale=1/lam)   # scale = 1/λ ← 가장 흔한 실수\nX.mean()                             # r/λ = 3\na, loc, scale = stats.gamma.fit(data, floc=0)\na, 1/scale                           # (r, λ) 추정",
+  "links": [
+   "charge",
+   "bprob"
+  ],
+  "sw": {
+   "lab": "r (λ=1)",
+   "vals": [
+    1,
+    1.5,
+    2,
+    3,
+    5,
+    8
+   ],
+   "xr": [
+    0.01,
+    15
+   ],
+   "disc": false,
+   "fn": "(x,r)=>gpdf(x,r,1)"
+  }
+ },
+ {
+  "id": "exponential",
+  "ko": "지수",
+  "en": "Exponential",
+  "sym": "Exp(λ)",
+  "fam": "wait",
+  "short": "다음 사건까지 대기시간",
+  "story": "포아송 과정에서 다음 사건까지 기다리는 시간. 이미 기다린 시간은 앞으로 기다릴 시간에 영향을 주지 않습니다(무기억성).",
+  "sup": "[0, ∞)",
+  "f": "f(x)=λe^(−λx)",
+  "mean": "1/λ",
+  "vr": "1/λ²",
+  "uses": [
+   "고객 도착 간격, 대기행렬",
+   "고장률이 일정한 부품 수명",
+   "생존분석의 기본 모형"
+  ],
+  "py": "lam = 2.0\nX = stats.expon(scale=1/lam)      # rate 아님, scale=1/λ\nX.mean(), X.sf(1.0)               # 0.5, e^(−2)\nloc, scale = stats.expon.fit(gaps, floc=0)\n1/scale                           # λ 추정 = 1/표본평균",
+  "links": [
+   "markov"
+  ],
+  "sw": {
+   "lab": "λ",
+   "vals": [
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    3
+   ],
+   "xr": [
+    0,
+    5
+   ],
+   "disc": false,
+   "fn": "(x,l)=>x<0?0:l*E(-l*x)"
+  }
+ },
+ {
+  "id": "cauchy",
+  "ko": "코시",
+  "en": "Cauchy",
+  "sym": "Cauchy(x₀, γ)",
+  "fam": "tail",
+  "short": "평균이 없는 분포",
+  "story": "표준정규 둘의 비. 꼬리가 너무 두꺼워 평균도 분산도 없습니다. 표본평균을 아무리 모아도 수렴하지 않는 큰수의 법칙의 반례입니다.",
+  "sup": "(−∞, ∞)",
+  "f": "f(x)=1/(πγ[1+((x−x₀)/γ)²])",
+  "mean": "없음",
+  "vr": "없음",
+  "uses": [
+   "공명 스펙트럼(로런츠 선형)",
+   "강건 추정의 스트레스 테스트",
+   "t(1)로서 극단 꼬리 모형",
+   "두꺼운 꼬리 잡음, 척도 모수의 반코시 사전분포"
+  ],
+  "py": "X = stats.cauchy(loc=0, scale=1)\nx = X.rvs(10**5, random_state=0)\nnp.cumsum(x)[[99, 9999, 99999]] / [100, 10000, 100000]  # 평균이 안정되지 않음\nnp.median(x)                                          # 중앙값은 안정",
+  "links": [
+   "risk"
+  ],
+  "sw": {
+   "lab": "γ",
+   "vals": [
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2
+   ],
+   "xr": [
+    -6,
+    6
+   ],
+   "disc": false,
+   "fn": "(x,g)=>1/(PI*g*(1+(x/g)**2))"
+  }
+ },
+ {
+  "id": "weibull",
+  "ko": "와이불",
+  "en": "Weibull",
+  "sym": "Weibull(k, λ)",
+  "fam": "wait",
+  "short": "고장률이 변하는 수명",
+  "story": "모양 k로 고장률의 흐름을 나타냅니다. k<1이면 초기 불량처럼 고장률이 줄고, k=1이면 지수, k>1이면 노화처럼 늘어납니다.",
+  "sup": "[0, ∞)",
+  "f": "f(x)=(k/λ)(x/λ)^(k−1)·e^(−(x/λ)ᵏ)",
+  "mean": "λΓ(1+1/k)",
+  "vr": "λ²[Γ(1+2/k)−Γ(1+1/k)²]",
+  "uses": [
+   "설비·부품 수명, 예지 정비",
+   "풍속 분포(풍력 발전)",
+   "재료 강도"
+  ],
+  "py": "X = stats.weibull_min(c=1.5, scale=1.0)   # c=k, scale=λ\nX.mean(), X.sf(2.0)                         # 2시간 넘게 버틸 확률\nc, loc, scale = stats.weibull_min.fit(life, floc=0)\nc > 1                                       # True면 노화형 고장",
+  "links": [],
+  "sw": {
+   "lab": "k (λ=1)",
+   "vals": [
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    5
+   ],
+   "xr": [
+    0.01,
+    3
+   ],
+   "disc": false,
+   "fn": "(x,k)=>x<=0?0:k*Math.pow(x,k-1)*E(-Math.pow(x,k))"
+  }
+ },
+ {
+  "id": "laplace",
+  "ko": "라플라스",
+  "en": "Laplace (double exponential)",
+  "sym": "Laplace(μ, b)",
+  "fam": "tail",
+  "short": "뾰족하고 양쪽 꼬리가 긴 분포",
+  "story": "지수 대기시간 둘의 차. 가운데가 뾰족하고 꼬리는 정규보다 두껍습니다. 이 분포를 사전분포로 두면 라쏘(L1) 회귀가 됩니다.",
+  "sup": "(−∞, ∞)",
+  "f": "f(x)=e^(−|x−μ|/b)/(2b)",
+  "mean": "μ",
+  "vr": "2b²",
+  "uses": [
+   "라쏘 회귀의 사전분포",
+   "차분 프라이버시의 잡음",
+   "중앙값 회귀(최소절대편차)"
+  ],
+  "py": "X = stats.laplace(loc=0, scale=1)     # scale=b\nX.var()                                 # 2b² = 2\n# 차분 프라이버시: 민감도 1, ε=0.5인 잡음\nnoise = stats.laplace(scale=1/0.5).rvs(1000, random_state=0)",
+  "links": [
+   "ridge"
+  ],
+  "sw": {
+   "lab": "b",
+   "vals": [
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2
+   ],
+   "xr": [
+    -6,
+    6
+   ],
+   "disc": false,
+   "fn": "(x,b)=>E(-Math.abs(x)/b)/(2*b)"
+  }
+ }
+]

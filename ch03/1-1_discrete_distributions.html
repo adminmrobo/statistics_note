@@ -346,7 +346,7 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="섹션 바로가기">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>이산확률분포 1.1</a>
-  <div class="links"><a href="#three">3줄 요약</a><a href="#cast">등장인물</a><a href="#story">오늘의 이야기</a><a href="#why">왜</a><a href="#map">큰 그림</a><a href="##lv1">① PMF와 PDF</a><a href="##lv2">② 베르누이</a><a href="##lv3">③ 이항분포</a><a href="##lv4">④ 이항 응용</a><a href="##lv5">⑤ 기하·음이항</a><a href="##lv6">⑥ 포아송</a><a href="##lv7">⑦ 초기하</a><a href="##lv8">⑧ 다항·요약</a><a href="#duel">대결</a><a href="#life">실생활 사례</a><a href="#sum">정리</a><a href="#outro">아웃트로</a><a href="#kg">지식 색인</a><a href="#export">꾸러미</a></div>
+  <div class="links"><a href="#three">3줄 요약</a><a href="#cast">등장인물</a><a href="#story">오늘의 이야기</a><a href="#why">왜</a><a href="#map">큰 그림</a><a href="##lv1">① PMF와 PDF</a><a href="##lv2">② 베르누이</a><a href="##lv3">③ 이항분포</a><a href="##lv4">④ 이항 응용</a><a href="##lv5">⑤ 기하·음이항</a><a href="##lv6">⑥ 포아송</a><a href="##lv7">⑦ 초기하</a><a href="##lv8">⑧ 다항·요약</a><a href="#duel">대결</a><a href="#dict">분포 딕셔너리</a><a href="#concept">개념 애니메이션</a><a href="#life">실생활 사례</a><a href="#sum">정리</a><a href="#outro">아웃트로</a><a href="#kg">지식 색인</a><a href="#export">꾸러미</a></div>
 </nav>
 <header class="cover" id="cover" role="img" aria-label="이산확률분포 — 셀 수 있는 우연의 모양 — 해설 팀·수강생·조교가 모인 표지"><img class="cv" src="assets/cover_1-1_discrete_distributions.webp" alt="">
 </header>
@@ -573,6 +573,106 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="lvhead"><div class="hexno gray">VS<small>대결</small></div><div><h2>대결 — 불량률 5% 라인에서 10개를 뽑을 때, 불량이 하나라도 섞일 확률은?</h2><p class="sub"><span class="lvtag g">판정 기준: 예측과 정확한 확률의 차이 (작을수록 승)</span><span class="lvtag">검사 라인: 이항분포 B(10, 0.05)</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">초파리 연구원</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">주판봇</b></div></div></div><p style="margin:12px 0 0">제품 10개를 무작위로 뽑아 불량품이 1개 이상일 확률을 계산합니다.</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">초파리: "40%쯤"</b><p>"하나도 없을 확률이 0.95의 10제곱이니까…"</p><span class="lvtag">예측 0.40</span></div><div class="cr"><b style="color:var(--c-robo)">주판봇: "5%"</b><p>"불량률이 5%니까 5%!"</p><span class="lvtag">예측 0.05</span></div></div><div class="guess"><span class="glabel">먼저 맞혀 보기:</span><button class="bt" aria-pressed="false">초파리가 이길 것 같다</button><button class="bt" aria-pressed="false">주판봇이 이길 것 같다</button><button class="bt" aria-pressed="false">비길 것 같다</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">결과 보기</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">하루</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">박사</b><p></p></div></div><p class="note">여사건 1 − 0.95¹⁰으로 계산 · 무승부 폭 ±0.01.</p></div></div>
 </div>
 </section>
+<section class="level lc-sec" id="dict"><div class="wrap">
+<h2>확률분포 딕셔너리 — 이 편에 나오는 분포</h2>
+<p class="lc-lead">분포마다 이야기, 식, 평균·분산, 쓰임새, 파이썬 호출을 모았습니다. 차트는 매개변수가 바뀔 때 모양이 어떻게 변하는지 보여 주고, 보라 띠는 평균 ± 1 표준편차입니다. 21개 분포의 관계 지도는 <a href="https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html">확률분포 딕셔너리</a>에서 볼 수 있어요.</p>
+<article class="lc-dcard" id="dict-bernoulli">
+<header><h3>베르누이 <small>Bernoulli</small></h3><code>Bernoulli(p)</code><span class="lc-tag">한 번의 예/아니오</span></header>
+<p class="lc-dstory">동전을 한 번 던져 성공이면 1, 실패면 0. 모든 이산 계수 분포의 벽돌입니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>{0, 1}</td></tr><tr><th>확률·밀도식</th><td>P(X=1)=p, P(X=0)=1−p</td></tr><tr><th>평균</th><td>p</td></tr><tr><th>분산</th><td>p(1−p)</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>클릭·구매·청구 같은 0/1 결과</li><li>로지스틱 회귀의 목표 변수</li><li>A/B 테스트에서 사용자 한 명의 결과</li><li>드롭아웃: 뉴런을 확률 p로 끄는 마스크</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre>X = stats.bernoulli(p=0.3)
+X.pmf([0, 1])                 # [0.7, 0.3]
+X.rvs(size=10, random_state=0)</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="베르누이 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "binom", "range": [0, 1], "frames": [{"n": 1, "p": 0.1}, {"n": 1, "p": 0.3}, {"n": 1, "p": 0.5}, {"n": 1, "p": 0.7}, {"n": 1, "p": 0.9}], "labels": ["p = 0.1", "p = 0.3", "p = 0.5", "p = 0.7", "p = 0.9"], "xl": "X", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-binomial">
+<header><h3>이항 <small>Binomial</small></h3><code>Bin(n, p)</code><span class="lc-tag">n번 중 성공 횟수</span></header>
+<p class="lc-dstory">베르누이를 n번 독립으로 되풀이해 성공 횟수를 셉니다. 포아송과 정규 근사가 모두 여기서 출발합니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>{0, 1, …, n}</td></tr><tr><th>확률·밀도식</th><td>P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ</td></tr><tr><th>평균</th><td>np</td></tr><tr><th>분산</th><td>np(1−p)</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>로트의 불량품 수</li><li>여론조사 찬성자 수</li><li>전환율 검정(비율 검정)</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre>X = stats.binom(n=10, p=0.3)
+X.pmf(3), X.cdf(3)
+stats.binomtest(k=37, n=100, p=0.3)        # 정확 이항검정
+# 극한: n 크고 p 작으면 포아송과 거의 같음
+stats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="이항 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "binom", "range": [0, 30], "frames": [{"n": 5, "p": 0.3}, {"n": 10, "p": 0.3}, {"n": 20, "p": 0.3}, {"n": 40, "p": 0.3}], "labels": ["n = 5, p = 0.3", "n = 10, p = 0.3", "n = 20, p = 0.3", "n = 40, p = 0.3"], "xl": "성공 횟수", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-geometric">
+<header><h3>기하 <small>Geometric</small></h3><code>Geom(p)</code><span class="lc-tag">첫 성공까지 시행 수</span></header>
+<p class="lc-dstory">성공할 때까지 몇 번 던져야 하나. 이미 실패한 횟수는 앞날에 영향을 주지 않는 무기억 분포입니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>{1, 2, …}</td></tr><tr><th>확률·밀도식</th><td>P(X=k)=(1−p)ᵏ⁻¹p</td></tr><tr><th>평균</th><td>1/p</td></tr><tr><th>분산</th><td>(1−p)/p²</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>첫 구매까지 방문 횟수</li><li>네트워크 재전송 횟수</li><li>게임 이탈까지 플레이 판 수</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre>X = stats.geom(p=0.3)          # scipy도 1부터 셈 (시행 수)
+X.pmf(1)                         # 0.3
+X.mean()                         # 1/p = 3.33</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="기하 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "geom", "range": [1, 15], "frames": [{"p": 0.1}, {"p": 0.2}, {"p": 0.4}, {"p": 0.6}], "labels": ["p = 0.1", "p = 0.2", "p = 0.4", "p = 0.6"], "xl": "첫 성공까지 시행 수", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-negbin">
+<header><h3>음이항 <small>Negative binomial</small></h3><code>NB(r, p)</code><span class="lc-tag">r번째 성공까지 실패 수</span></header>
+<p class="lc-dstory">기하분포를 r개 더한 것. 실전에서는 분산이 평균보다 큰 건수 자료(과산포)를 다루는 포아송의 대안으로 더 많이 씁니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>{0, 1, 2, …} (실패 수)</td></tr><tr><th>확률·밀도식</th><td>P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ</td></tr><tr><th>평균</th><td>r(1−p)/p</td></tr><tr><th>분산</th><td>r(1−p)/p²</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>과산포 건수: 보험 청구, 결함, 사고</li><li>유전자 발현 수(RNA-seq)</li><li>고객별 구매 횟수</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre>X = stats.nbinom(n=5, p=0.5)    # n=r, 실패 수를 셈
+X.pmf(0)                          # 0.5**5 = 0.03125
+# 평균 μ, 분산 v로 바꾸기: p = μ/v, r = μ²/(v−μ)
+mu, v = 4.0, 9.0
+stats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="음이항 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "negbin", "range": [0, 25], "frames": [{"r": 1, "p": 0.5}, {"r": 3, "p": 0.5}, {"r": 5, "p": 0.5}, {"r": 10, "p": 0.5}], "labels": ["r = 1, p = 0.5", "r = 3, p = 0.5", "r = 5, p = 0.5", "r = 10, p = 0.5"], "xl": "r번째 성공까지 실패 수", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-poisson">
+<header><h3>포아송 <small>Poisson</small></h3><code>Poisson(λ)</code><span class="lc-tag">단위 시간당 드문 사건 수</span></header>
+<p class="lc-dstory">넓은 시간·공간에 드문 사건이 흩어져 일어날 때 그 건수. 평균과 분산이 똑같이 λ입니다. 사건 사이 간격은 지수분포입니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>{0, 1, 2, …}</td></tr><tr><th>확률·밀도식</th><td>P(X=k)=e^(−λ)·λᵏ/k!</td></tr><tr><th>평균</th><td>λ</td></tr><tr><th>분산</th><td>λ</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>시간당 콜·주문·청구 건수</li><li>웹 트래픽, 서버 오류 수</li><li>이상 탐지의 기준선(건수 급증)</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre>X = stats.poisson(mu=4)
+X.pmf(2), X.sf(9)             # P(X&gt;9): 하루 10건 이상일 확률
+counts = X.rvs(365, random_state=0)
+counts.mean(), counts.var()   # 둘이 비슷해야 포아송</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="포아송 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "pois", "range": [0, 30], "frames": [{"l": 1}, {"l": 4}, {"l": 10}, {"l": 15}], "labels": ["λ = 1", "λ = 4", "λ = 10", "λ = 15"], "xl": "건수", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-hypergeom">
+<header><h3>초기하 <small>Hypergeometric</small></h3><code>HG(N, K, n)</code><span class="lc-tag">되돌려 놓지 않고 뽑기</span></header>
+<p class="lc-dstory">N개 중 성공 K개가 든 상자에서 n개를 되돌려 놓지 않고 뽑을 때 성공 개수. 상자가 크면 이항과 같아집니다.</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>값의 범위</th><td>max(0, n−N+K) ~ min(n, K)</td></tr><tr><th>확률·밀도식</th><td>P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)</td></tr><tr><th>평균</th><td>nK/N</td></tr><tr><th>분산</th><td>n(K/N)(1−K/N)(N−n)/(N−1)</td></tr></table>
+<b class="lc-dsub">어디에 쓰나</b><ul><li>로트 샘플 검사</li><li>피셔의 정확검정</li><li>유전자 집합 농축 분석</li></ul>
+<details><summary>파이썬(scipy)으로 부르기</summary><pre># scipy 순서: M=전체 N, n=성공 개수 K, N=뽑는 수 n  ← 이름 주의
+X = stats.hypergeom(M=50, n=20, N=10)
+X.pmf(4), X.mean()             # 평균 10·20/50 = 4
+stats.fisher_exact([[8, 2], [1, 5]])</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="초기하 분포의 모양이 매개변수에 따라 바뀌는 애니메이션"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "hyper", "range": [0, 20], "frames": [{"N": 50, "K": 20, "n": 5}, {"N": 50, "K": 20, "n": 10}, {"N": 50, "K": 20, "n": 20}, {"N": 50, "K": 20, "n": 30}], "labels": ["N = 50, K = 20, n = 5", "N = 50, K = 20, n = 10", "N = 50, K = 20, n = 20", "N = 50, K = 20, n = 30"], "xl": "뽑힌 성공 수", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article></div></section><section class="level lc-sec" id="concept"><div class="wrap">
+<h2>핵심 개념 애니메이션 — 과정을 처음부터 끝까지 보기</h2>
+<p class="lc-lead">공식 뒤에 숨은 과정을 장면으로 펼쳤습니다. 단계 이름이 차트 아래에 바뀌며 나오고, 막대를 끌면 원하는 단계로 돌아갈 수 있어요.</p>
+<article class="lcase" id="concept-1">
+<header><span class="lc-no lc-no-c">개념 1</span><h3>이항 → 포아송: 시행은 많고 성공은 드물 때</h3><span class="lc-tag">분포 사이의 관계</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">모아<small>수강생</small></b><p>이항으로 계산하면 되는데 왜 포아송을 따로 배워요?</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>np = 4로 고정하고 n을 10 → 40 → 400으로 키워요. 막대는 이항, 빨간 점은 포아송(4).</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>시행 횟수는 아주 많은데 성공은 아주 드물면, 평균 횟수 λ = np 하나로 모양이 정해집니다. 그것이 포아송입니다.</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">주판봇<small>해설</small></b><p>n = 1000, p = 0.004인 이항과 포아송(4)은 확률 차이가 0.0004보다 작습니다.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="이항 → 포아송: 시행은 많고 성공은 드물 때 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "binom", "range": [0, 14], "frames": [{"n": 10, "p": 0.4}, {"n": 40, "p": 0.1}, {"n": 400, "p": 0.01}], "ov": [{"kind": "pois", "l": 4}, {"kind": "pois", "l": 4}, {"kind": "pois", "l": 4}], "ovLabel": "빨간 점 = 포아송(4)", "labels": ["이항 B(10, 0.4)", "이항 B(40, 0.1)", "이항 B(400, 0.01)"], "xl": "성공 횟수", "h": 320, "beats": [[0, "n = 10: 차이가 보여요"], [0.85, "n = 400: 거의 겹쳐요"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> 드문 사건을 많이 시도하면 이항은 포아송으로 다가간다.</p>
+</article><article class="lcase" id="concept-2">
+<header><span class="lc-no lc-no-c">개념 2</span><h3>초기하 → 이항: 주머니가 크면 되돌려 넣은 것과 같다</h3><span class="lc-tag">분포 사이의 관계</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">하루<small>수강생</small></b><p>공을 다시 넣지 않고 뽑으면 초기하라는데, 언제 이항으로 써도 돼요?</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>빨간 공 비율 40%, 10개를 뽑을 때 주머니 크기 N을 20 → 50 → 500으로 키워요. 빨간 점은 이항 B(10, 0.4).</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>주머니가 아주 크면 공을 몇 개 꺼내도 남은 비율이 거의 바뀌지 않습니다. 꺼낸 공을 다시 넣은 것과 같아져 이항이 됩니다.</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>주머니가 작으면 차이가 커. 품질검사에서 로트가 작을 땐 초기하로 계산해.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="초기하 → 이항: 주머니가 크면 되돌려 넣은 것과 같다 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "hyper", "range": [0, 10], "frames": [{"N": 20, "K": 8, "n": 10}, {"N": 50, "K": 20, "n": 10}, {"N": 500, "K": 200, "n": 10}], "ov": [{"kind": "binom", "n": 10, "p": 0.4}, {"kind": "binom", "n": 10, "p": 0.4}, {"kind": "binom", "n": 10, "p": 0.4}], "ovLabel": "빨간 점 = 이항 B(10, 0.4)", "labels": ["주머니 20개", "주머니 50개", "주머니 500개"], "xl": "뽑힌 빨간 공 수", "h": 320, "beats": [[0, "작은 주머니: 가운데로 더 몰려요"], [0.85, "큰 주머니: 이항과 거의 같아요"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> 모집단이 표본보다 훨씬 크면 비복원 추출도 복원 추출처럼 계산할 수 있다.</p>
+</article><article class="lcase" id="concept-3">
+<header><span class="lc-no lc-no-c">개념 3</span><h3>이항 → 정규: 막대가 촘촘해지면 곡선</h3><span class="lc-tag">정규 근사</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e09" alt="" aria-hidden="true"><div><b class="lc-name">시아<small>수강생</small></b><p>여론조사 비율을 정규분포로 계산하는 근거가 이거예요?</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>p = 0.3에서 n을 5 → 20 → 60 → 150으로 키우고, 점선 정규 N(np, np(1−p))를 겹쳐요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>시행 횟수가 많아지면 막대 그래프의 윤곽이 종 모양이 됩니다. 평균 np, 분산 np(1 − p)인 정규로 바꿔 계산할 수 있습니다.</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">주판봇<small>해설</small></b><p>동전 100번이면 앞면 수는 대략 정규(50, 25), 곧 50 ± 10 안에 약 95%가 들어갑니다. np와 n(1 − p)가 모두 10 이상이면 잘 맞습니다.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="이항 → 정규: 막대가 촘촘해지면 곡선 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "binom", "range": [0, 70], "frames": [{"n": 5, "p": 0.3}, {"n": 20, "p": 0.3}, {"n": 60, "p": 0.3}, {"n": 150, "p": 0.3}], "ov": [{"kind": "norm", "m": 1.5, "s": 1.0246950765959597}, {"kind": "norm", "m": 6.0, "s": 2.0493901531919194}, {"kind": "norm", "m": 18.0, "s": 3.5496478698597698}, {"kind": "norm", "m": 45.0, "s": 5.612486080160911}], "ovLabel": "점선 = 정규 근사", "labels": ["n = 5", "n = 20", "n = 60", "n = 150"], "xl": "성공 횟수", "h": 320, "ms": true, "beats": [[0, "n = 5: 막대와 곡선이 어긋나요"], [0.85, "n = 150: 윤곽이 곡선과 겹쳐요"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> np와 n(1 − p)가 충분히 크면 이항을 정규로 바꿔 계산할 수 있다.</p>
+</article></div></section>
 <section class="level lc-sec" id="life"><div class="wrap">
 <h2>실생활 애니메이션 사례 — 움직이는 차트로 보기</h2>
 <p class="lc-lead">수강생이 질문하면 조교가 자료를 준비하고, 해설 팀(박사·주판봇·초파리)이 설명합니다. 차트는 화면에 보이면 저절로 재생되고, 아래 막대로 장면을 앞뒤로 옮길 수 있어요. 숫자는 설명용 예시값입니다.</p>
