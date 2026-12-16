@@ -114,10 +114,10 @@ footer{overflow-wrap:anywhere;margin-top:28px;font-size:13px;color:var(--dim);li
 <meta name="dcterms.isPartOf" content="우연의 과학통계학">
 <!-- /lab-kg:head -->
 <link rel="alternate" hreflang="ko" href="2-10_mock_exam.html"><link rel="alternate" hreflang="en" href="2-10_mock_exam.en.html"><link rel="alternate" hreflang="zh-CN" href="2-10_mock_exam.zh.html"><link rel="alternate" hreflang="ja" href="2-10_mock_exam.ja.html"><link rel="alternate" hreflang="uz" href="2-10_mock_exam.uz.html"><link rel="alternate" hreflang="ru" href="2-10_mock_exam.ru.html"><link rel="alternate" hreflang="vi" href="2-10_mock_exam.vi.html"><link rel="alternate" hreflang="x-default" href="2-10_mock_exam.html">
-</head><body>
+<link rel="stylesheet" href="../assets/lifecase/lifecase.css" id="lc-css"></head><body>
 <div id="confetti"></div>
 <div class="wrap">
-<div class="topbar"><a href="index.html">← 4장 통계적 추정 목차</a><span style="color:var(--dim)">우연의 과학통계학 · 2.10</span></div>
+<header class="cover lc-mockcover" role="img" aria-label="통계적 추정 모의고사 — 시험 전 마지막 점검"><img class="cv" src="assets/cover_2-10_mock_exam.webp" alt=""></header><div class="topbar"><a href="index.html">← 4장 통계적 추정 목차</a><span style="color:var(--dim)">우연의 과학통계학 · 2.10</span></div>
 <section id="scr-title"><div class="box">
   <div class="hero"><div><h1><span class="p">통계적 추정</span> · <span class="b">모의·연습문제</span></h1>
     <p>2.1~2.9를 복습하는 <b>100문항</b> 퀴즈입니다. 객관식·OX·단답식이 섞여 있고, 문항마다 해설과 <b>다시 읽을 페이지 위치</b>가 붙어 있습니다. 틀릴 때마다 진행자 하루의 표정이 바뀝니다.</p></div>
@@ -130,7 +130,7 @@ footer{overflow-wrap:anywhere;margin-top:28px;font-size:13px;color:var(--dim);li
 <section id="scr-quiz" class="hidden">
   <div class="top"><span class="mname" id="q-mode"></span><span class="stat" id="q-count">Q 1 / 50</span><span class="stat">정답 <b id="q-ok">0</b></span><span class="stat" id="q-streak-wrap">🔥 <b id="q-streak">0</b>연속</span><span class="stat" id="q-time-wrap">⏱ <b id="q-time">40</b>초</span><button class="stat" id="q-snd" aria-label="효과음 켜기/끄기">🔊</button></div>
   <div class="pbar"><i id="q-bar"></i></div><div class="tbar" id="t-wrap"><i id="t-bar"></i></div>
-  <div class="box qcard"><div class="charline"><div class="charbox"><img id="q-face" alt="진행자 하루"><div class="cname">진행 · 하루(조수)</div></div>
+  <div class="box qcard"><div class="charline"><div class="charbox"><img id="q-face" alt="진행자 하루"><div class="cname">진행 · 하루</div></div>
     <div class="bubble"><span class="say" id="q-say">준비</span><br><span id="q-say2">문제를 내 볼게요.</span></div></div>
     <div id="q-badges"></div><div class="qtext" id="q-text"></div><div id="q-body"></div>
     <div class="feedback hidden" id="q-fb" aria-live="polite"></div><div class="nextrow hidden" id="q-nextrow"><button class="nextbtn" id="q-next">다음 문제 ▶</button></div></div>
@@ -143,7 +143,66 @@ footer{overflow-wrap:anywhere;margin-top:28px;font-size:13px;color:var(--dim);li
   <div class="btnrow"><button class="bigbtn b1" id="r-again">🔄 다시 도전</button><button class="bigbtn b2" id="r-home">모드 고르기로</button></div>
 </div></section>
 <!-- lab-kg:body -->
-<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<section class="level lc-sec" id="cast"><div class="wrap"><h2>등장인물</h2><div class="lc-castwrap">
+<div class="lc-grp"><h4>설명하는 사람 — 해설 팀</h4><div class="lc-cast">
+<div class="lc-doc"><img class="lc-av" data-lc="doc_e08" alt="" aria-hidden="true"><b>박사</b><p>연구실 책임자. 원리와 정리를 맡아요. "숫자 뒤의 이유"를 차근차근 풀어 줍니다.</p></div>
+<div class="lc-robo"><img class="lc-av" data-lc="robo_e01" alt="" aria-hidden="true"><b>주판봇</b><p>계산 담당 해설가. 주판처럼 빠르게 숫자를 보여 주지만, 가끔 성급해서 검산을 당해요.</p></div>
+<div class="lc-fly"><img class="lc-av" data-lc="fly_e08" alt="" aria-hidden="true"><b>초파리 연구원</b><p>반례 담당 해설가. "정말 그럴까?"로 함정과 주의할 점을 짚어요.</p></div></div></div>
+<div class="lc-grp"><h4>배우는 사람 — 수강생</h4><div class="lc-cast">
+<div class="lc-asst"><img class="lc-av" data-lc="asst_e01" alt="" aria-hidden="true"><b>하루</b><p>동네 카페에서 아르바이트를 해요. 매출·손님 데이터에서 질문을 가져와요.</p></div>
+<div class="lc-sia"><img class="lc-av" data-lc="sia_e01" alt="" aria-hidden="true"><b>시아</b><p>투자 동아리 총무. 주식·코인·여론조사 숫자에 관심이 많아요.</p></div>
+<div class="lc-moa"><img class="lc-av" data-lc="moa_e01" alt="" aria-hidden="true"><b>모아</b><p>보건 계열 전공. 병원·건강·공장 실험 자료를 들고 와요.</p></div></div></div>
+<div class="lc-grp"><h4>돕는 사람 — 조교</h4><div class="lc-cast">
+<div class="lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><b>X1</b><p>자료 수집 담당. 설문·공공데이터·API에서 자료를 모아 와요.</p></div>
+<div class="lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><b>X2</b><p>시뮬레이션 담당. 움직이는 차트를 돌려 숫자가 변하는 모습을 보여 줘요.</p></div>
+<div class="lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><b>X3</b><p>검산 담당. 계산과 결론이 맞는지 마지막에 확인하고 함정을 찾아요.</p></div></div></div>
+</div></div></section><section class="level lc-sec" id="story"><div class="wrap">
+<h2>오늘의 이야기 — 시험 전날 밤 — 조교들의 특별 복습</h2>
+<p class="lc-place">📍 연구실, 시험 전날 저녁 8시</p>
+<div class="lc-scene"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e13" alt="" aria-hidden="true"><div><b class="lc-name">하루<small>수강생</small></b><p>내일 시험인데 개념이 머릿속에서 뒤섞여요.</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>문제 풀기 전에 네 장면만 다시 돌려 보자. 그림이 기억나면 공식도 따라와.</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">주판봇<small>해설</small></b><p>공식만 외우면 되지 않아?</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>공식을 언제 쓰는지 모르면 엉뚱한 자를 꺼내.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>표본평균의 분포, 신뢰구간의 뜻, t와 z, 표본 크기. 네 장면이면 충분해요.</p></div></div></div>
+<div class="lc-mission"><b>오늘의 미션 — 움직이는 차트로 확인할 실생활 사례 4개</b><ol><li><a href="#life-1">복습 1 — 표본평균은 σ/√n만큼 흔들린다</a> <span class="lc-tag">표본분포</span></li><li><a href="#life-2">복습 2 — 95%는 방법의 적중률</a> <span class="lc-tag">신뢰구간</span></li><li><a href="#life-3">복습 3 — t와 z의 꼬리</a> <span class="lc-tag">t분포</span></li><li><a href="#life-4">복습 4 — 필요한 표본 크기</a> <span class="lc-tag">표본 크기 공식</span></li></ol>
+<p>본문 단계를 읽고 나면 아래 <a href="#life">실생활 사례</a>에서 차트가 직접 움직입니다. 재생·멈춤·되감기, 막대를 끌어 원하는 장면으로 갈 수 있어요.</p></div>
+</div></section><section class="level lc-sec" id="life"><div class="wrap">
+<h2>실생활 애니메이션 사례 — 움직이는 차트로 보기</h2>
+<p class="lc-lead">수강생이 질문하면 조교가 자료를 준비하고, 해설 팀(박사·주판봇·초파리)이 설명합니다. 차트는 화면에 보이면 저절로 재생되고, 아래 막대로 장면을 앞뒤로 옮길 수 있어요. 숫자는 설명용 예시값입니다.</p>
+<article class="lcase" id="life-1">
+<header><span class="lc-no">사례 1</span><h3>복습 1 — 표본평균은 σ/√n만큼 흔들린다</h3><span class="lc-tag">표본분포</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">하루<small>수강생</small></b><p>n = 25면 표준오차가 얼마였죠?</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>σ = 10인 모집단에서 25개씩 400번.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>10/√25 = 2. 아래 숫자로 확인해요.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="복습 1 — 표본평균은 σ/√n만큼 흔들린다 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "means", "d": {"t": "norm", "m": 50, "s": 10}, "n": 25, "reps": 400, "bins": [20, 80, 60], "xl": "값", "popLabel": "모집단 (σ = 10)", "dg": 2, "beats": [[0, "평균이 쌓여요"], [0.85, "표준편차 ≈ 2"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> 표준오차 = σ/√n.</p>
+</article><article class="lcase" id="life-2">
+<header><span class="lc-no">사례 2</span><h3>복습 2 — 95%는 방법의 적중률</h3><span class="lc-tag">신뢰구간</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">모아<small>수강생</small></b><p>구간 하나가 맞을 확률이 95%?</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>구간 50개로 다시 확인해요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>방법을 반복하면 95%가 맞는다는 뜻이에요.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="복습 2 — 95%는 방법의 적중률 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "norm", "m": 50, "s": 10}, "mu": 50, "n": 25, "reps": 50, "sigma": 10, "conf": 0.95, "range": [42, 58], "xl": "평균", "muLabel": "참값", "dg": 0, "beats": [[0, "구간이 쌓여요"], [0.85, "약 95%"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> 신뢰수준 = 반복 적중률.</p>
+</article><article class="lcase" id="life-3">
+<header><span class="lc-no">사례 3</span><h3>복습 3 — t와 z의 꼬리</h3><span class="lc-tag">t분포</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e09" alt="" aria-hidden="true"><div><b class="lc-name">시아<small>수강생</small></b><p>언제 t를 써요?</p></div></div><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>자유도 3과 30의 t를 표준정규와 비교해요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>σ를 모르고 표본으로 추정할 때 t. 자유도가 크면 z와 비슷해요.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="복습 3 — t와 z의 꼬리 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "ref": {"kind": "norm", "m": 0, "s": 1}, "frames": [{"df": 3, "shade": {"m": "two", "a": 1.96}}, {"df": 30, "shade": {"m": "two", "a": 1.96}}], "labels": ["자유도 3", "자유도 30"], "xl": "t", "beats": [[0, "자유도 3"], [0.6, "자유도 30"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> σ 모름 → t, 자유도 n − 1.</p>
+</article><article class="lcase" id="life-4">
+<header><span class="lc-no">사례 4</span><h3>복습 4 — 필요한 표본 크기</h3><span class="lc-tag">표본 크기 공식</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">하루<small>수강생</small></b><p>오차범위 ±2로 하려면 몇 명?</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>n = (1.96σ/E)², σ = 10이면 E에 따라 계산했어요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>E = 5면 16명, E = 2면 97명, E = 1이면 385명.</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="복습 4 — 필요한 표본 크기 애니메이션 차트"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["E = 5", "E = 3", "E = 2", "E = 1"], "frames": [[16, 43, 97, 385]], "unit": "필요한 n", "dg": 0, "beats": [[0, "막대가 자라요"], [0.7, "E = 1이면 385명"]]}</script></figure></div>
+<p class="lc-take"><b>한 줄 정리</b> 오차범위를 절반으로 줄이려면 표본은 4배.</p>
+</article>
+</div></section><section class="level lc-sec"><div class="wrap"><div class="lc-hook"><div class="lc-tl">다음 이야기 예고</div><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e13" alt="" aria-hidden="true"><div><b class="lc-name">모아<small>수강생</small></b><p>이제 "효과가 있다/없다"를 판정하고 싶어요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>5장 가설검정에서 만나요.</p></div></div></div></div></section><section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
 <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
 <p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
 <div id="kg-mount"></div>
@@ -249,4 +308,4 @@ $('#r-again').addEventListener('click',function(){start(cur);}); $('#r-home').ad
 </script><!-- lab-kg:script -->
 <script src="../kg/kgx.js"></script>
 <!-- /lab-kg:script -->
-</body></html>
+<script src="../assets/lifecase/lc_sprites.js"></script><script src="../assets/lifecase/lifeanim.js"></script></body></html>
