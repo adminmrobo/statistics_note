@@ -503,7 +503,10 @@ plt.ylabel(&#x27;Frequency&#x27;)
 plt.show()</code></pre></div></details>
 <p class="lim note">이 단계의 한계: 평균·표준편차가 다르면 곡선도 달라서, 두 집단을 비교하거나 확률을 계산하기가 번거롭습니다. → 다음 단계 표준화</p>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>측정 오차의 합 — 작은 요인이 쌓이면 종 모양</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>±1 크기의 작은 오차 12개를 더한 값을 1,500번 쌓아요(합 = 12개 균등의 합).</p></div></div></div><figure class="lc-fig"><canvas aria-label="측정 오차의 합 — 작은 요인이 쌓이면 종 모양"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "sum", "of": [{"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}, {"t": "unif", "a": -1, "b": 1}]}, "n": 1500, "bins": [-6, 6, 48], "xl": "오차의 합", "pdf": {"kind": "norm", "m": 0, "s": 2, "label": "정규 N(0, 4)"}, "marks": false, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 작은 독립 요인들의 합은 정규분포에 가까워진다.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -564,7 +567,10 @@ plt.grid(True)
 plt.show()</code></pre></div></details>
 <p class="lim note">이 단계의 한계: 표준화는 눈금만 바꿀 뿐 모양은 그대로입니다. 현실 데이터(소득, 불량 여부)는 종 모양이 아닐 때가 많은데 왜 z를 쓸까요? → 중심극한정리</p>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>Z표 읽기 — z를 움직이면 왼쪽 넓이가 바뀐다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>z = −1.00 → 0 → 1.00 → 1.96 → 2.58. 표에서 줄과 열을 찾아요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="Z표 읽기 — z를 움직이면 왼쪽 넓이가 바뀐다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ztable", "frames": [-1.0, 0, 1.0, 1.645, 1.96, 2.58], "h": 320, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 표준정규표는 왼쪽 넓이 P(Z ≤ z)를 준다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -603,7 +609,10 @@ plt.show()</code></pre></div></details>
 <div class="recap"><b class="k">30초 복습 · </b>표준오차 σ/√n — 표준편차는 "제품 하나하나가 얼마나 다른가", 표준오차는 "표본 평균(또는 비율)이 표본을 다시 뽑을 때마다 얼마나 흔들리는가"입니다. n이 4배가 되면 표준오차는 절반이 됩니다.</div>
 <p class="lim note">이 단계의 한계: n이 작고 σ도 모르면, 표본평균을 표준화한 값이 z가 아니라 t분포를 따릅니다. → 다음 단계 임상 예제</p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>중심극한정리 — n이 커질 때</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>지수분포 대기시간(평균 5분)에서 n = 1 → 2 → 10 → 40.</p></div></div></div><figure class="lc-fig"><canvas aria-label="중심극한정리 — n이 커질 때"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "meansn", "d": {"t": "exp", "m": 5}, "ns": [1, 2, 10, 40], "reps": 900, "bins": [0, 20, 60], "xl": "표본평균(분)", "h": 300}</script></figure></div><p class="lc-take"><b>핵심</b> n이 커질수록 종 모양이 되고, 폭은 σ/√n으로 좁아진다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -703,7 +712,10 @@ plt.show()</code></pre></div></details>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=Math.sqrt(v.v/v.n), cf=v.c/100, z=zq(1-(1-cf)/2), me=z*se;\nreturn {rows:[[&#x27;표준오차 √(σ² ÷ n)&#x27;,se.toFixed(4)],[&#x27;z 임계값&#x27;,z.toFixed(3)],[&#x27;오차한계&#x27;,me.toFixed(4)],[&#x27;하한&#x27;,(v.m-me).toFixed(4)],[&#x27;상한&#x27;,(v.m+me).toFixed(4)]],\nfx:{type:&#x27;normal&#x27;,x:[v.m-4*se,v.m+4*se],curves:[{mu:v.m,sd:se,c:C.info,label:&#x27;표본평균의 분포 (중심 &#x27;+v.m+&#x27;)&#x27;}],shade:{mu:v.m,sd:se,a:v.m-me,b:v.m+me},marks:[[v.m-me,&#x27;하한 &#x27;+(v.m-me).toFixed(2)],[v.m+me,&#x27;상한 &#x27;+(v.m+me).toFixed(2)]],h:230},\nsay:&#x27;가운데 칠한 넓이가 &#x27;+v.c+&#x27;%예요. 신뢰수준을 올리면 z가 커지고 구간도 넓어집니다.&#x27;};&quot;}"><h4>예제 3-2 다시 계산하기 — 모분산을 알 때 (z)</h4><div class="ins"><label>표본평균 X̄<input type="number" step="any" data-k="m" value="84.3"></label><label>모분산 σ²<input type="number" step="any" data-k="v" value="144"></label><label>표본 크기 n<input type="number" step="any" data-k="n" value="15"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="예제 3-2 다시 계산하기 — 모분산을 알 때 (z)"></canvas></div></div></div>
 <p class="lim note">이 단계의 한계: 불량률·지지율처럼 "비율"은 어떻게 할까요? → 다음 단계 반도체 품질검사</p>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>임상 예제 — 혈압 감소량 95% 구간</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>참 감소량 8mmHg, σ = 10, 환자 30명씩 구간 40개.</p></div></div></div><figure class="lc-fig"><canvas aria-label="임상 예제 — 혈압 감소량 95% 구간"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "norm", "m": 8, "s": 10}, "mu": 8, "n": 30, "reps": 40, "method": "t", "conf": 0.95, "range": [0, 16], "xl": "평균 감소량(mmHg)", "muLabel": "참 효과", "dg": 0, "seed": 31}</script></figure></div><p class="lc-take"><b>핵심</b> 0을 품지 않는 구간 = 효과가 있다는 근거.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -748,7 +760,10 @@ plt.show()</code></pre></div></details>
 <p class="note">반올림한 표준오차(0.0097) 대신 그대로 계산하면 삼성 구간은 3.09%~6.91%입니다. 판정은 같습니다.</p>
 <p class="lim note">이 단계의 한계: 두 집단의 구간을 나란히 볼 때, 겹치면 어떻게 읽어야 할까요? → 여론조사</p>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>HBM 불량률 — 비율의 신뢰구간</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>참 불량률 3%, 칩 500개씩 비율 구간 40개.</p></div></div></div><figure class="lc-fig"><canvas aria-label="HBM 불량률 — 비율의 신뢰구간"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "bern", "p": 0.03}, "mu": 0.03, "n": 500, "reps": 40, "conf": 0.95, "range": [0, 0.07], "xl": "불량률", "muLabel": "참 불량률", "dg": 2, "seed": 37}</script></figure></div><p class="lc-take"><b>핵심</b> 비율 구간: p̂ ± 1.96√(p̂(1−p̂)/n).</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -773,7 +788,10 @@ plt.show()</code></pre></div></details>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var z=zq(1-(1-v.c/100)/2), p=v.p/100, e=v.me/100, n=Math.ceil(z*z*p*(1-p)/(e*e));\nvar ns=[1,2,3,4,5].map(function(m){return Math.ceil(z*z*p*(1-p)/((m/100)*(m/100)));});\nreturn {rows:[[&#x27;z&#x27;,z.toFixed(3)],[&#x27;필요한 표본 n = (z ÷ ME)² × p(1−p)&#x27;,n.toLocaleString()+&#x27;명&#x27;]],fx:{type:&#x27;bars&#x27;,title:&#x27;오차한계별 필요 표본 수&#x27;,labels:[&#x27;±1%p&#x27;,&#x27;±2%p&#x27;,&#x27;±3%p&#x27;,&#x27;±4%p&#x27;,&#x27;±5%p&#x27;],values:ns,h:220},say:&#x27;오차한계를 절반으로 줄이려면 표본이 4배 필요해요.&#x27;};&quot;}"><h4>필요한 표본 크기 계산기</h4><div class="ins"><label>원하는 오차한계 %p<input type="number" step="any" data-k="me" value="2"></label><label>예상 비율 % (모르면 50)<input type="number" step="any" data-k="p" value="50"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="필요한 표본 크기 계산기"></canvas></div></div></div>
 <p class="lim note">이 단계의 한계: 지금까지 1.96만 썼습니다. 90%, 99%는 표에서 어떻게 찾을까요? → z표 완전 정복</p>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>여론조사 — 두 후보의 구간이 겹칠 때</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>A 43%, B 41%, n = 1,000. 두 구간을 나란히 그려요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="여론조사 — 두 후보의 구간이 겹칠 때"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["A 하한", "A 점추정", "A 상한", "B 하한", "B 점추정", "B 상한"], "frames": [[39.9, 43, 46.1, 37.9, 41, 44.1]], "unit": "%", "suf": "%", "dg": 1, "ymin": 30, "ymax": 50, "colors": ["#9cb5e6", "#2a63c9", "#9cb5e6", "#e6a5a5", "#c93a3a", "#e6a5a5"]}</script></figure></div><p class="lc-take"><b>핵심</b> 구간이 겹치면 순위를 단정할 수 없다.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -795,7 +813,10 @@ plt.show()</code></pre></div></details>
 <div><h4>의문 3 · 왜 "무조건"이라고 하나?</h4><p>"무조건"이라기보다 <b>대부분의 경우 안전하고 실용적인 선택</b>이라는 뜻입니다. 중심극한정리가 강하게 작동하고, 계산이 간단하고, 해석이 표준화되어 있고, 대부분의 실무 문제에서 충분히 정확하기 때문입니다.</p></div></div>
 <p class="lim note">이 단계의 한계: 읽기만 해서는 손에 익지 않습니다. → 실습 문제 두 개</p>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>Z분포를 가정하는 이유 — 표본평균은 대부분 ±2 SE 안</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>표본평균을 표준화한 z를 1,500개 쌓으면 표준정규와 겹쳐요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="Z분포를 가정하는 이유 — 표본평균은 대부분 ±2 SE 안"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "mean", "n": 30, "of": {"t": "exp", "m": 1}, "add": -1, "mul": 5.477}, "n": 1500, "bins": [-4, 4, 40], "xl": "z = (x̄ − μ)/(σ/√n)", "pdf": {"kind": "norm", "m": 0, "s": 1, "label": "표준정규"}, "marks": false, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 표준화한 표본평균은 Z분포를 따른다.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 
@@ -815,7 +836,10 @@ plt.show()</code></pre></div></details>
 <figure class="fig"><div class="fxbox panel"><div class="ctrl"><div class="group"><span class="glabel">신뢰수준</span><button class="bt fxconf" data-v="0.9" aria-pressed="false">90%</button><button class="bt fxconf" data-v="0.95" aria-pressed="true">95%</button><button class="bt fxconf" data-v="0.99" aria-pressed="false">99%</button></div><button class="bt primary fxagain">표본 다시 뽑기</button></div><div class="cwrap"><canvas class="fx" data-fx='{&quot;mu&quot;: 50, &quot;sd&quot;: 10, &quot;n&quot;: 25, &quot;conf&quot;: 0.95, &quot;reps&quot;: 40, &quot;t&quot;: true, &quot;h&quot;: 420, &quot;type&quot;: &quot;cisim&quot;}' aria-label="신뢰구간 반복 실험"></canvas></div><p class="fxout" aria-live="polite"></p></div><figcaption><b>[그림30]</b> 신뢰구간 반복 실험 — 같은 방법을 40번 반복하면 몇 개가 참값을 품을까?</figcaption></figure>
 <p class="note">위 실험에서 "표본 다시 뽑기"를 여러 번 눌러 보세요. 95% 구간이라도 가끔 빨간 구간(참값을 놓친 구간)이 나옵니다. 이것이 "구간의 약 95%가 참값을 포함한다"의 뜻입니다.</p>
 
-<div class="quiz" data-quiz="lv8"></div>
+<div class="lc-inline" id="anim-lv8"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>지방선거 여론조사 — 표본 크기별 오차범위</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>p = 0.5일 때 95% 오차범위 1.96 × √(0.25/n).</p></div></div></div><figure class="lc-fig"><canvas aria-label="지방선거 여론조사 — 표본 크기별 오차범위"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["n = 100", "n = 400", "n = 1,000", "n = 2,500"], "frames": [[9.8, 4.9, 3.1, 2.0]], "unit": "오차범위 %p", "suf": "%p", "dg": 1}</script></figure></div><p class="lc-take"><b>핵심</b> 오차범위를 절반으로 줄이려면 표본을 4배로.</p></div><div class="quiz" data-quiz="lv8"></div>
 </div>
 </section>
 

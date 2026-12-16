@@ -421,7 +421,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <h3>🤔 왜 구간추정을 할까?</h3><p>점추정은 "평균이 딱 500ml다!"라고 단정하는 것, 구간추정은 "평균이 480~520ml 사이에 있을 거야"라고 범위로 말하는 것입니다. 구간추정이 더 현실적인 이유: 표본으로는 정확한 값을 알 수 없고, 불확실성을 솔직하게 인정하며, 실무에서 더 유용합니다(예: 카페 재료 주문량 결정).</p>
 <h3>🎯 신뢰구간이란?</h3><p><b>95% 신뢰구간 = "똑같은 조사를 100번 하면, 95번은 이 구간 안에 실제 평균이 들어 있을 것"</b></p>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>세 가지 구간을 한눈에 — Z·t(대표본)·t(소표본)</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>σ = 4: n = 100 z, n = 100 t, n = 20 t의 반폭.</p></div></div></div><figure class="lc-fig"><canvas aria-label="세 가지 구간을 한눈에 — Z·t(대표본)·t(소표본)"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["Z, n = 100", "t, n = 100", "t, n = 20"], "frames": [[0.78, 0.79, 1.87]], "unit": "반폭(분)", "dg": 2, "colors": ["#2a63c9", "#118a5a", "#c93a3a"]}</script></figure></div><p class="lc-take"><b>핵심</b> 상황에 따라 자가 바뀐다.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -434,7 +437,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>"실제 전국 대학생 평균 커피 섭취량은 480.4~519.6ml 사이에 있을 것으로 추정한다(이 방법은 100번 중 95번 맞는다)."</div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=Math.sqrt(v.v/v.n), cf=v.c/100, z=zq(1-(1-cf)/2), me=z*se;\nreturn {rows:[[&#x27;표준오차 √(σ² ÷ n)&#x27;,se.toFixed(4)],[&#x27;z 임계값&#x27;,z.toFixed(3)],[&#x27;오차한계&#x27;,me.toFixed(4)],[&#x27;하한&#x27;,(v.m-me).toFixed(4)],[&#x27;상한&#x27;,(v.m+me).toFixed(4)]],\nfx:{type:&#x27;normal&#x27;,x:[v.m-4*se,v.m+4*se],curves:[{mu:v.m,sd:se,c:C.info,label:&#x27;표본평균의 분포 (중심 &#x27;+v.m+&#x27;)&#x27;}],shade:{mu:v.m,sd:se,a:v.m-me,b:v.m+me},marks:[[v.m-me,&#x27;하한 &#x27;+(v.m-me).toFixed(2)],[v.m+me,&#x27;상한 &#x27;+(v.m+me).toFixed(2)]],h:230},\nsay:&#x27;가운데 칠한 넓이가 &#x27;+v.c+&#x27;%예요. 신뢰수준을 올리면 z가 커지고 구간도 넓어집니다.&#x27;};&quot;}"><h4>상황 1 계산기 (z)</h4><div class="ins"><label>표본평균<input type="number" step="any" data-k="m" value="500"></label><label>모분산 σ²<input type="number" step="any" data-k="v" value="10000"></label><label>표본 크기<input type="number" step="any" data-k="n" value="100"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="상황 1 계산기 (z)"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>① σ를 알 때 — Z 구간</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>σ = 4 알고 n = 36, 구간 40개.</p></div></div></div><figure class="lc-fig"><canvas aria-label="① σ를 알 때 — Z 구간"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "norm", "m": 9, "s": 4}, "mu": 9, "n": 36, "reps": 40, "sigma": 4, "conf": 0.95, "range": [6, 12], "xl": "대기시간(분)", "muLabel": "참값", "dg": 0, "seed": 91}</script></figure></div><p class="lc-take"><b>핵심</b> σ를 알면 Z.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -448,7 +454,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="recap"><b>z를 써도 될까?</b> 중심극한정리에 따라 n ≥ 30이면 표본평균은 정규분포에 가까워 z(1.96)를 써도 큰 차이가 없습니다(500 ± 16.3ml). 다만 실무에서는 정교한 계산을 위해 t분포를 쓰는 경우가 많습니다.</div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=v.s/Math.sqrt(v.n), cf=v.c/100, t=tq(1-(1-cf)/2,v.n-1), z=zq(1-(1-cf)/2), me=t*se, mz=z*se;\nreturn {rows:[[&#x27;자유도 n − 1&#x27;,v.n-1],[&#x27;표준오차 s ÷ √n&#x27;,se.toFixed(4)],[&#x27;t 임계값&#x27;,t.toFixed(3)],[&#x27;오차한계 t × 표준오차&#x27;,me.toFixed(3)],[&#x27;신뢰구간 (t)&#x27;,&#x27;[&#x27;+(v.m-me).toFixed(2)+&#x27;, &#x27;+(v.m+me).toFixed(2)+&#x27;]&#x27;],[&#x27;참고: z였다면&#x27;,&#x27;[&#x27;+(v.m-mz).toFixed(2)+&#x27;, &#x27;+(v.m+mz).toFixed(2)+&#x27;]&#x27;]],\nfx:{type:&#x27;ci&#x27;,x:[v.m-me*1.8,v.m+me*1.8],items:[{l:&#x27;t 구간 (σ 모름)&#x27;,lo:v.m-me,hi:v.m+me,m:v.m,c:C.stain},{l:&#x27;z 구간이었다면&#x27;,lo:v.m-mz,hi:v.m+mz,m:v.m,c:C.info}],h:200,l:120},\nsay:&#x27;t 임계값(&#x27;+t.toFixed(3)+&#x27;)이 z(&#x27;+z.toFixed(3)+&#x27;)보다 커서 구간이 &#x27;+((me/mz-1)*100).toFixed(1)+&#x27;% 넓어요. 표준편차까지 표본으로 짐작한 값이라 조심하는 몫입니다.&#x27;};&quot;}"><h4>상황 2 계산기 (t)</h4><div class="ins"><label>표본평균<input type="number" step="any" data-k="m" value="500"></label><label>표본표준편차<input type="number" step="any" data-k="s" value="95"></label><label>표본 크기<input type="number" step="any" data-k="n" value="130"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="상황 2 계산기 (t)"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>② σ 모름, 대표본 — t ≈ z</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>자유도 99의 t와 Z를 겹쳐요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="② σ 모름, 대표본 — t ≈ z"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-4, 4], "ref": {"kind": "norm", "m": 0, "s": 1}, "frames": [{"df": 99, "shade": {"m": "two", "a": 1.984}}], "xl": "t (자유도 99)", "h": 260}</script></figure></div><p class="lc-take"><b>핵심</b> 대표본에서는 t와 z가 거의 같다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -462,7 +471,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>"어? 신뢰구간이 훨씬 넓어졌네!" 표본이 작아 불확실성이 커졌습니다. 카페가 이 구간으로 주문량을 정한다면 상한 542ml까지 대비해야 합니다.</div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;ci&quot;, &quot;title&quot;: &quot;대학생 커피 섭취량 평균의 95% 구간 (ml)&quot;, &quot;x&quot;: [440, 560], &quot;items&quot;: [{&quot;l&quot;: &quot;① 모분산 앎 (z, 100명)&quot;, &quot;lo&quot;: 480.4, &quot;hi&quot;: 519.6, &quot;m&quot;: 500, &quot;c&quot;: &quot;#2a63c9&quot;}, {&quot;l&quot;: &quot;② 대표본 (t, 130명)&quot;, &quot;lo&quot;: 483.5, &quot;hi&quot;: 516.5, &quot;m&quot;: 500, &quot;c&quot;: &quot;#118a5a&quot;}, {&quot;l&quot;: &quot;③ 소표본 (t, 20명)&quot;, &quot;lo&quot;: 457.9, &quot;hi&quot;: 542.1, &quot;m&quot;: 500, &quot;c&quot;: &quot;#a8459f&quot;}], &quot;h&quot;: 230, &quot;l&quot;: 180}' aria-label="대학생 커피 섭취량 평균의 95% 구간 (ml)"></canvas></div><figcaption><b>[그림2]</b> 세 상황의 평균 신뢰구간 비교</figcaption></figure>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>③ σ 모름, 소표본 — t 필수</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>n = 8, t 구간 40개.</p></div></div></div><figure class="lc-fig"><canvas aria-label="③ σ 모름, 소표본 — t 필수"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "norm", "m": 9, "s": 4}, "mu": 9, "n": 8, "reps": 40, "method": "t", "conf": 0.95, "range": [3, 15], "xl": "대기시간(분)", "muLabel": "참값", "dg": 0, "seed": 93}</script></figure></div><p class="lc-take"><b>핵심</b> 소표본은 t, 구간이 넓다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -479,7 +491,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>"대학생들의 커피 섭취량 차이가 이 정도 범위 안에 있을 것이다." 표준편차가 100ml 안팎이면 톨·그란데·벤티처럼 세 가지 사이즈는 갖춰야 합니다.</div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dist&quot;, &quot;d&quot;: &quot;chi&quot;, &quot;df&quot;: 19, &quot;alpha&quot;: 0.05, &quot;tail&quot;: &quot;two&quot;, &quot;x&quot;: [0, 45]}' aria-label="그래프"></canvas></div><figcaption><b>[그림3]</b> χ²(19)와 양쪽 2.5% 지점</figcaption></figure>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>커피 섭취량의 분산 — χ² 구간</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>n = 20, 자유도 19의 가운데 95%.</p></div></div></div><figure class="lc-fig"><canvas aria-label="커피 섭취량의 분산 — χ² 구간"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "chi", "range": [0, 45], "frames": [{"df": 19, "shade": {"m": "btw", "a": 8.91, "b": 32.85}}], "xl": "χ²(19)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 분산 구간은 비대칭.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -494,7 +509,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="fix"><h4>한 번 더 짚어 보기</h4><ul><li>대립가설이 "다르다"(양쪽)이고 큰 분산을 분자에 놓았다면, 엄밀히는 오른쪽 2.5% 임계값 F<sub>0.025</sub>(19, 17) ≈ 2.63과 비교합니다. 1.56은 두 기준 모두보다 작아 결론은 같습니다. 이 부분은 5장 가설검정에서 자세히 다룹니다.</li></ul></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dist&quot;, &quot;d&quot;: &quot;f&quot;, &quot;df&quot;: 19, &quot;df2&quot;: 17, &quot;alpha&quot;: 0.05, &quot;tail&quot;: &quot;right&quot;, &quot;stat&quot;: 1.5625, &quot;statLabel&quot;: &quot;F&quot;, &quot;x&quot;: [0, 4]}' aria-label="그래프"></canvas></div><figcaption><b>[그림4]</b> F(19, 17) 분포와 F = 1.56의 위치</figcaption></figure>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>남녀 분산 비교 — F 구간</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>자유도 (14, 14)의 가운데 95%.</p></div></div></div><figure class="lc-fig"><canvas aria-label="남녀 분산 비교 — F 구간"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "f", "range": [0, 5], "frames": [{"d1": 14, "d2": 14, "shade": {"m": "btw", "a": 0.336, "b": 2.979}}], "xl": "F(14, 14)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> F 구간 안에 1이 있으면 분산이 같다고 볼 수 있다.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -504,7 +522,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="steps"><div><h4>1. 일일 판매량 계획</h4><p>평균 추정치로 기본 주문량을 정하고, 신뢰구간 상한으로 최대 준비량을 정합니다.</p></div><div><h4>2. 메뉴 구성 전략</h4><p>분산이 크면 다양한 사이즈와 농도를 준비하고, 작으면 표준 메뉴 위주로 운영합니다.</p></div><div><h4>3. 성별 맞춤 마케팅</h4><p>남녀 분산 차이가 있으면 성별별 차별화 전략, 없으면 통합 마케팅 전략.</p></div></div>
 <div class="ai"><h4>AI 판단 코너 — 이 결과, 그대로 믿어도 될까?</h4><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">주판봇</b><p>평균 500ml니까 하루 300명이면 150L만 주문하면 끝!</p></div></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>평균의 구간은 "한 사람 평균"의 범위예요. 하루 수요는 사람 수와 날씨, 요일에 따라 더 크게 흔들려요.</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" data-img="fly_e07" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>상한으로 잡아도 하루 300명 × 542ml = 163L. 그리고 시험 기간엔 평소보다 훨씬 많이 마실걸. 기간별로 따로 봐야 해.</p></div></div></div>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>카페테리아 — 점심 대기시간 기록</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>30일간 점심 평균 대기시간.</p></div></div></div><figure class="lc-fig"><canvas aria-label="카페테리아 — 점심 대기시간 기록"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "line", "gen": [{"name": "대기시간", "base": 9, "amp": 2, "per": 7, "sd": 1, "n": 30, "col": "#2a63c9"}], "seed": 97, "xl": "일", "yl": "분", "dg": 1, "hl": [{"v": 9, "t": "평균 9분", "col": "#c93a3a"}]}</script></figure></div><p class="lc-take"><b>핵심</b> 운영 결정은 구간과 추이를 함께 본다.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 

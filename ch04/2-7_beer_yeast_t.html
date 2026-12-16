@@ -416,7 +416,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="talk"><div class="tl">단계 대화 — 실험 전에</div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>표본 크기별로 1.96 구간과 t 구간의 적중률을 비교해 봐요.</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">주판봇</b><p>n = 30쯤이면 1.96 써도 되잖아?</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>"다시 실험"을 누르고 n = 3 막대부터 봐.</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">하루</b><p>n = 3이면 1.96 구간이 80% 근처, t 구간은 95% 근처예요.</p></div></div></div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var r=rng(Math.round(v.seed)), ns=[3,5,10,20,30,60], R=2000, z=zq(1-(1-v.c/100)/2), hz=[], ht=[];\nns.forEach(function(n){var a=0,b=0,t=tq(1-(1-v.c/100)/2,n-1); for(var k=0;k&lt;R;k++){var x=[]; for(var i=0;i&lt;n;i++) x.push(gauss(r)); var m=mean(x), s=sdev(x,1)/Math.sqrt(n); if(Math.abs(m)&lt;=z*s) a++; if(Math.abs(m)&lt;=t*s) b++;} hz.push(a/R); ht.push(b/R);});\nreturn {rows:ns.map(function(n,i){return [&#x27;n = &#x27;+n,&#x27;z: &#x27;+(hz[i]*100).toFixed(1)+&#x27;% · t: &#x27;+(ht[i]*100).toFixed(1)+&#x27;%&#x27;];}),fx:{type:&#x27;bars&#x27;,title:&#x27;1.96(z) 구간의 적중률 — 빨간 선이 약속한 수준&#x27;,labels:ns.map(function(n){return &#x27;n=&#x27;+n;}),values:hz,pct:true,max:1.05,cols:hz.map(function(q){return q&lt;v.c/100-0.02?C.eye:C.info;}),hline:[v.c/100,&#x27;약속 &#x27;+v.c+&#x27;%&#x27;],h:240},say:&#x27;t 구간은 모든 n에서 약속한 수준 근처를 지켜요.&#x27;};&quot;}"><h4>적중률 모의실험 — 표본 크기별로 2,000번씩</h4><div class="ins"><label>난수 시드 (바꾸면 다시 실험)<input type="number" step="any" data-k="seed" value="1"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="적중률 모의실험 — 표본 크기별로 2,000번씩"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>5병 × 1.96 — 적중률 88%</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>효모 5병씩, 1.96으로 구간 100개.</p></div></div></div><figure class="lc-fig"><canvas aria-label="5병 × 1.96 — 적중률 88%"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ci", "d": {"t": "norm", "m": 100, "s": 6}, "mu": 100, "n": 5, "reps": 100, "crit": 1.96, "conf": 0.95, "range": [84, 116], "xl": "효모 농도", "muLabel": "참 농도", "dg": 0, "seed": 73}</script></figure></div><p class="lc-take"><b>핵심</b> 소표본에서 z를 쓰면 약속한 95%를 못 지킨다.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -440,7 +443,10 @@ import numpy as np
 x = np.array([4.1, 4.6, 3.8, 4.4, 4.0, 4.9, 3.7, 4.3])
 stats.t.interval(0.95, df=len(x)-1, loc=x.mean(), scale=stats.sem(x))   # sem = s/√n</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>t(4) = 2.776 — 효모 시료 계산</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>5병 평균 ± 2.776 × s/√5. t(4)의 양쪽 2.5%를 칠해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="t(4) = 2.776 — 효모 시료 계산"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-6, 6], "ref": {"kind": "norm", "m": 0, "s": 1}, "frames": [{"df": 4, "shade": {"m": "two", "a": 2.776}}], "xl": "t (자유도 4)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 자유도에 맞는 임계값으로 구간을 만든다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -451,7 +457,10 @@ stats.t.interval(0.95, df=len(x)-1, loc=x.mean(), scale=stats.sem(x))   # sem = 
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var ns=[3,4,5,8,10,16,30], w=ns.map(function(n){return 2*tq(1-(1-v.c/100)/2,n-1)*v.s/Math.sqrt(n);});\nreturn {rows:ns.map(function(n,i){return [&#x27;n = &#x27;+n,&#x27;폭 &#x27;+w[i].toFixed(3)];}),fx:{type:&#x27;bars&#x27;,title:&#x27;구간 폭 (같은 표준편차)&#x27;,labels:ns.map(function(n){return &#x27;n=&#x27;+n;}),values:w,h:220},say:&#x27;처음 몇 병을 더 여는 효과가 가장 커요.&#x27;};&quot;}"><h4>시료 수와 구간 폭</h4><div class="ins"><label>표준편차 (예상)<input type="number" step="any" data-k="s" value="0.4"></label><label>신뢰수준 %<input type="number" step="any" data-k="c" value="95"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="시료 수와 구간 폭"></canvas></div></div></div>
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>사용자 인터뷰 6명, 파일럿 실험 5회처럼 작은 표본의 평균을 보고할 때는 t 구간을 씁니다. 몇 개를 더 모을지는 위 표처럼 "폭이 얼마나 줄어드는가"로 정합니다.</div>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>정직한 대가 — 같은 표본, z 구간 vs t 구간 폭</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>σ ≈ 6일 때 반폭: z 1.96 × 6/√5 = 5.3, t 2.776 × 6/√5 = 7.4.</p></div></div></div><figure class="lc-fig"><canvas aria-label="정직한 대가 — 같은 표본, z 구간 vs t 구간 폭"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["z 반폭", "t 반폭"], "frames": [[5.26, 7.45]], "unit": "반폭", "dg": 2, "colors": ["#5f6479", "#118a5a"]}</script></figure></div><p class="lc-take"><b>핵심</b> t 구간은 1.4배 넓지만 95%를 지킨다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 

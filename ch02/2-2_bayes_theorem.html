@@ -416,7 +416,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="whymath"><div class="why"><h4>왜 이 방법을 쓰나</h4><p>조건부확률은 특정 상황이 주어졌을(given) 때의 확률입니다. 양성 판정을 A, 보균을 B라고 하면</p><p>• 키트 정확도 90%: <b>P(A|B)</b> = P(A∩B) ÷ P(B) = 0.9 — 보균자일 때 양성일 확률<br>• 우리가 알고 싶은 것: <b>P(B|A)</b> = P(B∩A) ÷ P(A) — 양성일 때 보균자일 확률</p><p class="easy"><b>쉽게 말하면</b> — 분자는 같고 분모가 다릅니다. 한쪽은 "보균자 전체", 다른 쪽은 "양성자 전체"로 나눕니다.</p></div>
 <div class="mq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>분자가 같으면 두 확률도 비슷하지 않아요?</p></div></div><p>분모가 크게 다를 수 있어요. 보균자는 10명뿐이지만 양성자는 정상인 중 오경보까지 합쳐 1,000명이 넘습니다. 그래서 두 확률이 90%와 0.9%로 백 배나 차이 나죠.</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">하루</b><p>뒤집으려면 분모 P(양성)를 따로 계산해야겠네요!</p></div></div></div></div>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>양성 판정 — 확률나무로 보기</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>감염률 0.1%, 민감도 90%, 위양성 10%. 가지 끝 확률은 곱으로 구해요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>양성 = 빨간 가지 둘의 합. 그중 감염 가지의 비율이 답이에요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="양성 판정 — 확률나무로 보기"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ptree", "root": "사람", "a": ["감염", "비감염"], "pa": [0.001, 0.999], "b": [["양성", "음성"], ["양성", "음성"]], "pb": [[0.9, 0.1], [0.1, 0.9]], "hl": [[0, 0], [1, 0]], "hlLabel": "P(양성)", "ask": "P(감염 | 양성)", "num": [[0, 0]], "h": 320, "dur": 9000}</script></figure></div><p class="lc-take"><b>핵심</b> P(감염|양성) = 0.0009 ÷ 0.1008 ≈ 0.9%.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -430,7 +433,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="mq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>분모의 긴 합은 왜 필요해요?</p></div></div><p>양성은 두 길로 나옵니다. 보균자가 양성(진짜), 정상인이 양성(오경보). 두 길의 확률을 더한 것이 P(양성)입니다: P(양성) = P(양성|보균)P(보균) + P(양성|정상)P(정상).</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">하루</b><p>"양성이 나오는 모든 길"을 더하는 거군요!</p></div></div></div></div>
 <div class="recap"><b class="k">30초 복습 · </b>베이즈 정리 = 곱셈 공식 두 개를 맞붙인 것 + 분모를 분할로 펼친 것.</div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>입장 바꾸기 — P(양성|감염)과 P(감염|양성)은 다르다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>90%는 "감염자 중 양성 비율", 우리가 궁금한 건 "양성자 중 감염 비율". 분모가 달라.</p></div></div></div><figure class="lc-fig"><canvas aria-label="입장 바꾸기 — P(양성|감염)과 P(감염|양성)은 다르다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["P(양성 | 감염)", "P(감염 | 양성)"], "frames": [[90, 0], [90, 0.9]], "labels": ["검사의 성능", "우리가 궁금한 것"], "unit": "%", "suf": "%", "dg": 1, "ymax": 100, "colors": ["#2a63c9", "#c93a3a"]}</script></figure></div><p class="lc-take"><b>핵심</b> 조건과 결과의 자리를 바꾸면 전혀 다른 확률이 된다. 베이즈 정리가 둘을 잇는다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -455,7 +461,10 @@ B2 = AC * 0.10       # 정상인을 양성으로
 B = B1 + B2          # P(양성) = 0.1008
 K = 0.90 * A / B     # P(보균|양성) = 0.008928571</code></pre><p class="cm">보균 비율 → 정상인 비율 → 양성 확률 → 양성일 때 보균 확률 순서로 계산합니다.</p></div></details><p><a href="https://colab.research.google.com/drive/1QM7zerfmY0UOyjgSiSfpiS9AewzHKxfK?usp=sharing" target="_blank" rel="noopener">모의 문제 풀이 (Colab)</a> · <a href="https://app.notion.com/p/1d517a4520ed823c8ff501a24ec21b13" target="_blank" rel="noopener">실습: 베이즈정리·조건부확률</a></p></div></details>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>혼동행렬을 사람 수로 — 1만 명 검사</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>감염률 0.1%, 민감도·특이도 90%로 1만 명을 검사해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="혼동행렬을 사람 수로 — 1만 명 검사"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bayespop", "N": 10000, "cols": 125, "prev": 0.001, "sens": 0.9, "spec": 0.9, "popLabel": "검사받은 사람", "h": 340, "dur": 11000, "seed": 47}</script></figure></div><p class="lc-take"><b>핵심</b> 진양성 9명, 위양성 999명 — 사전확률이 낮으면 양성의 대부분이 오진이다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -476,7 +485,10 @@ print(adbyspam * spam / ad)                      # 0.4444
 savebyspam = 16/30; save = 25/100
 print(adbyspam * savebyspam * spam / (ad * save))  # 0.9481</code></pre><p class="cm">단어 하나일 때와 둘일 때의 스팸 확률</p></div></details><p><a href="https://app.notion.com/p/7df17a4520ed823cb6d0018358d24100" target="_blank" rel="noopener">베이즈 정리: 실제사례</a></p></div></details>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>나이브 베이즈 — 단어마다 스팸 확률이 움직인다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>"무료"(×4), "당첨"(×3), "회의록"(×0.5), "계좌"(×6)가 차례로 나와요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="나이브 베이즈 — 단어마다 스팸 확률이 움직인다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "line", "series": [{"name": "스팸 확률", "data": [40, 72.7, 88.9, 80, 96], "col": "#c93a3a"}], "xlab": ["처음", "무료", "당첨", "회의록", "계좌"], "xl": "읽은 단어", "yl": "%", "ymin": 0, "ymax": 100, "dg": 1, "unit": "%"}</script></figure></div><p class="lc-take"><b>핵심</b> 단어 하나하나의 가능도비를 곱해 사후확률을 업데이트한다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -496,7 +508,10 @@ print(adbyspam * savebyspam * spam / (ad * save))  # 0.9481</code></pre><p class
 <div class="steps"><div><h4>사전확률 설정의 어려움</h4><p>30%로 둘지 50%로 둘지에 따라 결과가 크게 달라진다. 보수적 전문가 20%, 비관적 전문가 60%면 같은 증거로 반대 결론도 가능</p></div><div><h4>독립성 가정의 한계</h4><p>'신뢰도 낮은 출처'와 '선정적 제목'은 함께 나타나기 쉽다</p></div><div><h4>신중한 해석</h4><p>절대적 진실이 아니라 참고 지표. 50~80%의 애매한 결과는 추가 검증과 여러 사전확률로 민감도 분석</p></div></div>
 <div class="ai"><h4>AI 판단 코너 — 이 결과, 그대로 믿어도 될까?</h4><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="chart" data-img="robo_e09" alt="" aria-hidden="true"><div><b class="name">주판봇</b><p>AI 판별기가 98.6%래. 이 기사는 100% 가짜니까 바로 삭제!</p></div></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>사전확률 30%와 증거 독립 가정 위에서 나온 숫자예요. 그 가정이 이 매체에도 맞을까요?</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" data-img="fly_e07" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>출처와 제목이 같이 다니면 증거를 두 번 센 셈이야. 다른 사전확률로 다시 돌려 보고, 원문 출처를 교차 확인해.</p></div></div></div>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>순차적 업데이트 — 오늘의 사후가 내일의 사전</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>가짜일 확률 20%에서 출발, 증거마다 가능도비 2.5, 2.5, 0.4, 3, 3, 3.</p></div></div></div><figure class="lc-fig"><canvas aria-label="순차적 업데이트 — 오늘의 사후가 내일의 사전"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["처음", "증거1", "증거2", "증거3", "증거4", "증거5", "증거6"], "frames": [[20, 38.5, 61, 38.5, 65.2, 84.9, 94.4]], "unit": "%", "suf": "%", "dg": 1, "ymax": 100}</script></figure></div><p class="lc-take"><b>핵심</b> 증거가 쌓일 때마다 확률을 고친다. 반대 증거가 오면 내려간다.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -510,7 +525,10 @@ print(adbyspam * savebyspam * spam / (ad * save))  # 0.9481</code></pre><p class
 <div class="calc" data-calc="{&quot;f&quot;: &quot;if(v.pa&lt;0||v.pa&gt;1) throw 0; var num=v.la*v.pa, den=num+v.lb*(1-v.pa), post=num/den;\nreturn {rows:[[&#x27;분자 P(증거|A)P(A)&#x27;,num.toFixed(4)],[&#x27;분모 P(증거)&#x27;,den.toFixed(4)],[&#x27;P(A|증거)&#x27;,(100*post).toFixed(2)+&#x27;%&#x27;]],say:&#x27;과제 2는 0.8, 0.95, 0.02를 넣으면 돼요.&#x27;};&quot;}"><h4>두 갈래 베이즈 계산기 — 과제 1·2를 직접 넣어 보세요</h4><div class="ins"><label>가설 A의 사전확률<input type="number" step="any" data-k="pa" value="0.5"></label><label>A일 때 증거가 나올 확률<input type="number" step="any" data-k="la" value="0.1"></label><label>A가 아닐 때 증거가 나올 확률<input type="number" step="any" data-k="lb" value="0.15"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="두 갈래 베이즈 계산기 — 과제 1·2를 직접 넣어 보세요"></canvas></div></div></div>
 <p class="note">함께 볼 자료: <a href="https://app.notion.com/p/33117a4520ed838c89fd01ce5b33be42" target="_blank" rel="noopener">베이즈정리: 추가문제</a> · <a href="https://claude.site/artifacts/135e4f5a-6cfb-4a86-ad56-6ca97c877877" target="_blank" rel="noopener">감염률 추가 문제</a></p>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>건빵 공장 — 불량이 어느 라인에서 왔을까</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>라인 A가 60%, B가 40%를 만들고, 불량률은 A 2%, B 5%예요.</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">주판봇<small>해설</small></b><p>불량 하나를 집었을 때 B에서 왔을 확률은?</p></div></div></div><figure class="lc-fig"><canvas aria-label="건빵 공장 — 불량이 어느 라인에서 왔을까"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ptree", "root": "건빵", "a": ["라인 A", "라인 B"], "pa": [0.6, 0.4], "b": [["불량", "정상"], ["불량", "정상"]], "pb": [[0.02, 0.98], [0.05, 0.95]], "hl": [[0, 0], [1, 0]], "hlLabel": "P(불량)", "ask": "P(B | 불량)", "num": [[1, 0]], "h": 320, "dur": 9000}</script></figure></div><p class="lc-take"><b>핵심</b> P(B|불량) = 0.02 ÷ 0.032 = 0.625 — 생산은 적어도 불량은 B에서 더 많이 온다.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -527,7 +545,10 @@ print(adbyspam * savebyspam * spam / (ad * save))  # 0.9481</code></pre><p class
 <p>몬티홀 딜레마는 "인간은 합리적으로 효용을 극대화한다"는 전통 경제학의 가정을 찌르는 사례입니다. 바꾸는 게 합리적인데도 대부분 바꾸지 않았죠. 실제 행동을 심리학·사회학·생리학으로 보는 분야가 <b>행동경제학</b>(Behavioral Economics)입니다.</p>
 <p class="note">함께 볼 영상: <a href="https://youtu.be/AXB6r-hjsig" target="_blank" rel="noopener">영화 「21」 몬티홀 장면</a> · 더 읽을거리: <a href="https://angeloyeo.github.io/2020/01/09/Bayes_rule.html" target="_blank" rel="noopener">베이즈 정리의 의미</a> · <a href="https://j1w2k3.tistory.com/1009" target="_blank" rel="noopener">[확률과 통계 이론] 베이즈 정리</a> · <a href="https://www.synapsoft.co.kr/blog/6002" target="_blank" rel="noopener">조건부 확률(베이지안)의 이해를 위한 예제 및 풀이</a></p>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>몬티홀 — 확률나무로 보면</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>처음 고른 문이 자동차일 확률 1/3, 염소일 확률 2/3. 바꾸면 이기는 가지를 칠해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="몬티홀 — 확률나무로 보면"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ptree", "root": "처음 선택", "a": ["자동차 문", "염소 문"], "pa": [0.3333333333333333, 0.6666666666666666], "b": [["그대로 → 승", "바꿈 → 패"], ["그대로 → 패", "바꿈 → 승"]], "pb": [[1, 1], [1, 1]], "hl": [[1, 1]], "hlLabel": "P(바꿔서 승리)", "h": 320, "dur": 9000}</script></figure></div><p class="lc-take"><b>핵심</b> 바꾸면 이기는 경우 = 처음에 염소를 고른 경우 = 2/3.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 
@@ -544,7 +565,10 @@ print(adbyspam * savebyspam * spam / (ad * save))  # 0.9481</code></pre><p class
 <div class="talk"><div class="tl">단계 대화 — 실험 전에</div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>새 직장동료를 만날 때도 쓸 수 있을까요?</p></div></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>사람은 데이터가 아니지만, 첫인상이라는 사전확률에서 시작해 행동이라는 증거로 고칠 수 있어요. 약속을 지키는지, 말과 행동이 일치하는지 여러 상황의 패턴을 보세요. 한 번의 실수로 판단하지 말고요.</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>사전확률을 너무 극단적으로 잡지 마. "원래 이런 사람이야"로 고정하면 업데이트가 안 돼.</p></div></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">박사</b><p>확실성보다 확률적 사고, 고정관념보다 유연한 업데이트. 그게 베이지안 사고방식이에요.</p></div></div></div>
 <p class="note">함께 볼 자료: <a href="https://app.notion.com/p/ca717a4520ed837ba11a814b36ffb9bf" target="_blank" rel="noopener">활용사례: 보이스피싱 및 스미싱</a></p>
 
-<div class="quiz" data-quiz="lv8"></div>
+<div class="lc-inline" id="anim-lv8"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>사전확률을 바꿔 가며 — 사후확률 곡선</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>민감도·특이도 95% 검사에서 유병률을 0.1% → 50%로 바꿀 때 P(병|양성)이에요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="사전확률을 바꿔 가며 — 사후확률 곡선"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "line", "series": [{"name": "P(병|양성)", "data": [1.9, 3.7, 8.7, 16.1, 27.9, 50.0, 67.9, 82.6, 89.1, 95.0], "col": "#7445cf"}], "xlab": ["0.1%", "0.2%", "0.5%", "1%", "2%", "5%", "10%", "20%", "30%", "50%"], "xl": "유병률(사전확률)", "yl": "%", "ymin": 0, "ymax": 100, "dg": 1, "unit": "%"}</script></figure></div><p class="lc-take"><b>핵심</b> 같은 검사라도 사전확률에 따라 사후확률이 2%에서 95%까지 달라진다.</p></div><div class="quiz" data-quiz="lv8"></div>
 </div>
 </section>
 

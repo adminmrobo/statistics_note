@@ -418,7 +418,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>주관적 관점에서는 같은 사건에도 사람마다 다른 확률을 줄 수 있습니다. 중요한 것은 새 정보가 들어올 때 <b>어떻게 고치느냐</b>이고, 그 공식이 다음 단계의 조건부확률, 2.2의 베이즈 정리입니다.</div>
 <p class="note">함께 볼 자료: <a href="https://claude.site/artifacts/686b3bde-d0c7-4849-919d-dcb840a40367" target="_blank" rel="noopener">조건부확률</a> · <a href="https://app.notion.com/p/43017a4520ed82ac842f013603eb2c50" target="_blank" rel="noopener">확률실습: 동전 및 주사위 던지기 + 로또</a></p>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>확률 = 긴 반복의 비율 — 주사위 6이 나올 확률</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>주사위를 2,000번 던지며 6의 비율을 세 사람이 동시에 기록해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="확률 = 긴 반복의 비율 — 주사위 6이 나올 확률"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "walk", "p": 0.16666666666666666, "n": 2000, "paths": 3, "yl": "6이 나온 비율", "seed": 7}</script></figure></div><p class="lc-take"><b>핵심</b> 시행이 늘수록 상대도수는 1/6 ≈ 16.7%로 다가간다.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -440,7 +443,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="ans"><b class="k">답 · </b>① <b>1/4</b> ② <b>1/3</b> — 첫째 카드가 2라는 정보가 4가 나올 확률을 1/4에서 1/3로 바꿨습니다.</div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var N=Math.round(v.n); if(N&lt;2||v.a&lt;1||v.b&lt;1||v.a&gt;N||v.b&gt;N) throw 0; var tot=N*(N-1), joint=(v.a===v.b)?0:1/tot, pa=1/N, pb=1/N;\nreturn {rows:[[&#x27;전체 경우의 수 N × (N − 1)&#x27;,tot],[&#x27;P(T2 = &#x27;+v.b+&#x27;) 한계확률&#x27;,&#x27;1/&#x27;+N+&#x27; = &#x27;+pb.toFixed(4)],[&#x27;P(T1 = &#x27;+v.a+&#x27; ∩ T2 = &#x27;+v.b+&#x27;)&#x27;,(joint?&#x27;1/&#x27;+tot:&#x27;0&#x27;)],[&#x27;P(T2 = &#x27;+v.b+&#x27; | T1 = &#x27;+v.a+&#x27;)&#x27;,(joint/pa).toFixed(4)+(joint?&#x27; = 1/&#x27;+(N-1):&#x27;&#x27;)]],say:&#x27;같은 숫자를 넣으면 0이 돼요. 비복원이라 같은 카드가 두 번 나올 수 없거든요.&#x27;};&quot;}"><h4>조건부확률 계산기 — 숫자 카드 N장에서 비복원 2장</h4><div class="ins"><label>카드 장수 N<input type="number" step="any" data-k="n" value="4"></label><label>첫째 카드 숫자 a<input type="number" step="any" data-k="a" value="2"></label><label>둘째 카드 숫자 b<input type="number" step="any" data-k="b" value="4"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="조건부확률 계산기 — 숫자 카드 N장에서 비복원 2장"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>조건이 붙으면 확률이 바뀐다 — 카드 한 장</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>카드 52장 중 하트(13장)와 그림카드(J·Q·K 12장)를 세요. "그림카드라는 조건"에서 하트일 확률은?</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>P(하트 | 그림카드) = 3 ÷ 12 = 0.25 = P(하트). 이 둘은 독립이에요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="조건이 붙으면 확률이 바뀐다 — 카드 한 장"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "cond", "N": 52, "cols": 13, "pA": 0.25, "pB": 0.23076923076923078, "pAB": 0.057692307692307696, "A": "하트", "B": "그림카드", "uLabel": "카드", "unit": "장", "h": 300, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 조건부확률 = 조건 안에서의 비율. 조건을 붙여도 같으면 독립이다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -455,7 +461,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="prob"><div class="ph"><span class="k">실제 사례</span>도박꾼의 오류 — 1913년 몬테카를로 카지노</div><div class="pb"><p>룰렛 공이 26번 연속 검은색에 멈추자 플레이어들은 "이제 빨간색 차례"라며 거액을 걸었습니다. 그러나 매 판은 독립이라 빨간색 확률은 그대로였습니다. 동전 앞면이 10번 연속 나온 뒤에도 다음 뒷면 확률은 여전히 1/2입니다.</p></div></div>
 <p class="note">함께 볼 자료: <a href="https://claude.site/artifacts/79bc2c67-c1a0-4d41-a87c-82e111510e57" target="_blank" rel="noopener">확률의 독립과 종속 비교</a></p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>독립인가 종속인가 — 우산과 비</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>100일 중 비 온 날 30일, 우산 들고 나온 날 35일, 둘 다 27일이에요.</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>비가 온다는 조건에서 우산 확률은 90%. 전체 35%와 전혀 달라. 종속이야.</p></div></div></div><figure class="lc-fig"><canvas aria-label="독립인가 종속인가 — 우산과 비"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "cond", "N": 100, "cols": 10, "pA": 0.35, "pB": 0.3, "pAB": 0.27, "A": "우산", "B": "비", "uLabel": "날", "unit": "일", "h": 300, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> P(A|B) ≠ P(A)면 종속, 같으면 독립이다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -470,7 +479,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="ans"><b class="k">답 · </b>유럽식(0 하나) 룰렛 빨강 베팅의 하우스 엣지는 <b>1/37 ≈ 2.70%</b>입니다. 한 판은 이길 수 있어도 1,000판이면 기대 손실이 약 27만 원(1만 원씩)입니다.</div>
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>카지노는 한 판의 승부가 아니라 <b>수많은 판의 기댓값</b>으로 이깁니다. 대수의 법칙이 이 작은 차이를 확실한 이익으로 바꿉니다.</div>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>하우스 엣지 — 판이 쌓이면 카지노 쪽으로</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>유럽식 룰렛 빨강에 1만 원씩 2,000판, 다섯 명의 누적 손익이에요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="하우스 엣지 — 판이 쌓이면 카지노 쪽으로"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "walk", "mode": "cum", "p": 0.4864864864864865, "win": 1, "lose": -1, "n": 2000, "paths": 5, "yl": "누적 손익(만 원)", "unit": "만 원", "seed": 19}</script></figure></div><p class="lc-take"><b>핵심</b> 기댓값이 음수인 게임은 오래 할수록 손실이 기댓값 선으로 수렴한다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -486,7 +498,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p class="note">함께 볼 자료: <a href="https://claude.site/artifacts/89946be6-259f-4155-9b72-a6d80c48379b" target="_blank" rel="noopener">상관관계 / 인과관계 비교</a> · <a href="https://claude.site/artifacts/50fcdbc6-abe8-46f2-9175-cfa89588607e" target="_blank" rel="noopener">상관계수의 활용 사례: 헤지(투자전략)</a> · <a href="https://claude.site/artifacts/9583b7fc-2021-450e-999b-dfff1b9a345a" target="_blank" rel="noopener">노이즈 캔슬링 코드</a> (<a href="https://colab.research.google.com/drive/1DNtO3U6Y1gMSqicxF9_C76xv1e6AE_wM?usp=sharing" target="_blank" rel="noopener">Colab</a>) · <a href="https://colab.research.google.com/drive/1d0kIt8LTeISZzJ1XyQiU9koZ4nVGDWgr?usp=sharing" target="_blank" rel="noopener">상관관계 실습: 주가 데이터 (Colab)</a></p>
 <p class="note">노이즈 캔슬링은 소음과 상관계수 −1인(정반대 모양) 소리를 더해 상쇄하는 원리이고, 헤지는 서로 반대로 움직이는(음의 상관) 자산을 함께 들고 손실을 줄이는 원리입니다. 계산은 2.3에서 다룹니다.</p>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>두 주식이 같이 떨어질 확률 — 독립 가정의 위험</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>A 하락 40%, B 하락 40%. 독립이면 둘 다 하락 16%, 실제 자료는 30%예요.</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>위기 때는 다 같이 떨어져. 독립이라 가정하면 위험을 반으로 착각해.</p></div></div></div><figure class="lc-fig"><canvas aria-label="두 주식이 같이 떨어질 확률 — 독립 가정의 위험"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "cond", "N": 100, "cols": 10, "pA": 0.4, "pB": 0.4, "pAB": 0.3, "A": "A 하락", "B": "B 하락", "uLabel": "거래일", "unit": "일", "h": 300, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 독립이면 P(A∩B) = P(A)P(B). 실제 동반 하락이 더 많다면 종속이다.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -507,7 +522,10 @@ results = cumulative_heads / np.arange(1, n_trials + 1)</code></pre><p class="cm
 <h3>확률실습 — 주사위와 로또</h3>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var c=0; for(var a=1;a&lt;=6;a++) for(var b=1;b&lt;=6;b++) if(a+b===v.s) c++; var L=Math.round(choose(v.n,v.k));\nreturn {rows:[[&#x27;주사위 합 &#x27;+v.s+&#x27;이 나오는 경우&#x27;,c+&#x27; / 36 = &#x27;+(c/36).toFixed(4)],[&#x27;로또 1등 경우의 수 C(&#x27;+v.n+&#x27;, &#x27;+v.k+&#x27;)&#x27;,L.toLocaleString()],[&#x27;로또 1등 확률&#x27;,&#x27;1 / &#x27;+L.toLocaleString()]],say:&#x27;합 7이 가장 흔해요(6가지). 로또 1등은 약 814만 분의 1이에요.&#x27;};&quot;}"><h4>주사위·로또 확률 계산기</h4><div class="ins"><label>주사위 두 개 눈의 합<input type="number" step="any" data-k="s" value="7"></label><label>로또 전체 번호 수<input type="number" step="any" data-k="n" value="45"></label><label>고르는 번호 수<input type="number" step="any" data-k="k" value="6"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="주사위·로또 확률 계산기"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>동전던지기 시뮬레이션 — 10번, 100번, 10,000번</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>앞면 비율의 흔들림 폭이 시행 횟수에 따라 어떻게 줄어드는지 봐요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="동전던지기 시뮬레이션 — 10번, 100번, 10,000번"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "walk", "p": 0.5, "n": 10000, "paths": 4, "yl": "앞면 비율", "seed": 29}</script></figure></div><p class="lc-take"><b>핵심</b> 흔들림은 대략 1/√n에 비례해 줄어든다(대수의 법칙).</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -522,7 +540,10 @@ results = cumulative_heads / np.arange(1, n_trials + 1)</code></pre><p class="cm
 <div class="talk"><div class="tl">단계 대화 — 실험 전에</div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>IT 업계에서는요?</p></div></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>새 화면을 시험할 때 사용자를 동전던지기처럼 무작위로 반씩 나눠 기존 버전과 새 버전을 보여 줘요(A/B 테스트). 처음엔 변동이 크지만 표본이 커질수록 진짜 효과가 드러나서 보통 수천~수만 명 단위로 해요.</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">하루</b><p>'H', 'T' 대신 'click', 'no_click'을 세는 거네요. 버튼 색 하나로도 매출이 몇 %씩 바뀐대요.</p></div></div></div>
 <p class="note">함께 볼 자료: <a href="https://app.notion.com/p/ca717a4520ed837ba11a814b36ffb9bf" target="_blank" rel="noopener">활용사례: 보이스피싱 및 스미싱</a></p>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>현업 — 하루 불량 건수의 분포</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>한 라인의 하루 불량 건수 200일 치예요. 평균 3건.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>드문 사건의 개수는 포아송분포 모양이 돼요. 3장에서 이름을 붙여요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="현업 — 하루 불량 건수의 분포"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "pois", "l": 3}, "n": 200, "bins": [-0.5, 12.5, 13], "xl": "하루 불량 건수", "dg": 2, "pdf": null}</script></figure></div><p class="lc-take"><b>핵심</b> 현업 자료는 확률분포의 모양으로 요약된다.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 

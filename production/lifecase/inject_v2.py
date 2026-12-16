@@ -30,7 +30,9 @@ def dict_html(ids):
 <h2>확률분포 딕셔너리 — 이 편에 나오는 분포</h2>
 <p class="lc-lead">분포마다 이야기, 식, 평균·분산, 쓰임새, 파이썬 호출을 모았습니다. 차트는 매개변수가 바뀔 때 모양이 어떻게 변하는지 보여 주고, 보라 띠는 평균 ± 1 표준편차입니다. 21개 분포의 관계 지도는 <a href="{K.DICT_URL}">확률분포 딕셔너리</a>에서 볼 수 있어요.</p>
 {''.join(cards)}</div></section>'''
-pages=sorted(set(K.K)|set(K.DICTP))
+if __name__=="__main__":
+  pass
+pages=[] if __name__!="__main__" else sorted(set(K.K)|set(K.DICTP))
 for page in pages:
     fn=f'{REPO}/{page}.html';t=open(fn,encoding='utf8').read()
     if 'id="concept"' in t or 'id="dict"' in t: print('skip',page);continue

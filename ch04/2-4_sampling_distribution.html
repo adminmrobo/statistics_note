@@ -425,7 +425,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;hist&quot;, &quot;title&quot;: &quot;표본 평균소득(만 원)의 분포&quot;, &quot;n&quot;: 2000, &quot;seed&quot;: 42, &quot;mu&quot;: 415, &quot;sd&quot;: 15, &quot;x&quot;: [360, 470], &quot;bins&quot;: 30, &quot;overlay&quot;: true, &quot;marks&quot;: [[410, &quot;410&quot;], [440, &quot;440&quot;], [375, &quot;375&quot;]], &quot;stampTxt&quot;: &quot;설명용 모형&quot;}' aria-label="표본 평균소득(만 원)의 분포"></canvas></div><figcaption><b>[그림2]</b> 무작위 표본분포 — 500가구 평균소득을 2,000번 계산</figcaption></figure>
 <p>즉 모집단에서 임의로 뽑은 표본의 평균(표본평균)도 값이 변하는 <b>확률변수</b>이고, 그 확률분포를 <b>표본평균의 분포</b>라고 합니다. 이 분포에서 표본평균 X̄들의 평균과 분산도 구할 수 있습니다.</p>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>통계량도 분포를 이룬다 — 표본분산의 분포</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>σ² = 100인 모집단에서 n = 10의 표본분산을 1,500번 쌓아요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="통계량도 분포를 이룬다 — 표본분산의 분포"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "chisq", "k": 9, "mul": 11.11111111111111}, "n": 1500, "bins": [0, 300, 40], "xl": "표본분산 S²", "marks": ["mean"], "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 평균뿐 아니라 분산·비율도 표본마다 흔들리는 확률변수다.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -439,7 +442,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;normal&quot;, &quot;title&quot;: &quot;표본평균의 분포 비교&quot;, &quot;x&quot;: [85, 115], &quot;curves&quot;: [{&quot;mu&quot;: 100, &quot;sd&quot;: 4, &quot;label&quot;: &quot;n = 9 (표준편차 4)&quot;, &quot;dx&quot;: -60}, {&quot;mu&quot;: 100, &quot;sd&quot;: 3, &quot;label&quot;: &quot;n = 16 (표준편차 3)&quot;, &quot;dx&quot;: 60}, {&quot;mu&quot;: 100, &quot;sd&quot;: 12, &quot;label&quot;: &quot;모집단 (12)&quot;}]}' aria-label="표본평균의 분포 비교"></canvas></div><figcaption><b>[그림4]</b> 표본의 통계량 — 표본이 9개일 때와 16개일 때 (모집단 N(100, 12²))</figcaption></figure>
 <p>표본 숫자가 클수록 <b>표본평균의 분산</b>이 작아지는 것을 확인할 수 있습니다.</p>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>정리 1·2 — 평균은 μ, 표준편차는 σ/√n</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>전구(μ = 800, σ = 40), n = 1 → 4 → 16 → 64.</p></div></div></div><figure class="lc-fig"><canvas aria-label="정리 1·2 — 평균은 μ, 표준편차는 σ/√n"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "meansn", "d": {"t": "norm", "m": 800, "s": 40}, "ns": [1, 4, 16, 64], "reps": 900, "bins": [650, 950, 60], "xl": "표본평균 수명(시간)", "h": 300}</script></figure></div><p class="lc-take"><b>핵심</b> n을 4배 → 표준오차 절반.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -455,7 +461,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="fxbox"><div class="cwrap"><canvas class="fx" id="clt4" data-fx='{&quot;type&quot;: &quot;clt&quot;, &quot;pop&quot;: &quot;exp&quot;, &quot;n&quot;: 3, &quot;reps&quot;: 100, &quot;h&quot;: 280}' aria-label="그래프"></canvas></div><p class="fxout" aria-live="polite"></p></div></div><figcaption><b>[그림5]</b> 표본평균의 분포 — 모집단이 정규에 가까울 때 / [그림6] 정규가 아닐 때</figcaption></figure>
 <p>모집단 모양과 상관없이 표본 크기가 클수록 표본평균의 분포가 정규분포에 가까워집니다. 보통 표본 크기가 30 이상이면 중심극한정리에 의해 정규분포를 따른다고 봅니다.</p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>정규가 아닌 모집단 — 균등분포에서</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>U(0, 10) 모집단, n = 1 → 2 → 5 → 30.</p></div></div></div><figure class="lc-fig"><canvas aria-label="정규가 아닌 모집단 — 균등분포에서"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "meansn", "d": {"t": "unif", "a": 0, "b": 10}, "ns": [1, 2, 5, 30], "reps": 900, "bins": [0, 10, 50], "xl": "표본평균", "h": 300}</script></figure></div><p class="lc-take"><b>핵심</b> 평평한 모집단도 n이 커지면 종 모양 표본분포.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -468,7 +477,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="mq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>√((N − n)/(N − 1))는 언제 1에 가까워요?</p></div></div><p>N이 n보다 훨씬 크면 거의 1이라 무시해도 됩니다. N = 100,000, n = 500이면 0.9975. N = 30, n = 25면 √(5/29) = <b>0.415</b>로 표준오차가 절반 아래로 줄어듭니다.</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">하루</b><p>보통 n이 N의 5%를 넘을 때 신경 쓰면 되겠네요.</p></div></div></div></div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=v.s/Math.sqrt(v.n), f=Math.sqrt((v.N-v.n)/(v.N-1));\nreturn {rows:[[&#x27;σ/√n&#x27;,se.toFixed(4)],[&#x27;수정 계수&#x27;,f.toFixed(4)],[&#x27;수정한 표준오차&#x27;,(se*f).toFixed(4)],[&#x27;표본 비율 n/N&#x27;,(100*v.n/v.N).toFixed(1)+&#x27;%&#x27;]],say:&#x27;n/N이 5%보다 작으면 수정 계수는 거의 1이에요.&#x27;};&quot;}"><h4>유한모집단 수정 계산기</h4><div class="ins"><label>모집단 크기 N<input type="number" step="any" data-k="N" value="1000"></label><label>표본 크기 n<input type="number" step="any" data-k="n" value="10"></label><label>모표준편차 σ<input type="number" step="any" data-k="s" value="12"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="유한모집단 수정 계산기"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>유한모집단 — 비복원 추출의 흔들림이 더 작다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>모집단 50명에서 40명을 뽑으면 거의 전수조사. 수정계수 √((N−n)/(N−1)).</p></div></div></div><figure class="lc-fig"><canvas aria-label="유한모집단 — 비복원 추출의 흔들림이 더 작다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "line", "series": [{"name": "수정계수", "data": [1.0, 0.99, 0.979, 0.969, 0.958, 0.948, 0.937, 0.926, 0.915, 0.904, 0.892, 0.881, 0.869, 0.857, 0.845, 0.833, 0.821, 0.808, 0.795, 0.782, 0.769, 0.756, 0.742, 0.728, 0.714, 0.7, 0.685, 0.67, 0.655, 0.639, 0.623, 0.606, 0.589, 0.571, 0.553, 0.535, 0.515, 0.495, 0.474, 0.452, 0.429, 0.404, 0.378, 0.35, 0.319, 0.286, 0.247, 0.202, 0.143, 0.0], "col": "#7445cf"}], "xl": "표본 크기 n (N = 50)", "yl": "수정계수", "ymin": 0, "ymax": 1, "dg": 3}</script></figure></div><p class="lc-take"><b>핵심</b> n/N이 클수록 표준오차가 줄어든다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -484,7 +496,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>전구 100개를 뽑아 평균 6,400시간이 나올 일은 100번 중 2번 정도로 드뭅니다. 만약 실제로 그렇게 나왔다면 "평균수명이 5,600시간보다 길어진 것 아닐까?"를 의심할 근거가 됩니다(5장 가설검정).</div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=v.s/Math.sqrt(v.n), z=(v.a-v.mu)/se, p=1-Phi(z);\nreturn {rows:[[&#x27;표준오차&#x27;,se.toFixed(3)],[&#x27;z&#x27;,z.toFixed(3)],[&#x27;P(X̄ ≥ 기준값)&#x27;,p.toFixed(4)]],fx:{type:&#x27;normal&#x27;,x:[v.mu-4*se,v.mu+4*se],curves:[{mu:v.mu,sd:se}],tails:[{mu:v.mu,sd:se,a:v.a,b:v.mu+4*se}],marks:[[v.a,&#x27;기준값&#x27;]],h:220}};&quot;}"><h4>'특정 값 이상' 확률 계산기</h4><div class="ins"><label>모평균 μ<input type="number" step="any" data-k="mu" value="5600"></label><label>모표준편차 σ<input type="number" step="any" data-k="s" value="4000"></label><label>표본 크기 n<input type="number" step="any" data-k="n" value="100"></label><label>기준값<input type="number" step="any" data-k="a" value="6400"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="&#x27;특정 값 이상&#x27; 확률 계산기"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>전구 평균수명이 780시간 미만일 확률</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>표본평균 ~ N(800, 10²), 왼쪽 꼬리 780 미만.</p></div></div></div><figure class="lc-fig"><canvas aria-label="전구 평균수명이 780시간 미만일 확률"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "norm", "range": [760, 840], "frames": [{"m": 800, "s": 10, "shade": {"m": "left", "a": 780}}], "xl": "표본평균(시간)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> P(x̄ &lt; 780) = P(Z &lt; −2) ≈ 0.023.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -501,7 +516,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="fix"><h4>한 번 더 짚어 보기</h4><ul><li>95%가 나오는 이유는 "0.1mm가 평균 2mm의 5%라서"가 아니라, <b>0.1mm가 표준오차(0.05mm)의 2배</b>이기 때문입니다. 표준편차가 0.04mm였다면 같은 0.1mm라도 2.5배라서 98.8%가 됩니다.</li></ul></div>
 <p>매번 정규분포를 그려 따져 볼 수는 없으므로, 5장 가설검정에서 이를 체계적으로 하는 방법을 배웁니다.</p>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>도색 두께 — 기준 안에 들 확률</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>σ = 0.25, n = 25 → 표본평균의 표준편차 0.05. 1.9~2.1 넓이.</p></div></div></div><figure class="lc-fig"><canvas aria-label="도색 두께 — 기준 안에 들 확률"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ztable", "frames": [-2.0, 2.0], "two": true, "h": 310, "dur": 7000}</script></figure></div><p class="lc-take"><b>핵심</b> P(−2 ≤ Z ≤ 2) = 0.9772 − 0.0228 = 0.9544.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -531,7 +549,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="sec-h"><b>3-3</b><h3>모비율의 추정</h3></div>
 <p>중심극한정리에 따라 모비율이 p인 모집단에서 크기 n인 표본을 임의추출할 때, n이 충분히 크면 표본비율 p̂는 근사적으로 정규분포 N(p, p(1 − p)/n)을 따르고, 위 표의 Z로 표준화할 수 있습니다.</p>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>비율의 표본분포 — 혈액형 A형 비율</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>참 비율 34%, 200명씩 조사한 표본비율을 쌓아요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="비율의 표본분포 — 혈액형 A형 비율"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "means", "d": {"t": "bern", "p": 0.34}, "n": 200, "reps": 400, "bins": [0.22, 0.46, 36], "xl": "표본비율", "popLabel": "A형(1) 34%, 그 밖(0) 66%", "dg": 3}</script></figure></div><p class="lc-take"><b>핵심</b> 표본비율 ~ N(p, p(1−p)/n).</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 
@@ -546,7 +567,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;P(p̂ = k/10)&quot;, &quot;labels&quot;: [&quot;0&quot;, &quot;0.1&quot;, &quot;0.2&quot;, &quot;0.3&quot;, &quot;0.4&quot;, &quot;0.5&quot;, &quot;0.6&quot;, &quot;0.7&quot;, &quot;0.8&quot;, &quot;0.9&quot;, &quot;1&quot;], &quot;values&quot;: [0.006, 0.0403, 0.1209, 0.215, 0.2508, 0.2007, 0.1115, 0.0425, 0.0106, 0.0016, 0.0001], &quot;pct&quot;: true, &quot;max&quot;: 0.3, &quot;h&quot;: 230}' aria-label="P(p̂ = k/10)"></canvas></div><figcaption><b>[그림12]</b> n = 10일 때 표본비율의 분포 (이항분포 B(10, 0.4) ÷ 10)</figcaption></figure>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var V=v.p*(1-v.p)/v.n, sd=Math.sqrt(V);\nreturn {rows:[[&#x27;E(p̂)&#x27;,v.p],[&#x27;V(p̂)&#x27;,V.toFixed(5)],[&#x27;SD(p̂)&#x27;,sd.toFixed(4)],[&#x27;np (≥ 5 권장)&#x27;,(v.n*v.p).toFixed(1)]],fx:{type:&#x27;normal&#x27;,x:[Math.max(-0.1,v.p-4*sd),Math.min(1.1,v.p+4*sd)],curves:[{mu:v.p,sd:sd}],h:200},say:&#x27;np와 n(1−p)가 모두 5 이상이면 정규 근사가 무난해요.&#x27;};&quot;}"><h4>표본비율 분포 계산기</h4><div class="ins"><label>모비율 p<input type="number" step="any" data-k="p" value="0.4"></label><label>표본 크기 n<input type="number" step="any" data-k="n" value="10"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="표본비율 분포 계산기"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv8"></div>
+<div class="lc-inline" id="anim-lv8"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>신입생 1,000명 중 여학생 비율 — 50명 표본</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>여학생 52%, 50명 표본의 비율이 60% 이상일 확률.</p></div></div></div><figure class="lc-fig"><canvas aria-label="신입생 1,000명 중 여학생 비율 — 50명 표본"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "norm", "range": [0.3, 0.75], "frames": [{"m": 0.52, "s": 0.07065408693062278, "shade": {"m": "right", "a": 0.6}}], "xl": "표본비율", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> P(p̂ ≥ 0.6) = P(Z ≥ 1.13) ≈ 0.13.</p></div><div class="quiz" data-quiz="lv8"></div>
 </div>
 </section>
 

@@ -9,3 +9,5 @@
 - `concepts.py` · `inject_v2.py`: 핵심 개념 애니메이션(#concept — 모집단과 표본, 확률변수, 공분산, 베이즈, 분포 사이의 관계, 1종·2종 오류, 다중검정)과 확률분포 딕셔너리(#dict) 카드를 넣는다. 분포 설명과 관계 설명은 확률분포 딕셔너리(`dictionary_D.json`, `dictionary_EASY.json`)에서 가져왔다
 - 장면형 차트(v2): popsample(모집단→표본→표본분포), bayespop(1만 명 자연 빈도), rvmap(결과→숫자), covrect(편차 곱 넓이), errors(α·β·검정력), multitest(다중검정)
 - `redraw_ch01_figs.py`: 1장 강의 그림 41장을 다시 그린다
+- `levels_a.py` · `levels_b.py` · `inject_v3.py`: 본문 단계(lv)마다 "움직이는 그림" 125개, 모의고사 두 편에 복습 개념 애니메이션 12개
+- 장면형 차트(v3): cond(조건부확률·독립), ptree(확률나무·베이즈), galton(갈턴 보드), ztable(Z표 읽기), fdr(거짓 발견 비율), meansn(n에 따른 표본분포), hist obs(모의실험 p값), groups v(실제 자료)

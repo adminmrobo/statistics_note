@@ -414,7 +414,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="pair"><div><div class="tag fly">일상으로 치면</div><p>퍼즐 조각 몇 개로 전체 그림을 짐작하는 것이 추정입니다. 두 퍼즐을 나란히 놓고 어디가 다른지 찾는 것이 두 집단의 추정입니다.</p></div><div><div class="tag nn">통계로는</div><p>통계학의 추정은 표본 데이터로 모집단의 특성을 파악하는 과정입니다. <b>단일 집단</b>에서는 표본평균·표본비율로 모평균·모비율을 추정하고, 값 하나보다 신뢰구간을 제시하는 것이 더 정확합니다. <b>두 집단</b>에서는 평균 차이·비율 차이로 모집단 간의 차이를 추정하고, 역시 신뢰구간으로 차이의 범위를 제시합니다.</p></div></div>
 <figure class="fig"><div class="tw"><table class="tb"><tr><th></th><th>단일 집단</th><th>두 집단</th></tr><tr><td>추정 대상</td><td>모평균 μ, 모비율 p</td><td>평균 차이 μ₁ − μ₂, 비율 차이 p₁ − p₂</td></tr><tr><td>점추정</td><td>x̄, p̂</td><td>x̄₁ − x̄₂, p̂₁ − p̂₂</td></tr><tr><td>구간추정</td><td>x̄ ± t × s/√n</td><td>(x̄₁ − x̄₂) ± t × 표준오차(차이)</td></tr><tr><td>예</td><td>바선생 평균 길이 (3.2)</td><td>흡연자 vs 비흡연자 폐 손상 (오늘)</td></tr></table></div><figcaption><b>[그림1]</b> 모집단과 표본 · [그림2] 신뢰구간과 모수 · [그림3] 2개 집단의 통계적 추정</figcaption></figure>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>한 집단에서 두 집단으로 — 차이의 분포</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>두 집단 평균 차이(x̄₁ − x̄₂)를 2,000번. 진짜 차이 0이면 0 근처.</p></div></div></div><figure class="lc-fig"><canvas aria-label="한 집단에서 두 집단으로 — 차이의 분포"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "sum", "of": [{"t": "mean", "n": 30, "of": {"t": "norm", "m": 80, "s": 9}}, {"t": "mean", "n": 30, "of": {"t": "norm", "m": 80, "s": 9}, "mul": -1}]}, "n": 2000, "bins": [-8, 8, 40], "xl": "x̄₁ − x̄₂", "obs": {"v": 5.2, "side": "two", "c": 0, "label": "관측 차이"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 두 집단 검정 = 평균 차이의 분포로 판단.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -428,7 +431,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="tw"><table class="tb"><tr><th></th><th>독립표본 t검정</th><th>대응표본 t검정</th></tr><tr><td>정의</td><td>독립된 두 표본 집단의 평균을 비교</td><td>대응되는 두 표본 집단의 평균 차이를 비교</td></tr><tr><td>목적</td><td>두 집단 간 유의한 차이가 있는지</td><td>대응되는 두 집단 간 유의한 차이가 있는지</td></tr><tr><td>가정</td><td>두 집단 독립, 정규분포, 등분산성</td><td>쌍별 차이가 정규분포</td></tr><tr><td>예</td><td>남자 100명과 여자 100명의 평균 키</td><td>약물 투약 전후 체중 변화</td></tr></table></div>
 <figure class="fig"><div class="flow"><span class="s on">두 집단의 평균 비교</span><span class="s">같은 대상의 짝인가?</span><span class="s on">예 → 대응표본 t (차이의 평균 vs 0)</span><span class="s on">아니오 → 등분산 검정</span><span class="s">p &gt; 0.05 → 독립표본 t (등분산)</span><span class="s">p ≤ 0.05 → Welch t</span></div><figcaption><b>[그림4]</b> 2개 집단에 대한 추정 : 평균 비교 — 검정 고르기</figcaption></figure>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>독립표본과 대응표본 — 짝이 있으면</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>같은 20명의 전후 측정.</p></div></div></div><figure class="lc-fig"><canvas aria-label="독립표본과 대응표본 — 짝이 있으면"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "paired", "d": {"t": "norm", "m": 50, "s": 12}, "n": 20, "eff": 3, "esd": 4, "yl": "측정값", "dg": 2, "seed": 29}</script></figure></div><p class="lc-take"><b>핵심</b> 짝이 있으면 차이로 검정한다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -442,7 +448,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="prob"><div class="ph"><span class="k">사례</span>흡연 여부에 따른 폐 파괴 수치</div><div class="pb"><p>비흡연자 10명과 흡연자 10명의 폐 파괴(손상) 수치를 측정했다. 흡연자와 비흡연자의 폐 손상 정도에 차이가 있는지 유의수준 5%에서 검정하라.</p><div class="given"><span>비흡연자: 51, 44, 30, 42, 42, 48, 41, 46, 40, 49</span><span>흡연자: 54, 53, 48, 49, 38, 53, 50, 65, 46, 59</span></div></div></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dots&quot;, &quot;title&quot;: &quot;폐 파괴 수치&quot;, &quot;groups&quot;: [{&quot;l&quot;: &quot;비흡연자&quot;, &quot;v&quot;: [51, 44, 30, 42, 42, 48, 41, 46, 40, 49]}, {&quot;l&quot;: &quot;흡연자&quot;, &quot;v&quot;: [54, 53, 48, 49, 38, 53, 50, 65, 46, 59]}], &quot;grand&quot;: true, &quot;h&quot;: 250}' aria-label="폐 파괴 수치"></canvas></div><figcaption><b>[그림5]</b> 두 집단의 폐 손상 수치</figcaption></figure>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>흡연자와 비흡연자 — 독립표본 t</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>각 40명.</p></div></div></div><figure class="lc-fig"><canvas aria-label="흡연자와 비흡연자 — 독립표본 t"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "groups", "groups": [{"d": {"t": "norm", "m": 78, "s": 9}, "n": 40, "label": "흡연자"}, {"d": {"t": "norm", "m": 84, "s": 9}, "n": 40, "label": "비흡연자"}], "yl": "폐 기능 점수", "dg": 1, "seed": 31}</script></figure></div><p class="lc-take"><b>핵심</b> 서로 다른 사람 = 독립표본.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -467,7 +476,10 @@ print(stats.levene(non, smk, center=&quot;mean&quot;))      # F = 0.269, p = 0.6
 print(stats.ttest_ind(non, smk))                  # t = -2.749, p = 0.013 (등분산 가정)
 print(stats.ttest_ind(non, smk, equal_var=False)) # Welch</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>등분산 검정 — 분산비 F</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>두 집단 분산이 같다면 S₁²/S₂² ~ F(39, 39). 관측 1.3.</p></div></div></div><figure class="lc-fig"><canvas aria-label="등분산 검정 — 분산비 F"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "fdist", "d1": 39, "d2": 39}, "n": 2000, "bins": [0, 3, 40], "xl": "분산비", "obs": {"v": 1.3, "side": "right", "label": "관측", "note": "단측 꼬리 약 21% → 양측 약 0.42, 등분산 가정 유지"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> Levene·F 검정으로 등분산을 확인한 뒤 t검정 공식을 고른다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -492,7 +504,10 @@ post = [59, 29, 69, 41, 69, 65, 58, 64, 49, 79]
 print(stats.ttest_rel(pre, post))   # t = -2.958, p = 0.016
 print(stats.ttest_ind(pre, post))   # (잘못된 분석) t = -0.687, p = 0.501</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>면역 4주 전후 — 대응표본 t</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>30명의 전후.</p></div></div></div><figure class="lc-fig"><canvas aria-label="면역 4주 전후 — 대응표본 t"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "paired", "d": {"t": "norm", "m": 50, "s": 12}, "n": 30, "eff": 3, "esd": 4, "yl": "면역 수치", "dg": 2, "seed": 37}</script></figure></div><p class="lc-take"><b>핵심</b> 개인차를 지우면 작은 효과도 보인다.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 

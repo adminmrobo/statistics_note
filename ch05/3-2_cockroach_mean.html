@@ -417,7 +417,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dots&quot;, &quot;title&quot;: &quot;바선생 14마리&quot;, &quot;groups&quot;: [{&quot;l&quot;: &quot;길이 (cm)&quot;, &quot;v&quot;: [8.4, 9.2, 8.2, 8.8, 6.4, 9.3, 7.8, 7.8, 7.4, 8.1, 9.2, 5.4, 6.4, 8.8]}], &quot;h&quot;: 220}' aria-label="바선생 14마리"></canvas></div><figcaption><b>[그림1]</b> 14마리 길이의 점 그림 (cm)</figcaption></figure>
 <div class="sol"><h4>문제 해설 — 평균</h4><ol><li>데이터 개수: <span class="calcl">n = 14</span></li><li>데이터의 합: <span class="calcl">Σx = 8.4 + 9.2 + 8.2 + 8.8 + 6.4 + 9.3 + 7.8 + 7.8 + 7.4 + 8.1 + 9.2 + 5.4 + 6.4 + 8.8 = 111.2</span></li><li>표본평균: <span class="calcl">x̄ = Σx ÷ n = 111.2 ÷ 14 = 7.943 ≈ 7.94</span></li></ol></div>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>14마리의 흔들림 — 같은 종이라면</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>평균 4.5cm, 표준편차 1.5cm인 종에서 14마리씩 표본평균을 쌓아요. 관측 7.94cm는 어디일까?</p></div></div></div><figure class="lc-fig"><canvas aria-label="14마리의 흔들림 — 같은 종이라면"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "mean", "n": 14, "of": {"t": "norm", "m": 4.5, "s": 1.5}}, "n": 2000, "bins": [3, 8.5, 44], "xl": "14마리 평균 길이(cm)", "obs": {"v": 7.94, "side": "right", "label": "관측", "note": "2,000번 중 0번 — 같은 종이라면 사실상 불가능"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 관측값이 귀무가설 분포의 바깥에 있으면 기각.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -448,7 +451,10 @@ for (conf in c(0.90, 0.95, 0.99)) {
   print(c(conf, m - tv * s / sqrt(n), m + tv * s / sqrt(n)))
 }</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>90 · 95 · 99% 구간 — 4.5는 어디에도 없다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>t(13) 임계값 1.771, 2.160, 3.012.</p></div></div></div><figure class="lc-fig"><canvas aria-label="90 · 95 · 99% 구간 — 4.5는 어디에도 없다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "frames": [{"df": 13, "shade": {"m": "btw", "a": -1.771, "b": 1.771}}, {"df": 13, "shade": {"m": "btw", "a": -2.16, "b": 2.16}}, {"df": 13, "shade": {"m": "btw", "a": -3.012, "b": 3.012}}], "labels": ["90%", "95%", "99%"], "xl": "t (자유도 13)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 신뢰수준이 높을수록 임계값과 구간이 커진다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -461,7 +467,10 @@ for (conf in c(0.90, 0.95, 0.99)) {
 <div class="ans"><b class="k">답 · </b>1%, 5%, 10% 유의수준 모두에서 귀무가설을 기각합니다. 데이터는 "평균 4.5cm"라는 가설과 맞지 않습니다. 즉 오피스텔 "바"선생의 평균 길이는 4.5cm가 아닌 것으로 보입니다.</div>
 <div class="fix"><h4>한 번 더 짚어 보기</h4><ul><li>s = 1.188로 계산하면 t = 10.85입니다(s를 1.063으로 두면 12.09). 어느 쪽이든 임계값보다 훨씬 커서 결론은 같습니다.</li></ul></div>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>양측검정 — 관측 t = 8.58</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>기각역 ±2.160과 관측값.</p></div></div></div><figure class="lc-fig"><canvas aria-label="양측검정 — 관측 t = 8.58"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-10, 10], "frames": [{"df": 13, "shade": {"m": "two", "a": 2.16}}, {"df": 13, "shade": {"m": "two", "a": 8.58}}], "labels": ["기각역", "관측"], "xl": "t", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 관측 t가 기각역 깊숙이 → 기각.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -484,7 +493,10 @@ for alpha in [0.01, 0.05, 0.10]:
     t_crit = t.ppf(alpha, df)              # 왼쪽 임계값 (음수)
     print(alpha, round(t_crit, 3), &quot;기각&quot; if t_stat &lt; t_crit else &quot;기각 못 함&quot;)</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>단측 — 질문 방향을 먼저 정한다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>왼쪽 단측(작다?) 기각역 t < −1.771.</p></div></div></div><figure class="lc-fig"><canvas aria-label="단측 — 질문 방향을 먼저 정한다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "frames": [{"df": 13, "shade": {"m": "left", "a": -1.771}}], "xl": "t", "h": 260}</script></figure></div><p class="lc-take"><b>핵심</b> 방향은 자료를 보기 전에 정한다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 

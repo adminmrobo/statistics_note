@@ -422,7 +422,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <path d="M190 116 L70 138 M190 116 L150 138 M190 116 L220 138 M190 116 L300 138" stroke="#a86f00" fill="none"/><path d="M570 116 L430 138 M570 116 L520 138 M570 116 L610 138 M570 116 L700 138" stroke="#2a63c9" fill="none"/>
 <text x="380" y="190" font-size="12" fill="#5f6479">빨간 글씨 = 이번 페이지에서 배울 분포</text></g></svg><figcaption><b>[그림1]</b> 확률분포의 구분</figcaption></figure>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>분포 지도 — 지금까지 본 것과 오늘 볼 것</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">박사<small>해설</small></b><p>막대는 지금까지 배운 분포 수예요. 오늘 t·χ²·F 셋이 더해져요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="분포 지도 — 지금까지 본 것과 오늘 볼 것"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["이산 (3장)", "정규·Z (4.2)", "t·χ²·F (오늘)"], "frames": [[0, 0, 0], [7, 0, 0], [7, 2, 0], [7, 2, 3]], "labels": ["시작", "이산분포 7개", "정규·표준정규", "검정용 분포 3개"], "unit": "분포 수", "dg": 0, "ymax": 8}</script></figure></div><p class="lc-take"><b>핵심</b> 모집단 → 표본 → 통계량의 분포가 오늘의 주인공.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -441,7 +444,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p>그런데 표본평균의 분포로 모평균을 추정하려면 표본평균이 <b>어떤 분포</b>를 따르는지 알아야 합니다. 통계학은 두 가지로 모평균을 추정합니다.</p>
 <div class="steps"><div><h4><b class="n">1</b>모분산을 알거나, 몰라도 표본이 충분히 크면</h4><p>중심극한정리를 적용해 정규분포로 보고 모평균을 추정합니다(2.2의 z 구간).</p></div><div><h4><b class="n">2</b>모분산을 모르고 표본이 작으면</h4><p>중심극한정리를 적용하기 어렵습니다. 이때 등장한 것이 <b>t분포</b>입니다.</p></div></div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>통계적 추론의 흐름 — 표본에서 모수까지</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>모집단에서 표본 → 통계량 → 그 분포로 모수를 말해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="통계적 추론의 흐름 — 표본에서 모수까지"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "popsample", "d": {"t": "norm", "m": 100, "s": 15}, "n": 10, "reps": 120, "slow": 3, "bins": [80, 120, 32], "vr": [50, 150], "popLabel": "모집단", "dg": 1, "h": 330, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 통계량의 분포를 알아야 모수를 말할 수 있다.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -467,7 +473,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p>t분포는 정규분포처럼 중심을 기준으로 좌우 대칭인 종 모양이고, 중심은 0으로 고정되어 있습니다. 차이점은 다음과 같습니다.</p>
 <ul><li><b>표준정규분포보다 평평하고 긴 꼬리</b>를 갖습니다. 분산이 표준정규분포보다 크기 때문에 더 평평하고 양쪽 꼬리가 두껍습니다.</li><li><b>자유도(= 표본 수 − 1)가 클수록</b> 표준정규분포에 가까워집니다. 대개 자유도가 30을 넘으면 표준정규분포와 비슷해집니다.</li></ul>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>σ 대신 S를 쓰면 — 꼬리가 두꺼워진다</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>(x̄ − μ)/(S/√n)을 n = 4일 때 2,000번 쌓아요. 점선은 표준정규, 노란 선은 t(3).</p></div></div></div><figure class="lc-fig"><canvas aria-label="σ 대신 S를 쓰면 — 꼬리가 두꺼워진다"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "tdist", "k": 3}, "n": 2000, "bins": [-6, 6, 48], "xl": "t", "pdf": {"kind": "t", "df": 3, "label": "t(3)"}, "marks": false, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> S가 흔들리는 만큼 t의 꼬리가 Z보다 두껍다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -487,7 +496,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p>사실 t분포는 1875년 독일의 <b>프리드리히 로베르트 헬메르트</b>와 이듬해 <b>야코프 뤼로트</b>가 먼저 발견했지만 잘 알려지지 않았습니다. 1908년 고셋이 스튜던트라는 필명으로 다시 발견했고, 이후 통계학자 <b>로널드 피셔</b>가 "스튜던트 분포"라고 부르면서 널리 알려졌습니다.</p>
 <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" data-img="doc_e07" alt="" aria-hidden="true"><div><b class="name">박사</b><p>"작은 표본으로 전체를 판단해야 하는 공장"이라는 문제가 t분포를 낳았어요. 오늘날 시험 생산 몇 개로 품질을 판단하는 일과 똑같아요. 2.7에서 맥주 효모 실습으로 다시 만나요.</p></div></div>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>고셋의 표 — 자유도별 임계값</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>95% 양측 임계값 t₀.₉₇₅를 자유도 1·2·5·10·30·∞로.</p></div></div></div><figure class="lc-fig"><canvas aria-label="고셋의 표 — 자유도별 임계값"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["1", "2", "5", "10", "30", "∞"], "frames": [[12.706, 4.303, 2.571, 2.228, 2.042, 1.96]], "unit": "t 임계값", "dg": 2}</script></figure></div><p class="lc-take"><b>핵심</b> 자유도가 작을수록 임계값이 크다(자유도 1이면 12.71).</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -503,7 +515,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p>카이제곱분포는 [그림10]처럼 <b>모집단과 표본의 분산이 같은지 다른지</b> 검정할 때 쓰입니다. 모집단이 1개일 때 쓰고, 서로 다른 모집단의 분산을 다룰 때는 F분포를 씁니다.</p>
 <figure class="fig"><svg viewBox="0 0 640 120" role="img" aria-label="한 모집단과 표본의 분산 비교"><g font-size="13" text-anchor="middle" fill="#1f2233"><ellipse cx="130" cy="60" rx="110" ry="45" fill="#eef1f8" stroke="#5d77a8"/><text x="130" y="56" font-weight="700">모집단</text><text x="130" y="76">분산 σ² (기준)</text><ellipse cx="510" cy="60" rx="110" ry="45" fill="#fffaf0" stroke="#a86f00"/><text x="510" y="56" font-weight="700">표본 n개</text><text x="510" y="76">표본분산 S²</text><text x="320" y="50" font-weight="700" fill="#cf4430">(n − 1)S² ÷ σ²</text><text x="320" y="72">~ χ²(n − 1)</text></g></svg><figcaption><b>[그림10]</b> 분산의 검정 : 카이제곱 분포 사용 — 한 모집단의 분산 σ² vs 표본분산 S²</figcaption></figure>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>카이제곱을 직접 만들기 — Z² 다섯 개의 합</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>표준정규 다섯 개를 제곱해 더하기를 1,500번.</p></div></div></div><figure class="lc-fig"><canvas aria-label="카이제곱을 직접 만들기 — Z² 다섯 개의 합"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "chisq", "k": 5}, "n": 1500, "bins": [0, 20, 40], "xl": "χ²", "pdf": {"kind": "chi", "df": 5, "label": "χ²(5)"}, "marks": ["mean"], "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> (n−1)S²/σ² ~ χ²(n−1). 평균은 자유도.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -521,7 +536,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p>F분포는 모집단에서 나온 분산을 비교할 때 씁니다. 두 집단 표본의 분산을 비교해 <b>두 집단이 같은 모집단에서 나왔는지</b> 검정할 수 있습니다. 3.4의 등분산 검정, 3.5의 분산분석에서 다시 씁니다.</p>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dist&quot;, &quot;d&quot;: &quot;f&quot;, &quot;df&quot;: 9, &quot;df2&quot;: 9, &quot;alpha&quot;: 0.05, &quot;tail&quot;: &quot;right&quot;, &quot;stat&quot;: 1.5, &quot;statLabel&quot;: &quot;F = 18 ÷ 12&quot;, &quot;x&quot;: [0, 5]}' aria-label="그래프"></canvas></div><figcaption><b>[그림14]</b> F검정의 기각역 — F(9, 9), 오른쪽 5%</figcaption></figure>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>F 만들기 — 두 표본분산의 비</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>표본 8개, 12개에서 S₁²/S₂²(같은 σ)를 1,500번.</p></div></div></div><figure class="lc-fig"><canvas aria-label="F 만들기 — 두 표본분산의 비"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "fdist", "d1": 7, "d2": 11}, "n": 1500, "bins": [0, 5, 40], "xl": "F", "pdf": {"kind": "f", "d1": 7, "d2": 11, "label": "F(7, 11)"}, "marks": false, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 두 집단의 분산이 같으면 비는 1 근처, F분포를 따른다.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -565,7 +583,10 @@ plt.ylabel(&quot;Cumulative Probability&quot;)
 plt.grid(True)
 plt.show()</code></pre><p class="cm">누적분포는 t.cdf로 계산합니다. (확률밀도를 그리려면 t.pdf)</p></div></details>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>t분포 그래프 그리기 — 자유도를 올리며</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>자유도 1 → 30, 점선은 표준정규.</p></div></div></div><figure class="lc-fig"><canvas aria-label="t분포 그래프 그리기 — 자유도를 올리며"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "ref": {"kind": "norm", "m": 0, "s": 1}, "frames": [{"df": 1}, {"df": 2}, {"df": 4}, {"df": 8}, {"df": 30}], "labels": ["df = 1", "df = 2", "df = 4", "df = 8", "df = 30"], "xl": "t", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 자유도 30이면 표준정규와 거의 같다.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 

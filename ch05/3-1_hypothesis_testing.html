@@ -420,7 +420,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="flow"><span class="s">모집단</span><span class="s">표집 (Sampling)</span><span class="s on">표본 정리·요약 → 통계량 (기술통계)</span><span class="s on">통계량 → 모집단 특성 추론 (추론통계)</span></div><figcaption><b>[그림2]</b> 모집단의 데이터 분석 과정</figcaption></figure>
 <p>과거에는 저장·처리 기술의 한계로 데이터 일부만 뽑아 분석하는 경우가 많았지만, 지금은 저장장치가 커지고 컴퓨터가 발달해 통신사 고객 데이터처럼 <b>모집단 전체</b>를 분석하는 경우가 늘었습니다. 이때는 통계량이 아니라 바로 모수를 분석한다고 볼 수 있습니다.</p>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>기술통계와 추론통계 — 표본에서 모집단으로</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>표본 하나를 요약(기술)하고, 그 흔들림으로 모집단을 판단(추론)해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="기술통계와 추론통계 — 표본에서 모집단으로"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "popsample", "d": {"t": "norm", "m": 70, "s": 12}, "n": 10, "reps": 120, "slow": 3, "bins": [55, 85, 30], "vr": [30, 110], "popLabel": "모집단", "dg": 1, "h": 330, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 추론통계 = 표본 통계량의 분포로 모집단을 판단.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -438,7 +441,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;P(완치 k명 | p = 0.5)&quot;, &quot;labels&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;], &quot;values&quot;: [0.001, 0.0098, 0.0439, 0.1172, 0.2051, 0.2461, 0.2051, 0.1172, 0.0439, 0.0098, 0.001], &quot;pct&quot;: true, &quot;max&quot;: 0.3, &quot;cols&quot;: [&quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#2a63c9&quot;, &quot;#cf4430&quot;, &quot;#cf4430&quot;, &quot;#cf4430&quot;, &quot;#cf4430&quot;], &quot;h&quot;: 230}' aria-label="P(완치 k명 | p = 0.5)"></canvas></div><figcaption><b>[그림6]</b> 완치율이 50%일 때 10명 중 완치자 수의 분포 B(10, 0.5) — 7명 이상(빨강) 17.2%</figcaption></figure>
 <div class="ans"><b class="k">답 · </b>효과가 없어도(완치율 50%) 7명 이상 완치될 확률이 <b>약 17.2%</b>로 유의수준 5%보다 큽니다. 따라서 이 10명만으로는 "완치율이 50%보다 크다"고 말할 수 <b>없습니다</b>.</div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>치료제 효과 — 우연으로 설명되는가 (모의실험)</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>효과 없음(완치율 50%)에서 30명 시험을 2,000번 해 완치자 수를 쌓아요. 관측은 21명.</p></div></div></div><figure class="lc-fig"><canvas aria-label="치료제 효과 — 우연으로 설명되는가 (모의실험)"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "binom", "n": 30, "p": 0.5}, "n": 2000, "bins": [4.5, 25.5, 21], "xl": "완치자 수", "obs": {"v": 21, "side": "right", "label": "관측", "note": "정확한 이항 p값 P(X ≥ 21) = 0.021"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 우연만으로 이런 결과가 나올 비율 = p값.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -461,7 +467,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><svg viewBox="0 0 640 80" role="img" aria-label="0.5 기준으로 나뉜 두 가설"><g font-size="13" text-anchor="middle"><rect x="20" y="20" width="300" height="40" fill="#eef4ff" stroke="#2a63c9"/><text x="170" y="45" font-weight="700" fill="#2a63c9">H₀: 정확도 ≤ 0.5</text><rect x="320" y="20" width="300" height="40" fill="#fdecea" stroke="#cf4430"/><text x="470" y="45" font-weight="700" fill="#cf4430">H₁: 정확도 &gt; 0.5</text></g></svg><figcaption><b>[그림10]</b> 귀무가설과 대립가설 — 상호 배반</figcaption></figure>
 <p>귀무가설은 "효과가 없다", "차이가 없다"처럼 연구 결과를 거부하기 위해 만든 가설입니다. 귀무가설이 기각되고 대립가설이 채택되면 "효과가 있다"라고 하기보다 <b>"통계적으로 유의하다"</b>라고 표현합니다. "유의하다"의 뜻은 다음 단계에서 봅니다.</p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>귀무가설과 대립가설 — 두 세계</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>H₀: 효과 없음(파랑), H₁: 효과 있음(초록).</p></div></div></div><figure class="lc-fig"><canvas aria-label="귀무가설과 대립가설 — 두 세계"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "errors", "frames": [{"c": 1.645, "d": 0}, {"c": 1.645, "d": 1.5}, {"c": 1.645, "d": 3}], "labels": ["두 세계가 같다면", "효과가 조금", "효과가 크면"], "h": 300}</script></figure></div><p class="lc-take"><b>핵심</b> 검정은 H₀ 세계에서 관측이 얼마나 드문지 본다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -480,7 +489,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="sec-h"><b>2-3</b><h3>검정통계량 계산</h3></div>
 <p>검정통계분포와 검정통계량은 가설을 세우는 단계에서 정해집니다. 가설이 "대학생 평균 키는 175cm보다 크다"라면, 귀무가설 "평균 키는 175cm이다"로 검정합니다. 표본을 분석해 실제로 계산된 숫자(검정통계량)가 나오면, 그 값이 해당 분포에서 나올 확률을 따집니다. 이것이 <b>유의확률</b>(p-value)입니다.</p>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>유의수준과 기각역 — Z표로</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>유의수준 10%, 5%, 1%의 단측 임계값 1.28, 1.645, 2.33.</p></div></div></div><figure class="lc-fig"><canvas aria-label="유의수준과 기각역 — Z표로"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "ztable", "frames": [1.28, 1.645, 2.33], "h": 320, "dur": 9000}</script></figure></div><p class="lc-take"><b>핵심</b> 유의수준을 정하면 기각역이 정해진다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -500,7 +512,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <li>5%는 일부러 엄격하게(보수적으로) 정한 기준입니다. 틀린 주장을 쉽게 받아들이지 않기 위해서입니다.</li></ul></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;normal&quot;, &quot;title&quot;: &quot;H₀: μ = 175 아래에서 표본평균의 분포 (표준오차 0.6)&quot;, &quot;x&quot;: [172, 178], &quot;curves&quot;: [{&quot;mu&quot;: 175, &quot;sd&quot;: 0.6}], &quot;shade&quot;: {&quot;mu&quot;: 175, &quot;sd&quot;: 0.6, &quot;a&quot;: 173.824, &quot;b&quot;: 176.176}, &quot;tails&quot;: [{&quot;mu&quot;: 175, &quot;sd&quot;: 0.6, &quot;a&quot;: 172, &quot;b&quot;: 173.824}, {&quot;mu&quot;: 175, &quot;sd&quot;: 0.6, &quot;a&quot;: 176.176, &quot;b&quot;: 178}], &quot;marks&quot;: [[173.824, &quot;173.8&quot;], [176.176, &quot;176.2&quot;]], &quot;note&quot;: &quot;가운데 95% = 채택역, 양 끝 5% = 기각역&quot;}' aria-label="H₀: μ = 175 아래에서 표본평균의 분포 (표준오차 0.6)"></canvas></div><figcaption><b>[그림14]</b> 유의수준과 신뢰구간 — 95% 신뢰구간 밖이면 5% 양측검정에서 기각</figcaption></figure>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>p값 판정 — 모의실험 p값</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>H₀에서 z 통계량 3,000개. 관측 z = 1.88 이상의 비율.</p></div></div></div><figure class="lc-fig"><canvas aria-label="p값 판정 — 모의실험 p값"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "norm", "m": 0, "s": 1}, "n": 3000, "bins": [-4, 4, 40], "xl": "z", "obs": {"v": 1.88, "side": "right", "label": "관측 z", "note": "이론값 1 − Φ(1.88) = 0.030 < 0.05 → 기각"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> p &lt; α면 H₀ 기각.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
@@ -520,7 +535,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="sec-h"><b>2-6</b><h3>결론</h3></div>
 <p>일차함수 y = ax + b는 a, b가 정해지면 모양이 확정됩니다. 하지만 통계학은 확정된 값이 아니라 <b>값의 분포</b>를 보여 주고 그에 대한 확률을 표시합니다. 추정한 모평균이 특정 수치일 가능성을 1%, 5%, 10% 유의수준 같은 확률로 보여 줍니다. 그래서 결론은 "맞다/틀리다"가 아니라 "유의수준 5%에서 기각한다/기각하지 못한다"로 씁니다.</p>
 
-<div class="quiz" data-quiz="lv6"></div>
+<div class="lc-inline" id="anim-lv6"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>기각해도 다 진짜는 아니다 — 거짓 발견 비율</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>가설 100개 중 진짜 효과 10개, 검정력 80%, α 5%.</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">초파리 연구원<small>해설</small></b><p>"유의" 12~13개 중 4~5개는 우연이야.</p></div></div></div><figure class="lc-fig"><canvas aria-label="기각해도 다 진짜는 아니다 — 거짓 발견 비율"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "fdr", "N": 100, "cols": 20, "trueN": 10, "power": 0.8, "alpha": 0.05, "h": 320, "dur": 10000}</script></figure></div><p class="lc-take"><b>핵심</b> 진짜 효과가 드물면 유의한 결과 중 거짓의 비율이 커진다.</p></div><div class="quiz" data-quiz="lv6"></div>
 </div>
 </section>
 
@@ -534,7 +552,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="meaning"><b class="k">업무 말로 읽으면 · </b>평균수명이 정말 70년이라면 표본 100명의 평균이 71.8년 이상 나올 확률은 약 2%입니다. 그만큼 드문 일이 일어났다고 보기보다 "평균이 70년보다 길다"고 보는 쪽이 자연스럽습니다.</div>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;var se=v.s/Math.sqrt(v.n), z=(v.m-v.mu)/se, c=zq(1-v.a), p=1-Phi(z);\nreturn {rows:[[&#x27;표준오차&#x27;,se.toFixed(4)],[&#x27;Z&#x27;,z.toFixed(3)],[&#x27;임계값&#x27;,c.toFixed(3)],[&#x27;p값 (우측)&#x27;,p.toFixed(4)],[&#x27;결론&#x27;,z&gt;c?&#x27;H₀ 기각&#x27;:&#x27;기각 못 함&#x27;]],fx:{type:&#x27;dist&#x27;,d:&#x27;z&#x27;,alpha:v.a,tail:&#x27;right&#x27;,stat:z,statLabel:&#x27;Z&#x27;,h:220}};&quot;}"><h4>단측 z검정 계산기</h4><div class="ins"><label>표본평균<input type="number" step="any" data-k="m" value="71.8"></label><label>귀무가설 μ₀<input type="number" step="any" data-k="mu" value="70"></label><label>모표준편차 σ<input type="number" step="any" data-k="s" value="8.9"></label><label>표본 크기<input type="number" step="any" data-k="n" value="100"></label><label>유의수준 α<input type="number" step="any" data-k="a" value="0.05"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="단측 z검정 계산기"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv7"></div>
+<div class="lc-inline" id="anim-lv7"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>평균수명 70년 — 단측 t</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>t = 2.0, 자유도 24. 오른쪽 꼬리.</p></div></div></div><figure class="lc-fig"><canvas aria-label="평균수명 70년 — 단측 t"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-4, 4], "frames": [{"df": 24, "shade": {"m": "right", "a": 2.0}}], "xl": "t (자유도 24)", "h": 270}</script></figure></div><p class="lc-take"><b>핵심</b> 단측 p ≈ 0.028 &lt; 0.05.</p></div><div class="quiz" data-quiz="lv7"></div>
 </div>
 </section>
 

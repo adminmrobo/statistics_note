@@ -415,7 +415,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <ul><li><b>총변동</b>을 <b>그룹 간 변동</b>과 <b>그룹 내 변동</b>으로 분해해 두 변동의 상대적인 크기를 비교함으로써 처리효과의 유의성을 검정하는 방법입니다.</li><li>셋 이상의 모집단에서 관측된 자료에 대해 각 모집단의 평균값들이 동일하다고 할 수 있는지를 검정합니다.</li><li>두 모집단 평균차이 검정에는 t검정을 씁니다(3.4).</li><li>일반화 선형 모형을 가정한 비교실험 자료를 분석하는 통계적 방법입니다.</li><li>예) 교육수준(독립변수)과 월급여액(종속변수)의 관계. 교육수준에 따른 월급여액과 수도요금을 <b>동시에</b> 고려하면 다변량 분산분석(MANOVA)을 적용합니다.</li></ul>
 <div class="talk"><div class="tl">단계 대화 — 실험 전에</div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">박사</b><p>평균이 모두 같은 세 집단에 t검정을 세 번 하면 어떻게 될까요?</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">주판봇</b><p>각각 5%니까 전체도 5%!</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>세 번 중 한 번만 "유의"가 나와도 "다르다"고 할 거잖아. 아래 대결에서 직접 세 봐.</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">하루</b><p>대략 12~14%까지 올라가요. 그래서 한 번의 F검정으로 봐요.</p></div></div></div>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>세 프로그램 18명 — 실제 점수로</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>강의식·실습형·온라인 각 6명의 점수를 찍고 평균선을 그어요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="세 프로그램 18명 — 실제 점수로"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "groups", "anova": true, "groups": [{"v": [72, 68, 75, 70, 65, 71], "n": 6, "label": "강의식"}, {"v": [78, 82, 75, 80, 85, 79], "n": 6, "label": "실습형"}, {"v": [70, 74, 69, 77, 72, 73], "n": 6, "label": "온라인"}], "yl": "점수", "dg": 2, "range": [60, 90]}</script></figure></div><p class="lc-take"><b>핵심</b> F(2, 15) = 14.39 — 셋을 한 번에 비교.</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -425,7 +428,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="whymath"><div class="why"><h4>왜 이 방법을 쓰나</h4><p><b>문제 상황</b> — 세 그룹 평균이 다른데, 그 차이가 그룹 안의 자연스러운 흩어짐보다 큰지 알고 싶습니다.</p><p><b>해법</b> — 그룹 간 흩어짐(MSB)을 그룹 내 흩어짐(MSW)으로 나눈 F를 봅니다. 평균이 모두 같다면 F는 1 근처, 다르면 1보다 훨씬 큽니다.</p><p class="easy"><b>쉽게 말하면</b> — 반 평균끼리의 차이가 반 안의 개인차보다 훨씬 크면, 반에 따라 정말 다르다.</p></div>
 <div class="mq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">하루</b><p>세 가지 제곱합을 차례로 알려 주세요.</p></div></div><table class="tb"><tr><th>변동</th><th>식</th><th>자유도</th></tr><tr><td>총 (SST)</td><td>Σ(모든 값 − 전체 평균)²</td><td>N − 1</td></tr><tr><td>그룹 간 (SSB)</td><td>Σ 그룹 크기 × (그룹 평균 − 전체 평균)²</td><td>k − 1</td></tr><tr><td>그룹 내 (SSW)</td><td>Σ(각 값 − 자기 그룹 평균)²</td><td>N − k</td></tr></table><p><b>학교 수학으로 보면</b> — 분산(편차 제곱의 평균) 단원. 편차 = (그룹 평균 − 전체 평균) + (값 − 그룹 평균)으로 나누면 제곱합도 둘로 나뉩니다.</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">하루</b><p>평균을 비교하는데 "분산"분석인 이유가 이거였군요!</p></div></div></div></div>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>변동의 분해 — 464.5 = 305.3 + 159.2</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>총 제곱합을 그룹 간과 그룹 내로 나눠요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="변동의 분해 — 464.5 = 305.3 + 159.2"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["총변동 SST", "그룹 간 SSB", "그룹 내 SSW"], "frames": [[0, 0, 0], [464.5, 0, 0], [464.5, 305.3, 0], [464.5, 305.3, 159.2]], "labels": ["시작", "총변동 464.5", "그룹 간 305.3", "그룹 내 159.2"], "unit": "제곱합", "dg": 1, "colors": ["#5f6479", "#7445cf", "#a86f00"]}</script></figure></div><p class="lc-take"><b>핵심</b> SST = SSB + SSW.</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -437,7 +443,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="tw"><table class="tb"><tr><th>프로그램</th><th>N</th><th>평균</th><th>표준편차</th></tr><tr><td>강의식</td><td class="num">6</td><td class="num">70.17</td><td class="num">3.430</td></tr><tr><td>실습형</td><td class="num">6</td><td class="num">79.83</td><td class="num">3.430</td></tr><tr><td>온라인</td><td class="num">6</td><td class="num">72.50</td><td class="num">2.881</td></tr><tr><td><b>전체</b></td><td class="num">18</td><td class="num">74.17</td><td class="num">5.227</td></tr></table></div>
 <p class="note">등분산 검정(Levene): p = 0.942 → 세 그룹의 분산이 다르다고 할 수 없어 분산분석의 등분산 가정을 유지합니다.</p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>효과가 없다면 F는 얼마나 나올까 — 모의실험</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>조교</small></b><p>F(2, 15)를 2,000번 쌓고 관측 F = 14.39와 비교해요.</p></div></div></div><figure class="lc-fig"><canvas aria-label="효과가 없다면 F는 얼마나 나올까 — 모의실험"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "fdist", "d1": 2, "d2": 15}, "n": 2000, "bins": [0, 16, 40], "xl": "F", "obs": {"v": 14.39, "side": "right", "label": "관측 F", "note": "이론 p = 0.0003 — 기각"}, "pdf": {"kind": "f", "d1": 2, "d2": 15, "label": "F(2, 15)"}, "h": 290}</script></figure></div><p class="lc-take"><b>핵심</b> 관측 F가 오른쪽 끝 → 평균이 모두 같지는 않다.</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -452,7 +461,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <p class="note">결과표의 유의확률 "0.000"은 0이 아니라 0.0005보다 작다는 뜻입니다(정확히 0.0003).</p>
 <div class="calc" data-calc="{&quot;f&quot;: &quot;function P(s){return s.split(/[,\\s]+/).filter(function(u){return u!==&#x27;&#x27;;}).map(Number).filter(function(u){return !isNaN(u);});}\nvar G=[P(v.a),P(v.b),P(v.c)].filter(function(g){return g.length&gt;1;}), k=G.length; if(k&lt;2) throw 0; var all=[]; G.forEach(function(g){all=all.concat(g);}); var N=all.length, gm=mean(all), ssb=0, ssw=0;\nG.forEach(function(g){var m=mean(g); ssb+=g.length*(m-gm)*(m-gm); g.forEach(function(x){ssw+=(x-m)*(x-m);});});\nvar d1=k-1, d2=N-k, msb=ssb/d1, msw=ssw/d2, F=msb/msw, p=1-fcdf(F,d1,d2), fc=fq(0.95,d1,d2);\nreturn {rows:[[&#x27;그룹 간 제곱합 (자유도)&#x27;,ssb.toFixed(2)+&#x27; (&#x27;+d1+&#x27;)&#x27;],[&#x27;그룹 내 제곱합 (자유도)&#x27;,ssw.toFixed(2)+&#x27; (&#x27;+d2+&#x27;)&#x27;],[&#x27;전체 제곱합&#x27;,(ssb+ssw).toFixed(2)+&#x27; (&#x27;+(N-1)+&#x27;)&#x27;],[&#x27;평균제곱 간 / 내&#x27;,msb.toFixed(2)+&#x27; / &#x27;+msw.toFixed(2)],[&#x27;F&#x27;,F.toFixed(3)],[&#x27;p&#x27;,p&lt;0.001?p.toExponential(2):p.toFixed(4)],[&#x27;F 임계값 (5%)&#x27;,fc.toFixed(3)]],\nfx:{type:&#x27;dist&#x27;,d:&#x27;f&#x27;,df:d1,df2:d2,alpha:0.05,tail:&#x27;right&#x27;,stat:F,statLabel:&#x27;F&#x27;,h:220},say:p&lt;0.05?&#x27;적어도 한 그룹의 평균이 달라요. 어느 쌍인지는 사후검정으로 봐요.&#x27;:&#x27;그룹 평균이 다르다고 할 수 없어요.&#x27;};&quot;}"><h4>분산분석 계산기 — 세 그룹 값을 바꿔 보세요</h4><div class="ins"><label style="flex:1 1 100%">그룹 1 (강의식)<input type="text" style="width:100%" data-k="a" value="72, 68, 75, 70, 65, 71"></label><label style="flex:1 1 100%">그룹 2 (실습형)<input type="text" style="width:100%" data-k="b" value="78, 82, 75, 80, 85, 79"></label><label style="flex:1 1 100%">그룹 3 (온라인)<input type="text" style="width:100%" data-k="c" value="70, 74, 69, 77, 72, 73"></label><button class="bt creset" type="button">처음 값으로</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="분산분석 계산기 — 세 그룹 값을 바꿔 보세요"></canvas></div></div></div>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>분산분석표가 채워지는 순서</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>조교</small></b><p>SS → 자유도 → MS = SS ÷ df → F = MSB ÷ MSW.</p></div></div></div><figure class="lc-fig"><canvas aria-label="분산분석표가 채워지는 순서"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["SSB", "SSW", "df B", "df W", "MSB", "MSW", "F"], "frames": [[0, 0, 0, 0, 0, 0, 0], [305.3, 159.2, 0, 0, 0, 0, 0], [305.3, 159.2, 2, 15, 0, 0, 0], [305.3, 159.2, 2, 15, 152.7, 10.6, 0], [305.3, 159.2, 2, 15, 152.7, 10.6, 14.39]], "labels": ["시작", "제곱합", "자유도", "평균제곱", "F = 152.7 ÷ 10.61 = 14.39"], "unit": "값", "dg": 2}</script></figure></div><p class="lc-take"><b>핵심</b> 분산분석표는 왼쪽에서 오른쪽으로 계산한다.</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -472,7 +484,10 @@ print(stats.levene(lecture, handson, online, center=&quot;mean&quot;))  # p = 0.
 print(stats.f_oneway(lecture, handson, online))               # F = 14.387, p = 0.0003
 print(stats.tukey_hsd(lecture, handson, online))              # 쌍별 비교</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 움직이는 그림</span><b>사후검정 — 보정 없이 세 쌍을 비교하면</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>조교</small></b><p>효과 없는 비교 3개를 묶은 연구를 40번.</p></div></div></div><figure class="lc-fig"><canvas aria-label="사후검정 — 보정 없이 세 쌍을 비교하면"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 재생</button><button type="button" class="bt lc-re">↺ 처음부터</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="장면 이동"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "multitest", "k": 3, "rows": 40, "alpha": 0.05, "h": 300, "dur": 7000, "seed": 71}</script></figure></div><p class="lc-take"><b>핵심</b> Tukey HSD는 세 쌍 전체의 1종 오류를 5%로 묶는다.</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
