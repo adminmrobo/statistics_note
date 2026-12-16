@@ -121,7 +121,7 @@ for P in PARTS:
 FIGS={
  2:[('p006_003','모집단과 표본 — 모집단에서 표본을 추출(sampling)하고, 표본평균·표본분산으로 모평균·모분산을 추정한다'),
     ('p006_004','표집(Sampling) — 번호가 붙은 모집단 12개 중 일부를 골라 표본을 만든다'),
-    ('p007_005','모집단 → 표본추출 → 표본, 기술통계로 모수와 표본통계량을 구하고 추론통계로 모수를 추정한다 (출처: slidesplayer.org/slide/14377701)'),
+    ('p007_005','모집단 → 표본추출 → 표본, 기술통계로 모수와 표본통계량을 구하고 추론통계로 모수를 추정한다 (참고: slidesplayer.org/slide/14377701의 도식을 다시 그림)'),
     ('p008_006','통계적 특성별 모수와 통계량 기호 — 개체 수 N·n, 평균 μ·x̄, 분산 σ²·s², 표준편차 σ·s, 표준오차, 상관계수 ρ·r, 회귀계수 β·B'),
     ('p010_009','유한모집단과 무한모집단 — 전체를 셀 수 있는가, 실제로 다 조사할 수 있는가'),
     ('p009_007','모평균 가설검정의 검정통계량 Z = (x̄ − μ₀) / (σ/√n) — 표본 통계량이 모수 가설과 맞는지 잰다'),
@@ -132,9 +132,9 @@ FIGS={
     ('p020_016','중앙값 — 넓이를 50% : 50%로 나누는 선'),
     ('p020_017','최빈값 — 분포의 가장 높은 봉우리')],
  5:[('p022_018','평균은 같고(100) 표준편차가 다른 두 분포 — 붉은색 SD = 10, 파란색 SD = 50'),
-    ('p023_020','극단값에 민감한 표준편차 — 극단값(300 이상)이 0.3% 섞이면 표준편차 14.68 → 18.61'),
+    ('p023_020','극단값에 민감한 표준편차 — 극단값(300 이상) 3개, 0.3%만 섞여도 표준편차가 약 15에서 약 19로 커진다'),
     ('p023_021','측정 단위의 영향 — cm로 잰 분산(100~400)과 m로 잰 분산은 크기가 전혀 다르다'),
-    ('p024_022','A·B 두 회사의 연봉 분포 — 평균 5만·8만 달러, 표준편차 1만·1.5만 달러, 변동계수 0.20 vs 0.18')],
+    ('p024_022','A·B 두 회사의 연봉 분포 — 평균 5만·8만 달러, 표준편차 1만·1.5만 달러, 변동계수 0.20 vs 0.19')],
  6:[('p025_023','신용카드 사용 금액 분포 — 대부분 소액, 소수의 고액 거래가 오른쪽 긴 꼬리를 만든다'),
     ('p026_024','왜도에 따른 분포 — 오른쪽 꼬리(Skew > 0), 좌우대칭(Skew = 0), 왼쪽 꼬리(Skew < 0)'),
     ('p026_025','첨도에 따른 분포 — Kurt > 0은 뾰족하고 꼬리가 두껍고, Kurt < 0은 완만하다')],
@@ -142,7 +142,7 @@ FIGS={
     ('p028_028','공분산 값에 따른 두 변수의 관계 — Cov > 0, Cov < 0, Cov ≈ 0'),
     ('p029_029','상관계수 값에 따른 산점도 — r = −1, −1 < r < 0, r = 0, 0 < r < 1, r = +1'),
     ('p032_030','핀테크 앱 사용 빈도와 저축액의 시계열 — 두 선이 함께 움직이는가'),
-    ('p032_031','앱 사용(t−3일)과 저축액(t)의 교차상관 — 시점을 어긋나게 놓고 상관을 본다(그레인저 인과성의 발상)')],
+    ('p032_031','3일 전 앱 사용과 오늘 저축액의 상관을 14일 창으로 옮겨 가며 계산 — 시점을 어긋나게 놓고 상관을 본다(그레인저 인과성의 발상)')],
  8:[('p035_033','일일 주식거래량 — 수치형 자료는 히스토그램으로 분포를 본다'),
     ('p035_034','금융상품별 고객 수 — 범주형 자료는 막대그래프로 그룹을 비교한다'),
     ('p036_036','일일 주식 가격 변동 — 시계열은 선 그래프로 추이를 본다'),
@@ -159,7 +159,7 @@ FIGS={
     ('p042_046','히트맵 — 기술주 다섯 종목의 상관계수, 값이 클수록 붉다'),
     ('p042_047','같은 상관계수를 푸른색 척도로 그린 히트맵'),
     ('p043_048','트리맵 — 글로벌 주식시장의 시가총액 구조(대륙 → 국가 → 업종)'),
-    ('p043_049','네트워크 그래프 — 금융 거래의 연결이 일부 점들 사이에만 있는 희소한 구조')],
+    ('p043_049','네트워크 그래프 — 금융 거래 20곳 중 일부 사이에만 연결이 있는 희소한 구조')],
 }
 CSS_GAL='<style id="pdfgal-css">.pdfgal{margin:22px 0;border:1px solid var(--rule);border-radius:16px;background:#fff;padding:14px}.pdfgal>h4{margin:0 0 10px;font-size:15px;color:var(--muted)}.pdfgal .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.pdfgal figure{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}.pdfgal img{width:100%;display:block;background:#fff;cursor:zoom-in}.pdfgal figcaption{font-size:13.5px;color:var(--muted);padding:8px 10px;line-height:1.55}.pdfgal figcaption b{color:var(--text)}#pdfzoom{position:fixed;inset:0;background:rgba(20,20,30,.82);display:none;align-items:center;justify-content:center;z-index:200;cursor:zoom-out}#pdfzoom img{max-width:94vw;max-height:90vh;background:#fff;border-radius:8px}#pdfzoom.on{display:flex}</style>'
 JS_GAL='<script id="pdfgal-js">(function(){var z=document.createElement("div");z.id="pdfzoom";z.innerHTML="<img alt=\\"\\">";document.body.appendChild(z);z.addEventListener("click",function(){z.classList.remove("on")});document.querySelectorAll(".pdfgal img").forEach(function(i){i.addEventListener("click",function(){z.firstChild.src=i.src;z.firstChild.alt=i.alt;z.classList.add("on")})});})();</script>'
@@ -168,10 +168,10 @@ for P in PARTS:
     fn=OUT+P['file']+'.html'; t=open(fn,encoding='utf8').read()
     for lv in P['levels']:
         if lv not in FIGS: continue
-        html='<div class="pdfgal"><h4>강의 그림 — 이 단계에 나온 그림을 그대로 실었습니다 (누르면 크게)</h4><div class="g">'
+        html='<div class="pdfgal"><h4>강의 그림 — 강의 자료의 그림을 같은 내용으로 다시 그렸습니다 (누르면 크게)</h4><div class="g">'
         for k,(f,cap) in enumerate(FIGS[lv]):
             cnt+=1
-            html+=f'<figure><img src="assets/pdf/{f}.webp" alt="{cap}" loading="lazy"><figcaption><b>[강의 그림 {k+1}]</b> {cap}</figcaption></figure>'
+            html+=f'<figure><img src="assets/fig/{f}.webp" alt="{cap}" loading="lazy"><figcaption><b>[강의 그림 {k+1}]</b> {cap}</figcaption></figure>'
         html+='</div></div>'
         key=f'<div class="quiz" data-quiz="lv{lv}"></div>'
         assert key in t, (fn,lv)
