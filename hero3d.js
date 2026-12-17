@@ -1,11 +1,9 @@
-/* 첫 화면 3D: 같은 자료(학생 60명)를 여덟 가지로 본다 — 기초통계·결합분포·상관·조건부확률·표본평균·신뢰구간·가설검정·회귀분석. three.js r128 사용 */
+/* 첫 화면 3D 대시보드: 같은 자료(학생 60명)를 여덟 개의 3D 창에서 동시에 본다 — 기초통계·결합분포·상관·조건부확률·추론통계·신뢰구간·가설검정·회귀분석. three.js r128 사용 */
 (function () {
   'use strict';
   var root = document.getElementById('h3d');
   if (!root) return;
-  var stage = root.querySelector('.h3d-stage');
-  var capEl = root.querySelector('.h3d-cap');
-  var tabs = root.querySelectorAll('.h3d-tab');
+  var panels = root.querySelectorAll('.h3d-p');
 
   function fail() { root.classList.add('h3d-off'); }
   if (!window.THREE) { fail(); return; }
@@ -68,9 +66,15 @@
   var KY = 0.08;
   function wx(st) { return st - 5; } function wz(at) { return 5 - at; } function wy(sc) { return sc * KY; }
 
+  function setKpi(id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; }
+
+  /* ---------- 3D 창 하나 ---------- */
+  function View(panel) {
+  var stage = panel.querySelector('.h3d-stage'), capEl = panel.querySelector('.h3d-cap'), tabs = [];
+  var fixed = panel.getAttribute('data-m');
   /* ---------- 장면 ---------- */
   var renderer = new T.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0xffffff, 1);
   stage.appendChild(renderer.domElement);
   var scene = new T.Scene();
@@ -232,7 +236,6 @@
     if (m === 'ci') { ciGroup.clear(); ciN = 0; ciHit = 0; sampleT = 0.6; flying = false; }
     setCap(); kick();
   }
-  tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); }); });
 
   // 회귀 화면에서 끌어서 돌리기
   var cv = renderer.domElement;
@@ -262,7 +265,7 @@
 
   function ciSample(){var idx=[];while(idx.length<10){var k=Math.floor(rnd()*N);if(idx.indexOf(k)<0)idx.push(k)}sample=idx;var v=idx.map(function(k){return data[k].sc}),m=mean(v),se=sd(v)/Math.sqrt(10),lo=m-T9*se,hi=m+T9*se,hit=lo<=M&&M<=hi;
    var x=5.8+(ciN%20)*0.2;if(ciN%20===0)ciGroup.clear();var g=new T.Mesh(new T.BoxGeometry(0.08,(hi-lo)*KY,0.08),new T.MeshBasicMaterial({color:hit?C.green:0xc93a3a}));g.position.set(x,wy((lo+hi)/2),0);ciGroup.add(g);
-   var dot=new T.Mesh(new T.SphereGeometry(0.09,10,8),new T.MeshBasicMaterial({color:C.amber}));dot.position.set(x,wy(m),0);ciGroup.add(dot);ciN++;if(hit)ciHit++;setCap()}
+   var dot=new T.Mesh(new T.SphereGeometry(0.09,10,8),new T.MeshBasicMaterial({color:C.amber}));dot.position.set(x,wy(m),0);ciGroup.add(dot);ciN++;if(hit)ciHit++;setCap();setKpi('h3d-kci',ciHit+' / '+ciN+(ciN?' ('+Math.round(100*ciHit/ciN)+'%)':''))}
   /* ---------- 크기와 그리기 ---------- */
   function size() {
     var w = stage.clientWidth, h = stage.clientHeight;
@@ -270,6 +273,7 @@
     cam.fov = w < 560 ? 46 : 34; cam.updateProjectionMatrix();
   }
   window.addEventListener('resize', function () { size(); kick(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); kick(); }).observe(stage);
   size();
 
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -280,6 +284,7 @@
     if (!running) return;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     modeT += dt;
+    if (mode !== 'infer' && mode !== 'ci' && modeT > 16 && !reduce && !dragging) { setMode(mode); }  // 다시 재생
     var k = 1 - Math.pow(0.02, dt);   // 부드럽게 따라가기
 
     // 카메라 목표
@@ -290,6 +295,7 @@
     } else if (mode === 'infer' || mode === 'ci' || mode === 'test') {
       tgtPos.set(2.4, 4.2, 22); tgtLook.set(2.4, 3.8, 0);
     } else { tgtPos.set(0, 4.2, 21); tgtLook.set(0, 3.8, 0); }
+    var zf = panel.classList.contains('big') ? 1.05 : 0.74; tgtPos.sub(tgtLook).multiplyScalar(zf).add(tgtLook);
     camPos.lerp(tgtPos, reduce ? 1 : k); camLook.lerp(tgtLook, reduce ? 1 : k);
     cam.position.copy(camPos); cam.lookAt(camLook);
 
@@ -362,6 +368,16 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else kick(); });
 
-  window.__h3d = { setMode: setMode, B: B, R2: R2, M: M, S: S, r: rr, cond: [nHi, nCond, nBoth], test: [mA, mB, tW, pW] };  // 점검용
-  setMode('basic');
+  var big = panel.querySelector('.h3d-big');
+  if (big) big.addEventListener('click', function () { var on = panel.classList.toggle('big'); big.textContent = on ? '작게' : '크게'; big.setAttribute('aria-pressed', on ? 'true' : 'false'); setTimeout(function () { size(); kick(); if (on) panel.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }, 30); });
+  setMode(fixed);
+  return { setMode: setMode, panel: panel };
+  }
+
+  /* ---------- 요약 숫자 ---------- */
+  setKpi('h3d-kn', N + '명'); setKpi('h3d-km', M.toFixed(1) + '점'); setKpi('h3d-ks', S.toFixed(1) + '점');
+  setKpi('h3d-kr', rr.toFixed(2)); setKpi('h3d-kc', Math.round(100 * nHi / N) + '% → ' + Math.round(100 * nBoth / nCond) + '%');
+  setKpi('h3d-kt', 't ' + tW.toFixed(2) + ' · p ' + pW.toFixed(3)); setKpi('h3d-kr2', Math.round(R2 * 100) + '%');
+  var views = []; Array.prototype.forEach.call(panels, function (p) { views.push(View(p)); });
+  window.__h3d = { views: views, B: B, R2: R2, M: M, S: S, r: rr, cond: [nHi, nCond, nBoth], test: [mA, mB, tW, pW] };  // 점검용
 })();
