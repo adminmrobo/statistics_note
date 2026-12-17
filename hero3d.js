@@ -1,4 +1,4 @@
-/* 첫 화면 3D: 같은 자료(학생 60명)를 기초통계·추론통계·회귀분석 세 가지로 본다. three.js r128 사용 */
+/* 첫 화면 3D: 같은 자료(학생 60명)를 여덟 가지로 본다 — 기초통계·결합분포·상관·조건부확률·표본평균·신뢰구간·가설검정·회귀분석. three.js r128 사용 */
 (function () {
   'use strict';
   var root = document.getElementById('h3d');
@@ -52,6 +52,17 @@
   var sse = 0, sst = 0;
   data.forEach(function (d) { sse += Math.pow(d.sc - pred(d.st, d.at), 2); sst += Math.pow(d.sc - M, 2); });
   var R2 = 1 - sse / sst;
+  /* t분포 누적확률(불완전 베타) */
+  function lg(x){var c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lg(1-x);x-=1;var a=c[0],t2=x+7.5;for(var q=1;q<9;q++)a+=c[q]/(x+q);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t2)-t2+Math.log(a)}
+  function bcf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;var h=d;for(var m=1;m<200;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+  function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+  function tcdf(t,v){var x=v/(v+t*t),p=0.5*ibeta(x,v/2,0.5);return t>0?1-p:p}
+  var sts=data.map(function(d){return d.st}), Mst=mean(sts), cov=0;
+  data.forEach(function(d){cov+=(d.st-Mst)*(d.sc-M)}); cov/=(N-1); var rr=cov/(sd(sts)*S);
+  var nHi=0,nCond=0,nBoth=0; data.forEach(function(d){var hi=d.sc>=70,c=d.at>=8;if(hi)nHi++;if(c)nCond++;if(hi&&c)nBoth++});
+  var gA=[],gB=[]; data.forEach(function(d){(d.at>=7?gA:gB).push(d.sc)});
+  var mA=mean(gA),mB=mean(gB),vA=Math.pow(sd(gA),2)/gA.length,vB=Math.pow(sd(gB),2)/gB.length,tW=(mA-mB)/Math.sqrt(vA+vB),
+      dfW=Math.pow(vA+vB,2)/(vA*vA/(gA.length-1)+vB*vB/(gB.length-1)),pW=2*(1-tcdf(Math.abs(tW),dfW));
 
   /* 좌표: X = 공부 시간-5, Z = 5-출석, Y = 점수×0.08 */
   var KY = 0.08;
@@ -146,13 +157,40 @@
     resid.add(new T.Line(g, new T.LineBasicMaterial({ color: C.ink, transparent: true, opacity: 0.55 })));
   });
 
+  /* 결합분포: 공부 시간 5구간 × 출석 5구간의 막대 */
+  var jointGroup=new T.Group(); scene.add(jointGroup); var jMax=0;
+  (function(){var cnt={};data.forEach(function(d){var i=Math.min(4,Math.floor(d.st/2)),j=Math.min(4,Math.floor(d.at/2)),k=i+'_'+j;cnt[k]=(cnt[k]||0)+1});
+   for(var i=0;i<5;i++)for(var j=0;j<5;j++){var n=cnt[i+'_'+j]||0;if(!n)continue;jMax=Math.max(jMax,n);
+    var hgt=n*0.9,m=new T.Mesh(new T.BoxGeometry(1.7,hgt,1.7),new T.MeshLambertMaterial({color:C.blue,transparent:true,opacity:0.85}));
+    m.position.set(-5+2*i+1,hgt/2,5-2*j-1);m.userData.h=hgt;m.userData.n=n;jointGroup.add(m)}})();
+  jointGroup.children.forEach(function(m){if(m.userData.n===jMax)m.material.color.setHex(C.amber)});
+  /* 상관: 평균점에서 각 점까지의 직사각형 */
+  var covGroup=new T.Group(); scene.add(covGroup);
+  data.forEach(function(d){var w=d.st-Mst,h=(d.sc-M)*KY,pos=w*(d.sc-M)>0;
+   var m=new T.Mesh(new T.PlaneGeometry(Math.max(0.01,Math.abs(w)),Math.max(0.01,Math.abs(h))),new T.MeshBasicMaterial({color:pos?C.blue:0xc93a3a,transparent:true,opacity:0.12,side:T.DoubleSide,depthWrite:false}));
+   m.position.set(wx(Mst)+w/2,wy(M)+h/2,0.01);covGroup.add(m)});
+  var covV=line([[wx(Mst),0,0],[wx(Mst),8.2,0]],C.green,1),covH=line([[-5,wy(M),0],[5,wy(M),0]],C.green,1);
+  /* 조건부확률: 출석 8회 이상 구역 상자와 70점 면 */
+  var condBox=new T.Mesh(new T.BoxGeometry(10,8.4,2.6),new T.MeshBasicMaterial({color:C.green,transparent:true,opacity:0.08,depthWrite:false}));condBox.position.set(0,4.2,wz(9.1));scene.add(condBox);
+  var condEdge=new T.LineSegments(new T.EdgesGeometry(condBox.geometry),new T.LineBasicMaterial({color:C.green,transparent:true,opacity:0.8}));condEdge.position.copy(condBox.position);scene.add(condEdge);
+  var cut70=plane(C.amber,0.16);cut70.position.y=wy(70);
+  var condLbl=label('출석 8회 이상',0.36,'#1f8a5b');condLbl.position.set(5.9,7.6,wz(9.1));
+  var cutLbl=label('70점',0.34,'#e08a1e');cutLbl.position.set(5.6,wy(70),5);
+  /* 신뢰구간: 10명 표본마다 세로 막대 */
+  var ciGroup=new T.Group(); scene.add(ciGroup); var ciN=0,ciHit=0, T9=2.262;
+  /* 가설검정: 두 집단 기둥 */
+  var testGroup=new T.Group(); scene.add(testGroup);
+  (function(){[[gA,6.6,C.blue],[gB,8.9,0xc93a3a]].forEach(function(g){var arr=g[0];arr.forEach(function(v,q){var m=new T.Mesh(new T.SphereGeometry(0.11,10,8),new T.MeshLambertMaterial({color:g[2]}));m.position.set(g[1]+((q*37)%11-5)*0.07,wy(v),0);testGroup.add(m)});
+    var mm=mean(arr),bar=new T.Mesh(new T.BoxGeometry(1.3,0.06,0.3),new T.MeshBasicMaterial({color:g[2]}));bar.position.set(g[1],wy(mm),0);testGroup.add(bar)})})();
+  var tLblA=label('출석 7회 이상',0.3,'#2a63c9');tLblA.position.set(6.6,-0.5,0);var tLblB=label('7회 미만',0.3,'#c93a3a');tLblB.position.set(8.9,-0.5,0);
+
   /* ---------- 상태 ---------- */
   var mode = 'basic', modeT = 0;
   var camPos = new T.Vector3(0, 4.2, 22), camLook = new T.Vector3(0, 3.6, 0);
   var tgtPos = new T.Vector3(), tgtLook = new T.Vector3();
   var yaw = 0.75, dragging = false, lastX = 0, userYaw = false;
   var sample = [], sampleT = 0, flyFrom = new T.Vector3(), flyTo = new T.Vector3(), flyMean = 0, flying = false;
-  var vis = { meanP: 0, band: 0, hist: 0, reg: 0 };
+  var vis = { meanP: 0, band: 0, hist: 0, reg: 0, joint: 0, cov: 0, cond: 0, ci: 0, test: 0 };
 
   function fmt(v, d) { return v.toFixed(d == null ? 1 : d); }
   function setCap() {
@@ -165,6 +203,21 @@
       else txt = '10명씩 <b>' + n + '번</b> 뽑았습니다. 뽑은 평균들은 전체 평균 ' + fmt(M) + '점 근처에 모이고, 퍼진 정도(표준편차)는 <b>' + fmt(sd(sampleMeans)) + '점</b>입니다. 학생 한 명 점수의 퍼진 정도 ' + fmt(S) + '점보다 훨씬 작습니다. 그래서 10명만 보고도 전체 평균을 어느 범위 안에서 말할 수 있습니다.';
       capEl.innerHTML = '<b>추론통계 — 일부만 보고 전체를 말하기</b>' + txt +
         '<span class="h3d-go"><a href="ch04/index.html">4장 통계적 추정 →</a> <a href="ch05/index.html">5장 가설검정 →</a></span>';
+    } else if (mode === 'joint') {
+      capEl.innerHTML = '<b>결합분포 — 두 변수를 함께 세면 막대가 선다</b>바닥을 공부 시간 5구간 × 출석 5구간으로 나누고, 그 안에 든 학생 수만큼 막대를 세웠습니다. 가장 높은 막대(주황)는 <b>' + jMax + '명</b>입니다. 한 줄의 막대를 모두 더하면 그 변수 하나의 분포(주변분포)가 됩니다. 끌어서 돌려 볼 수 있습니다.' +
+        '<span class="h3d-go"><a href="ch02/2-3_random_variable_covariance.html">2.3 확률변수와 공분산 →</a></span>';
+    } else if (mode === 'corr') {
+      capEl.innerHTML = '<b>상관 — 공부 시간과 점수는 같이 움직이나</b>점들을 공부 시간–점수 평면으로 눌러 놓고, 평균점에서 각 점까지 직사각형을 그렸습니다. 파랑(같은 방향)이 빨강(반대 방향)보다 많아 공분산은 <b>' + fmt(cov) + '</b>, 상관계수는 <b>r = ' + fmt(rr, 2) + '</b>입니다.' +
+        '<span class="h3d-go"><a href="ch01/1-3_correlation_causation.html">1.3 상관과 인과 →</a></span>';
+    } else if (mode === 'cond') {
+      capEl.innerHTML = '<b>조건부확률 — 조건을 붙이면 확률이 바뀐다</b>70점 이상인 학생은 전체 60명 중 <b>' + nHi + '명(' + Math.round(100 * nHi / N) + '%)</b>입니다. 초록 상자, 곧 <b>출석 8회 이상</b>인 ' + nCond + '명만 보면 그중 <b>' + nBoth + '명(' + Math.round(100 * nBoth / nCond) + '%)</b>이 70점 이상입니다. P(70점 이상 | 출석 8회 이상) = ' + nBoth + ' ÷ ' + nCond + '.' +
+        '<span class="h3d-go"><a href="ch02/2-1_probability_basics.html">2.1 확률 →</a> <a href="ch02/2-2_bayes_theorem.html">2.2 베이즈 정리 →</a></span>';
+    } else if (mode === 'ci') {
+      capEl.innerHTML = '<b>신뢰구간 — 10명마다 그물을 친다</b>10명을 뽑을 때마다 평균 ± 2.262 × 표준오차로 세로 막대(95% 신뢰구간)를 세웁니다. 초록 선(전체 평균 ' + fmt(M) + '점)을 품으면 초록, 놓치면 빨강입니다. 지금까지 <b>' + ciN + '개 중 ' + ciHit + '개</b>가 품었습니다' + (ciN ? ' (' + Math.round(100 * ciHit / ciN) + '%)' : '') + '.' +
+        '<span class="h3d-go"><a href="ch04/2-1a_point_interval.html">4.1 점추정과 신뢰구간 →</a></span>';
+    } else if (mode === 'test') {
+      capEl.innerHTML = '<b>가설검정 — 두 집단의 차이는 우연일까</b>출석 7회 이상 ' + gA.length + '명의 평균은 <b>' + fmt(mA) + '점</b>, 7회 미만 ' + gB.length + '명은 <b>' + fmt(mB) + '점</b>입니다. 두 평균의 차이 ' + fmt(mA - mB) + '점을 흩어짐과 함께 보면 t = <b>' + fmt(tW, 2) + '</b>, p값 = <b>' + (pW < 0.001 ? '0.001 미만' : fmt(pW, 3)) + '</b>입니다.' +
+        '<span class="h3d-go"><a href="ch05/3-4_two_sample_tests.html">5.4 두 집단의 가설검정 →</a></span>';
     } else {
       capEl.innerHTML = '<b>회귀분석 — x가 바뀌면 y가 얼마나 바뀌나</b>점들 사이에 가장 가깝게 놓은 면이 <b>점수 = ' + fmt(B[0]) + ' + ' + fmt(B[1]) + '×공부 시간 + ' + fmt(B[2]) + '×출석</b>입니다. 공부 시간이 1시간 늘면 점수가 약 ' + fmt(B[1]) + '점, 출석이 1회 늘면 약 ' + fmt(B[2]) + '점 오릅니다. 세로 선은 이 식이 맞히지 못한 만큼이고, 식이 점수의 흩어짐 가운데 <b>' + Math.round(R2 * 100) + '%</b>를 설명합니다(결정계수). 끌어서 돌려 볼 수 있습니다.' +
         '<span class="h3d-go"><span class="h3d-soon">6장 회귀분석 · 작성 예정</span></span>';
@@ -175,14 +228,15 @@
     mode = m; modeT = 0;
     tabs.forEach(function (b) { var on = b.getAttribute('data-m') === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     if (m === 'infer') { histGroup.clear(); binCount = {}; sampleMeans = []; sampleT = 0.6; flying = false; }
-    if (m === 'reg') { userYaw = false; yaw = 0.75; }
+    if (m === 'reg' || m === 'joint' || m === 'cond') { userYaw = false; yaw = m === 'joint' ? 0.55 : 0.75; }
+    if (m === 'ci') { ciGroup.clear(); ciN = 0; ciHit = 0; sampleT = 0.6; flying = false; }
     setCap(); kick();
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); }); });
 
   // 회귀 화면에서 끌어서 돌리기
   var cv = renderer.domElement;
-  cv.addEventListener('pointerdown', function (e) { if (mode !== 'reg') return; dragging = true; userYaw = true; lastX = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerdown', function (e) { if (mode !== 'reg' && mode !== 'joint' && mode !== 'cond') return; dragging = true; userYaw = true; lastX = e.clientX; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) { if (!dragging) return; yaw -= (e.clientX - lastX) * 0.008; lastX = e.clientX; kick(); });
   function up() { dragging = false; }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -206,6 +260,9 @@
     setCap();
   }
 
+  function ciSample(){var idx=[];while(idx.length<10){var k=Math.floor(rnd()*N);if(idx.indexOf(k)<0)idx.push(k)}sample=idx;var v=idx.map(function(k){return data[k].sc}),m=mean(v),se=sd(v)/Math.sqrt(10),lo=m-T9*se,hi=m+T9*se,hit=lo<=M&&M<=hi;
+   var x=5.8+(ciN%20)*0.2;if(ciN%20===0)ciGroup.clear();var g=new T.Mesh(new T.BoxGeometry(0.08,(hi-lo)*KY,0.08),new T.MeshBasicMaterial({color:hit?C.green:0xc93a3a}));g.position.set(x,wy((lo+hi)/2),0);ciGroup.add(g);
+   var dot=new T.Mesh(new T.SphereGeometry(0.09,10,8),new T.MeshBasicMaterial({color:C.amber}));dot.position.set(x,wy(m),0);ciGroup.add(dot);ciN++;if(hit)ciHit++;setCap()}
   /* ---------- 크기와 그리기 ---------- */
   function size() {
     var w = stage.clientWidth, h = stage.clientHeight;
@@ -226,26 +283,27 @@
     var k = 1 - Math.pow(0.02, dt);   // 부드럽게 따라가기
 
     // 카메라 목표
-    if (mode === 'reg') {
-      if (!userYaw && !reduce) yaw += dt * 0.25;
-      tgtPos.set(Math.sin(yaw) * 19, 10, Math.cos(yaw) * 19); tgtLook.set(0, 3.0, 0);
-    } else if (mode === 'infer') {
+    if (mode === 'reg' || mode === 'joint' || mode === 'cond') {
+      if (!userYaw && !reduce) yaw += dt * (mode === 'cond' ? 0.15 : 0.25);
+      var rad = mode === 'joint' ? 18 : 19;
+      tgtPos.set(Math.sin(yaw) * rad, mode === 'joint' ? 12 : 10, Math.cos(yaw) * rad); tgtLook.set(0, mode === 'joint' ? 1.5 : 3.0, 0);
+    } else if (mode === 'infer' || mode === 'ci' || mode === 'test') {
       tgtPos.set(2.4, 4.2, 22); tgtLook.set(2.4, 3.8, 0);
     } else { tgtPos.set(0, 4.2, 21); tgtLook.set(0, 3.8, 0); }
     camPos.lerp(tgtPos, reduce ? 1 : k); camLook.lerp(tgtLook, reduce ? 1 : k);
     cam.position.copy(camPos); cam.lookAt(camLook);
 
     // 보이기·감추기 목표
-    var want = { meanP: mode === 'basic' ? 1 : mode === 'infer' ? 0.5 : 0, band: mode === 'basic' ? 1 : 0, hist: mode === 'infer' ? 1 : 0, reg: mode === 'reg' ? 1 : 0 };
+    var want = { meanP: mode === 'basic' ? 1 : (mode === 'infer' || mode === 'ci') ? 0.5 : 0, band: mode === 'basic' ? 1 : 0, hist: mode === 'infer' ? 1 : 0, reg: mode === 'reg' ? 1 : 0, joint: mode === 'joint' ? 1 : 0, cov: mode === 'corr' ? 1 : 0, cond: mode === 'cond' ? 1 : 0, ci: mode === 'ci' ? 1 : 0, test: mode === 'test' ? 1 : 0 };
     for (var key in vis) vis[key] = reduce ? want[key] : lerp(vis[key], want[key], k);
 
     var rise = mode === 'basic' ? ease(modeT / 1.4) : 1;
     meanPlane.position.y = wy(M) * rise; meanPlane.material.opacity = 0.22 * vis.meanP; meanPlane.visible = vis.meanP > 0.01;
     band.position.y = wy(M); band.scale.y = Math.max(0.001, ease((modeT - 1.2) / 0.9) * (mode === 'basic' ? 1 : 0) || 0.001);
     band.material.opacity = 0.09 * vis.band; band.visible = vis.band > 0.01;
-    meanLbl.position.set(5.9, wy(M) * rise, 5); meanLbl.material.opacity = vis.band; meanLbl2.material.opacity = vis.hist;
+    meanLbl.position.set(5.9, wy(M) * rise, 5); meanLbl.material.opacity = vis.band; meanLbl2.material.opacity = Math.max(vis.hist, vis.ci);
     meanLine.geometry.setFromPoints([new T.Vector3(5.6, wy(M), 0), new T.Vector3(9.8, wy(M), 0)]);
-    meanLine.material.opacity = vis.hist; meanLine.visible = vis.hist > 0.01; meanLine.material.transparent = true;
+    meanLine.material.opacity = Math.max(vis.hist, vis.ci); meanLine.visible = Math.max(vis.hist, vis.ci) > 0.01; meanLine.material.transparent = true;
     histGroup.visible = vis.hist > 0.01; histLbl.material.opacity = vis.hist;
     histGroup.children.forEach(function (c) { c.scale.setScalar(Math.max(0.001, vis.hist)); });
     regPlane.material.opacity = 0.28 * vis.reg; regPlane.visible = vis.reg > 0.01;
@@ -254,15 +312,28 @@
     regPlane.position.y = regEdge.position.y = (1 - drop) * 4;
     resid.visible = mode === 'reg' && modeT > 1.5;
     resid.children.forEach(function (l) { l.material.opacity = 0.55 * ease((modeT - 1.5) / 0.8); });
-    lbAt.material.opacity = mode === 'reg' ? 1 : 0.35;
+    lbAt.material.opacity = (mode === 'reg' || mode === 'joint' || mode === 'cond') ? 1 : 0.35;
+    jointGroup.visible = vis.joint > 0.01; var grow = mode === 'joint' ? ease(modeT / 1.4) : 1;
+    jointGroup.children.forEach(function (m) { var g2 = Math.max(0.001, grow * vis.joint); m.scale.y = g2; m.position.y = m.userData.h * g2 / 2; m.material.opacity = 0.85 * vis.joint; });
+    covGroup.visible = vis.cov > 0.01; covV.visible = covH.visible = vis.cov > 0.01; covV.material.transparent = covH.material.transparent = true; covV.material.opacity = covH.material.opacity = vis.cov;
+    covGroup.children.forEach(function (m, q) { m.material.opacity = 0.14 * vis.cov * ease((modeT - 1.0 - q * 0.04) / 0.5); });
+    condBox.visible = condEdge.visible = vis.cond > 0.01; condBox.material.opacity = 0.09 * vis.cond; condEdge.material.opacity = 0.8 * vis.cond;
+    cut70.visible = vis.cond > 0.01; cut70.material.opacity = 0.16 * vis.cond; condLbl.material.opacity = vis.cond; cutLbl.material.opacity = vis.cond;
+    ciGroup.visible = vis.ci > 0.01; testGroup.visible = vis.test > 0.01; testGroup.children.forEach(function (c) { c.scale.setScalar(Math.max(0.001, vis.test)); });
+    tLblA.material.opacity = tLblB.material.opacity = vis.test;
 
     // 점: 처음엔 위에서 내려와 자리 잡기
     dots.forEach(function (d, j) {
       var h = d.userData.home, a = mode === 'basic' ? ease((modeT - j * 0.012) / 0.9) : 1;
-      d.position.set(h.x, lerp(h.y + 4, h.y, a), h.z);
-      var col = C.blue, op = 1;
-      if (mode === 'infer') { if (sample.indexOf(j) >= 0) col = C.amber; else { col = C.gray; op = 0.55; } }
-      d.material.color.setHex(col); d.material.opacity = op;
+      var flat = mode === 'corr' ? ease(modeT / 1.0) : 0;
+      d.position.set(h.x, lerp(h.y + 4, h.y, a), lerp(h.z, 0, flat));
+      var col = C.blue, op = 1, dd = data[j];
+      if (mode === 'infer' || mode === 'ci') { if (sample.indexOf(j) >= 0) col = C.amber; else { col = C.gray; op = 0.55; } }
+      if (mode === 'joint') { op = 0; col = C.gray; }
+      if (mode === 'corr') { col = (dd.st - Mst) * (dd.sc - M) > 0 ? C.blue : 0xc93a3a; }
+      if (mode === 'cond') { var inC = dd.at >= 8, hi = dd.sc >= 70, ph = modeT > 2.2; col = hi ? C.amber : C.gray; op = (ph && !inC) ? 0.15 : (hi ? 1 : 0.6); }
+      if (mode === 'test') { col = dd.at >= 7 ? C.blue : 0xc93a3a; op = 0.35; }
+      d.material.color.setHex(col); d.material.opacity = op; d.visible = op > 0.01;
     });
 
     // 추론: 뽑기 진행
@@ -275,6 +346,10 @@
         if (sampleT > 1.05) landSample();
       }
       flyer.visible = flying;
+    } else if (mode === 'ci') {
+      sampleT += dt * (reduce ? 0.6 : 1.4);
+      if (sampleT > 0.9) { ciSample(); sampleT = 0; }
+      flyer.visible = false;
     } else { flyer.visible = false; sample = []; }
 
     renderer.render(scene, cam);
@@ -287,6 +362,6 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else kick(); });
 
-  window.__h3d = { setMode: setMode, B: B, R2: R2, M: M, S: S };  // 점검용
+  window.__h3d = { setMode: setMode, B: B, R2: R2, M: M, S: S, r: rr, cond: [nHi, nCond, nBoth], test: [mA, mB, tW, pW] };  // 점검용
   setMode('basic');
 })();
