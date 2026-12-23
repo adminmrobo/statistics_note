@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전 모의시험 55문제 · 40분 — 우연의 과학통계학 1·2장</title>
+<meta name="description" content="통계학 1·2장 55문제를 40분 안에 푸는 실전 모의시험과 온라인 시험 유의사항 안내">
+<meta property="og:title" content="실전 모의시험 55문제 · 40분 — 우연의 과학통계학 1·2장">
+<meta property="og:description" content="통계학 1·2장 55문제를 40분 안에 푸는 실전 모의시험과 온라인 시험 유의사항 안내">
+<meta property="og:image" content="https://adminmrobo.github.io/statistics_note/mock/assets/og_exam.png">
+<meta name="citation_author" content="안상선">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/Galmuri.css">
+<style>
+
+:root{
+  --bg:#14181f; --panel:#1e2430; --panel2:#242c3c; --line:#33405c; --ink:#0c0f15;
+  --blue:#6f9bff; --pink:#ff77b0; --amber:#ffd166; --green:#5dd39e; --red:#ff6b6b;
+  --text:#e9ecf5; --dim:#93a0b8;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); font-family:'Galmuri11','Galmuri9','Noto Sans CJK KR','NanumSquare','Malgun Gothic',monospace;}
+body{min-height:100vh; background-image:radial-gradient(ellipse 80% 50% at 50% -10%, #232c44 0%, var(--bg) 70%);}
+.wrap{max-width:880px; margin:0 auto; padding:20px 16px 60px;}
+img.px{image-rendering:pixelated; image-rendering:crisp-edges;}
+button{font-family:inherit; cursor:pointer;}
+.hidden{display:none !important;}
+
+/* ── pixel frame ── */
+.pxbox{background:var(--panel); border:3px solid var(--line); border-radius:8px; box-shadow:0 4px 0 #0a0d13, inset 0 0 0 2px #0a0d13;}
+.badge{display:inline-block; font-size:11px; padding:3px 8px 2px; border-radius:6px; border:2px solid; line-height:1.2; margin-right:6px; vertical-align:middle;}
+.b-ch{color:var(--blue); border-color:var(--blue); background:#1a2340;}
+.b-type{color:var(--amber); border-color:var(--amber); background:#332a14;}
+.b-star{color:var(--pink); border-color:var(--pink); background:#331727;}
+
+/* ── title screen ── */
+#scr-title .hero{position:relative; overflow:hidden; border-radius:8px 8px 0 0; border-bottom:3px solid var(--line);}
+#scr-title .hero img{width:100%; display:block; filter:saturate(1.05);}
+#scr-title .hero .scan{position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(10,13,19,.22) 0 2px, transparent 2px 5px); pointer-events:none;}
+#scr-title .hero .glow{position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(20,24,31,.92) 96%);}
+#scr-title .hero .ttl{position:absolute; left:0; right:0; bottom:10px; text-align:center;}
+.ttl h1{font-size:clamp(20px,4.6vw,30px); letter-spacing:1px; text-shadow:2px 2px 0 #0a0d13;}
+.ttl h1 .p{color:var(--pink);} .ttl h1 .b{color:var(--blue);}
+.ttl p{font-size:12px; color:var(--dim); margin-top:6px;}
+#scr-title .pad{padding:18px;}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:560px){.modes{grid-template-columns:1fr;}}
+.mode{text-align:left; padding:14px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text); transition:transform .08s, border-color .08s;}
+.mode:hover{transform:translateY(-2px); border-color:var(--blue);}
+.mode .k{font-size:18px; color:var(--blue);}
+.mode.alt .k{color:var(--pink);}
+.mode h3{font-size:15px; margin:4px 0 4px;}
+.mode p{font-size:11px; color:var(--dim); line-height:1.6;}
+.notice{margin-top:14px; font-size:11px; color:var(--dim); line-height:1.8; border-top:2px dashed var(--line); padding-top:10px;}
+.notice b{color:var(--amber);}
+.toggles{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.tgl{font-size:12px; padding:8px 14px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text);}
+.tgl.on{border-color:var(--green); color:var(--green);}
+.tgl.off{border-color:#555f70; color:var(--dim);}
+
+/* ── quiz ── */
+#scr-quiz .top{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+#scr-quiz .top .mode-name{font-size:11px; color:var(--dim); flex:1 1 120px;}
+.pbar{height:14px; background:#10141c; border:2px solid var(--line); border-radius:6px; overflow:hidden; margin-bottom:8px;}
+.pbar i{display:block; height:100%; background:repeating-linear-gradient(90deg, var(--blue) 0 12px, #8db1ff 12px 24px); width:0%; transition:width .25s;}
+.tbar{height:8px; background:#10141c; border:2px solid var(--line); border-radius:5px; overflow:hidden; margin-bottom:14px;}
+.tbar i{display:block; height:100%; background:var(--green); width:100%; transition:width .1s linear;}
+.tbar.warn i{background:var(--amber);}
+.tbar.danger i{background:var(--red);}
+.tbar.danger{animation:blink .9s infinite;}
+@keyframes blink{50%{opacity:.45}}
+.stat{font-size:12px; background:var(--panel2); border:2px solid var(--line); border-radius:6px; padding:4px 8px;}
+.stat b{color:var(--amber);}
+.stat.f b{color:#ff8f4d;}
+.sndbtn{cursor:pointer; user-select:none;}
+.sndbtn:hover{border-color:var(--amber);}
+.qcard{padding:18px;}
+.charline{display:flex; gap:14px; align-items:flex-start; margin-bottom:14px;}
+.charbox{flex:0 0 auto; width:104px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:6px; text-align:center;}
+.charbox img{width:100%; transition:transform .15s;}
+.charbox .cname{font-size:9px; color:var(--dim); margin-top:2px;}
+.bump{animation:bump .3s;}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bubble{flex:1; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; line-height:1.7; color:var(--text);}
+.bubble .say{color:var(--dim); font-size:11px;}
+.qtext{font-size:15px; line-height:1.9; margin:6px 0 4px;}
+.qtext b{color:var(--pink);}
+.bogibox{display:block; border:2px solid var(--line); background:var(--panel2); border-radius:6px; padding:8px 12px; margin:10px 0 4px; font-size:12.5px; line-height:1.9;}
+.opts{display:grid; gap:9px; margin-top:14px;}
+.opt{display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:11px 13px; color:var(--text); font-size:13.5px; line-height:1.7; transition:border-color .08s, transform .08s;}
+.opt:hover:not(:disabled){border-color:var(--blue); transform:translateX(2px);}
+.opt .no{color:var(--blue); flex:0 0 auto;}
+.opt.correct{border-color:var(--green); background:#16302a;}
+.opt.correct .no{color:var(--green);}
+.opt.wrong{border-color:var(--red); background:#331b1e;}
+.opt.wrong .no{color:var(--red);}
+.opt:disabled{opacity:.92; cursor:default;}
+.oxrow{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+.oxbtn{font-size:22px; padding:18px 0; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text);}
+.oxbtn.o:hover:not(:disabled){border-color:var(--blue); color:var(--blue);}
+.oxbtn.x:hover:not(:disabled){border-color:var(--pink); color:var(--pink);}
+.oxbtn.correct{border-color:var(--green); background:#16302a; color:var(--green);}
+.oxbtn.wrong{border-color:var(--red); background:#331b1e; color:var(--red);}
+.oxbtn:disabled{cursor:default;}
+.shortflow{margin-top:14px; display:grid; gap:9px;}
+.feedback{margin-top:14px; border-top:2px dashed var(--line); padding-top:12px;}
+.fb-head{font-size:14px; margin-bottom:6px;}
+.fb-head.ok{color:var(--green);} .fb-head.no{color:var(--red);}
+.fb-ans{font-size:13px; margin-bottom:8px;}
+.fb-ans b{color:var(--amber);}
+.expl{font-size:12.5px; line-height:1.9; color:#c7cede; background:var(--panel2); border:2px solid var(--line); border-radius:6px; padding:10px 12px;}
+.expl .loc{display:block; margin-top:6px; color:var(--dim); font-size:11px;}
+.selfrow{display:flex; gap:10px; margin-top:10px;}
+.selfbtn{flex:1; padding:10px 0; font-size:13px; border:3px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--text);}
+.selfbtn:hover{border-color:var(--amber);}
+.nextrow{margin-top:16px; text-align:right;}
+.nextbtn{padding:11px 22px; font-size:14px; background:var(--blue); color:#0c1220; border:0; border-radius:8px; box-shadow:0 3px 0 #35529e;}
+.nextbtn:hover{transform:translateY(-1px);}
+.loc{color:var(--dim); font-size:11px;}
+.loc a{color:var(--amber); text-decoration:underline dotted; text-underline-offset:3px;}
+.notice a{color:var(--blue);}
+/* ── 핵심 정리 · PDF로 뽑기 ── */
+.xbox{margin-top:18px; padding:16px 16px 18px;}
+.xbox h2{font-size:17px; margin:0 0 4px; color:var(--amber);}
+.xbox .sub{font-size:11.5px; color:var(--dim); line-height:1.8; margin-bottom:12px;}
+.seg{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;}
+.seg button{padding:7px 12px; border-radius:8px; border:2px solid var(--line); background:var(--panel2); color:var(--text); font-size:12.5px;}
+.seg button[aria-pressed="true"]{border-color:var(--amber); color:var(--amber);}
+.pdfbtns{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+@media (max-width:560px){.pdfbtns{grid-template-columns:1fr;}}
+.pdfbtns button{text-align:left; padding:12px; border-radius:8px; border:3px solid var(--line); background:var(--panel2); color:var(--text);}
+.pdfbtns button:hover{border-color:var(--green);}
+.pdfbtns b{display:block; font-size:14px; margin-bottom:3px;}
+.pdfbtns span{font-size:11px; color:var(--dim); line-height:1.6;}
+.xnote{font-size:11px; color:var(--dim); line-height:1.8; margin-top:10px;}
+.xnote a{color:var(--blue);}
+.sm details{border:2px solid var(--line); border-radius:8px; background:var(--panel2); margin:8px 0;}
+.sm summary{cursor:pointer; padding:10px 12px; font-size:14px; font-weight:700;}
+.sm .sm-body{padding:0 14px 14px; font-size:12.5px; line-height:1.85;}
+.sm .lead{color:var(--amber); margin:2px 0 8px;}
+.sm h4{font-size:13px; color:var(--blue); margin:14px 0 6px;}
+.sm ul{padding-left:18px;} .sm li{margin:3px 0;}
+.sm .flow{background:var(--panel); border:1px dashed var(--line); border-radius:6px; padding:6px 10px; font-weight:700;}
+.sm .warn{color:var(--pink);}
+.sm-t{width:100%; border-collapse:collapse; margin:6px 0; font-size:12px;}
+.sm-t th,.sm-t td{border:1px solid var(--line); padding:5px 7px; text-align:left; vertical-align:top;}
+.sm-t th{background:var(--panel); color:var(--amber);}
+.sm .tw{overflow-x:auto;}
+.sm-t th:first-child,.sm-t td:first-child{white-space:nowrap;}
+#print-root{display:none;}
+@media print{
+  html.printing,html.printing body{background:#fff !important; background-image:none !important; min-height:0 !important;}
+  html.printing body > *:not(#print-root){display:none !important;}
+  html.printing #print-root{display:block !important;}
+}
+#print-root{font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; color:#1d2230; font-size:10.5pt; line-height:1.65; background:#fff;}
+#print-root h1{font-size:20pt; margin:0 0 2pt;}
+#print-root .p-sub{font-size:11pt; font-weight:700; margin:0 0 3pt;}
+#print-root .p-meta{font-size:8.5pt; color:#667; border-bottom:1.5px solid #222; padding-bottom:5pt; margin-bottom:12pt;}
+#print-root h2{font-size:14pt; margin:16pt 0 6pt; padding-bottom:3pt; border-bottom:2px solid #1d2230; break-after:avoid;}
+#print-root h3{font-size:12pt; margin:12pt 0 6pt; color:#2b4bb0; break-after:avoid;}
+#print-root .chap{break-before:page;} #print-root .chap.first{break-before:auto;}
+#print-root .q{break-inside:avoid; margin:0 0 10pt; padding-bottom:8pt; border-bottom:1px dashed #d5d8e0;}
+#print-root .qh{font-weight:800;} #print-root .qh .st{color:#c47c00; font-size:9pt;}
+#print-root .qt{font-weight:700; margin:1pt 0 3pt;}
+#print-root .bogibox{display:block; border:1px solid #bbc; border-radius:4px; padding:4pt 8pt; margin:4pt 0; font-weight:400; background:#f6f7fa;}
+#print-root .opts div{margin:1pt 0 1pt 4pt;}
+#print-root .ans{font-weight:800; margin-top:3pt;} #print-root .ex{margin-top:2pt;}
+#print-root .loc{display:block; color:#7a5a00; font-size:8.5pt; margin-top:2pt;} #print-root .loc a{color:#7a5a00;}
+#print-root .blank{height:22pt; border-bottom:1px solid #999; margin:4pt 0 2pt; width:70%;}
+#print-root .key{width:100%; border-collapse:collapse; font-size:9.5pt; margin:4pt 0 10pt;}
+#print-root .key td,#print-root .key th{border:1px solid #bbb; padding:3pt 5pt; text-align:left;}
+#print-root .key th{background:#eef0f6;}
+#print-root .sm-t{width:100%; border-collapse:collapse; margin:5pt 0; font-size:9.5pt; break-inside:avoid;}
+#print-root .sm-t th,#print-root .sm-t td{border:1px solid #bbb; padding:3pt 5pt; text-align:left; vertical-align:top;}
+#print-root .sm-t th{background:#eef0f6;}
+#print-root .lead{background:#fff7e0; border-left:4px solid #e0a800; padding:5pt 8pt; margin:4pt 0 8pt;}
+#print-root .flow{border:1px dashed #99a; border-radius:4px; padding:4pt 8pt; font-weight:700; break-inside:avoid;}
+#print-root .warn{color:#b0205a;}
+#print-root ul{padding-left:16pt; margin:3pt 0;} #print-root li{margin:2pt 0;}
+#print-root .sec{break-inside:avoid;}
+#print-root .p-end{text-align:center; color:#667; font-size:9pt; margin-top:16pt;}
+
+
+/* ── result ── */
+#scr-result .res{padding:22px; text-align:center;}
+#scr-result .face{width:150px; margin:0 auto 8px;}
+#scr-result .face img{width:100%;}
+#scr-result .tier{font-size:20px; margin:6px 0;}
+#scr-result .tiermsg{font-size:12.5px; color:var(--dim); line-height:1.8;}
+.score{font-size:44px; color:var(--amber); text-shadow:3px 3px 0 #0a0d13; margin:10px 0 2px;}
+.score small{font-size:16px; color:var(--dim);}
+.resgrid{display:flex; gap:10px; justify-content:center; margin:14px 0 4px; flex-wrap:wrap;}
+.chbars{margin-top:16px; text-align:left;}
+.chbars .row{margin:8px 0;}
+.chbars .lbl{font-size:11px; color:var(--dim); margin-bottom:4px;}
+.chbars .bar{height:12px; background:#10141c; border:2px solid var(--line); border-radius:5px; overflow:hidden;}
+.chbars .bar i{display:block; height:100%;}
+.review{margin-top:20px; text-align:left;}
+.review h3{font-size:14px; margin-bottom:10px; color:var(--pink);}
+.review details{background:var(--panel2); border:2px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px;}
+.review summary{font-size:12.5px; cursor:pointer; line-height:1.6;}
+.review .rbody{border-top:2px dashed var(--line); margin-top:8px; padding-top:8px; font-size:12px; line-height:1.9;}
+.btnrow{display:flex; gap:10px; margin-top:18px; justify-content:center; flex-wrap:wrap;}
+.bigbtn{padding:12px 20px; font-size:14px; border:0; border-radius:8px; color:#0c1220; box-shadow:0 3px 0 rgba(0,0,0,.4);}
+.bigbtn.b1{background:var(--pink);} .bigbtn.b2{background:var(--blue);} 
+.bigbtn:hover{transform:translateY(-2px);}
+
+/* confetti */
+#confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50;}
+#confetti i{position:absolute; top:-12px; width:10px; height:10px; animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+.mode.wide{grid-column:1/-1;} a.mode{text-decoration:none; display:block;} .mode.exam{border-color:var(--amber);} .mode.exam .k{color:var(--amber);} .pdfbtns.two{grid-template-columns:1fr 1fr;}
+@media (max-width:560px){.pdfbtns.two{grid-template-columns:1fr;}}
+.qtb{border-collapse:collapse; margin:10px 0 4px; font-size:13px;}
+.qtb th,.qtb td{border:2px solid var(--line); padding:5px 12px; text-align:center;}
+.qtb th{background:var(--panel2); color:var(--amber);}
+.calcrow{display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap;}
+.calcrow input{flex:1 1 140px; min-width:0; font:inherit; font-size:17px; padding:11px 13px; background:#10141c; color:var(--text); border:3px solid var(--line); border-radius:8px;}
+.calcrow input:focus{outline:none; border-color:var(--blue);}
+.calcrow .unit{font-size:14px; color:var(--dim);}
+.calchint{font-size:11px; color:var(--dim); margin-top:8px;}
+#print-root .qtb{border-collapse:collapse; margin:4pt 0; font-size:10pt; font-weight:400;}
+#print-root .qtb th,#print-root .qtb td{border:1px solid #99a; padding:2pt 9pt; text-align:center;}
+#print-root .qtb th{background:#eef0f6; color:#1d2230;}
+#print-root .work{height:78pt; border:1px solid #bbc; border-radius:4px; margin:4pt 0; position:relative;}
+#print-root .work span{position:absolute; right:8pt; bottom:5pt; font-size:10pt;}
+#print-root .name{border:1px solid #889; padding:5pt 8pt; margin:0 0 10pt; font-size:10pt; display:flex; justify-content:space-between;}
+#print-root .key th{white-space:nowrap;}
+
+a{color:var(--blue);}
+.top2{font-size:12px; margin-bottom:12px; display:flex; gap:14px; flex-wrap:wrap;}
+.lead2{font-size:13.5px; line-height:1.9;}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0;}
+.facts div{background:var(--panel2); border:2px solid var(--line); border-radius:8px; padding:10px; text-align:center; font-size:12px; color:var(--dim);}
+.facts b{display:block; font-size:19px; color:var(--amber); margin-bottom:2px;}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr;}}
+.startbtn{width:100%; padding:16px; font-size:17px; border:0; border-radius:8px; background:var(--pink); color:#0c1220; box-shadow:0 4px 0 #9c3f69; margin-top:6px;}
+.startbtn.sub{background:var(--blue); box-shadow:0 4px 0 #35529e;}
+.g{margin-top:18px; padding:18px;}
+.g h2{font-size:18px; color:var(--amber); margin-bottom:4px;}
+.g h3{font-size:15px; color:var(--blue); margin:20px 0 6px; padding-top:14px; border-top:2px dashed var(--line);}
+.g p,.g li{font-size:13.5px; line-height:1.95;}
+.g ul,.g ol{padding-left:22px; margin:6px 0;} .g li{margin:4px 0;}
+.g .tip{background:#332a14; border:2px solid var(--amber); border-radius:8px; padding:10px 12px; margin:10px 0;}
+.g .key{color:var(--green);}
+.g figure{margin:14px 0 4px;} .g figure img,.g figure svg{width:100%; height:auto; display:block; border:3px solid var(--line); border-radius:8px;}
+.g figcaption{font-size:12px; color:var(--dim); line-height:1.8; margin-top:6px;}
+.tw2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:center;}
+@media (max-width:640px){.tw2{grid-template-columns:minmax(0,1fr);}}
+#bar{position:sticky; top:0; z-index:20; background:var(--bg); padding:10px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+#clock{font-size:20px; color:var(--green); border:3px solid var(--line); border-radius:8px; background:var(--panel2); padding:5px 12px; font-variant-numeric:tabular-nums;}
+#clock.warn{color:var(--amber); border-color:var(--amber);} #clock.danger{color:var(--red); border-color:var(--red);}
+#bar .sp{flex:1;}
+.mini{padding:9px 14px; font-size:13px; border-radius:8px; border:3px solid var(--line); background:var(--panel2); color:var(--text);}
+.mini.go{border-color:var(--pink); color:var(--pink);} .mini[aria-pressed="true"]{border-color:var(--amber); color:var(--amber);}
+.mini:disabled{opacity:.4;}
+.opt.sel{border-color:var(--blue); background:#1a2340;}
+.navrow{display:flex; gap:10px; margin-top:18px; justify-content:space-between; flex-wrap:wrap;}
+.ansin{width:100%; font:inherit; font-size:17px; padding:12px 13px; background:#10141c; color:var(--text); border:3px solid var(--line); border-radius:8px; margin-top:14px;}
+.ansin:focus{outline:none; border-color:var(--blue);}
+.pal{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:6px; margin-top:10px;}
+.pal button{height:40px; border-radius:6px; border:2px solid var(--line); background:var(--panel); color:var(--dim); font-size:13px; position:relative;}
+.pal button.done{background:#1a2340; border-color:var(--blue); color:var(--text);}
+.pal button.cur{outline:3px solid var(--amber);} .pal button.flag::after{content:"★"; position:absolute; top:-5px; right:-2px; color:var(--amber); font-size:12px;}
+.pal button.ok{background:#16302a; border-color:var(--green); color:var(--green);} .pal button.no{background:#331b1e; border-color:var(--red); color:var(--red);}
+#cf{position:fixed; inset:0; background:rgba(5,8,14,.75); z-index:40; display:flex; align-items:center; justify-content:center; padding:16px;}
+#cf>div{padding:20px; max-width:420px; width:100%; font-size:14px; line-height:1.9;}
+.typetb{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;} .typetb td,.typetb th{border:1px solid var(--line); padding:7px; text-align:center;} .typetb th{color:var(--amber); background:var(--panel2);}
+.rv{background:var(--panel2); border:2px solid var(--line); border-left:7px solid var(--red); border-radius:8px; padding:12px; margin:10px 0; font-size:13.5px; line-height:1.85;}
+.rv.ok{border-left-color:var(--green);} .rv .mine{color:var(--dim); font-size:12.5px;} .rv .cor{color:var(--amber);}
+.rv .fix{margin-top:8px; font-size:12px; padding:6px 10px; border:2px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text);}
+.pdfl a{display:inline-block; margin:4px 8px 4px 0; padding:9px 13px; border:3px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--text); text-decoration:none; font-size:13px;}
+.foot{text-align:center; color:var(--dim); font-size:11px; margin-top:24px; line-height:1.8;}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top2"><a href="../index.html">← 우연의 과학통계학 전체 목차</a><a href="index.html">연습용 모의고사 100문제</a></div>
+
+<section id="p-guide">
+  <div class="pxbox">
+    <div class="hero0" id="scr-title"><div class="hero"><img src="assets/cover_mock.jpg" alt="통계 그래프가 그려진 칠판 앞에 모인 연구실 식구들"><div class="glow"></div>
+      <div class="ttl"><h1><span class="p">실전 모의시험</span> · <span class="b">55문제 40분</span></h1><p>우연의 과학통계학 1장 통계학의 기초 · 2장 확률의 연산과 베이즈 정리</p></div></div></div>
+    <div class="pad" style="padding:18px">
+      <div class="facts"><div><b>55문제</b>1장 27 · 2장 28</div><div><b>40분</b>시간이 끝나면 자동 제출</div><div><b>25 · 15 · 15</b>객관식 · 단답식 · 계산</div><div><b>100점</b>문항마다 같은 점수</div></div>
+      <button class="startbtn hidden" id="b-resume"></button>
+      <button class="startbtn" id="b-start">시험 시작하기 ▶</button>
+      <p class="notice"><b>시험 화면 안내</b> — 문제를 자유롭게 오가며 답을 고칠 수 있고, 정답과 해설은 제출한 뒤에 나옵니다. 답은 이 브라우저에 저장되므로 실수로 창을 닫아도 다시 열어 이어서 볼 수 있습니다. 창을 닫은 동안에도 시간은 흐릅니다. 문제와 보기의 순서는 시작할 때마다 섞입니다.<br><b>답 쓰기</b> — 단답식은 용어를 씁니다. 계산 문제의 답은 소수 둘째 자리에서 딱 떨어지며 0.35, 35%, 7/20처럼 써도 같은 답으로 채점합니다.</p>
+      <p class="notice"><b>이 모의시험은 연습용입니다.</b> 카메라나 Zoom을 켜지 않아도 볼 수 있고, 점수와 답은 어디에도 전송되지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="pxbox g" id="guide">
+    <h2>📋 시험장 유의사항</h2>
+    <p>실제 시험을 보기 전에 꼭 읽어 주세요.</p>
+    <h3>1. 오픈북 범위</h3>
+    <p>시험은 <b>50~55문제 정도이며 오픈북</b>입니다. 강의 PDF 파일을 화면에 띄워 보는 것도 가능합니다.</p>
+    <div class="tip"><b>PDF는 미리 출력해서 보시길 권장합니다.</b> 조작이 익숙하지 않아 잘못 클릭하는 바람에 시험이 종료되는 경우가 있습니다.</div>
+    <ul><li>직접 정리한 요약노트: <b class="key">사용 가능</b></li><li>강의 교재: <b class="key">사용 가능</b></li><li>강의 PDF: <b class="key">화면에 띄우기 가능</b> (출력본 권장)</li></ul>
+    <h3>2. 잼버와 시선 이동</h3>
+    <p>응시 과정은 <b>잼버</b>로 확인합니다. 오픈북이라 시선이 아래로 가는 것은 자연스러운 일이고, 지금까지 시선 처리만으로 부정행위로 판단한 적은 없으니 걱정하지 않으셔도 됩니다. 대리시험이나 주변 지인과 함께 푸는 것을 막기 위한 절차로 이해해 주세요.</p>
+    <h3>3. 계산기 사용</h3>
+    <p>계산기는 <b class="key">당연히 사용하셔도 됩니다.</b></p>
+    <h3>4. 휴대폰 Zoom 접속</h3>
+    <p>휴대폰을 이용한 Zoom 감독은 <b>2026년 2학기 기말고사부터 시행</b>되는 방식입니다. 접속 방법과 준비 사항은 시험 전에 자세히 안내하겠습니다.</p>
+    <ol><li><b>시험 전:</b> 스마트폰에 Zoom을 설치합니다.</li><li><b>시험 당일:</b> 스마트폰으로 공지사항의 Zoom 링크를 눌러 접속합니다.</li><li>접속한 뒤 <b>카메라를 켭니다.</b></li><li>스마트폰을 응시자의 <b>옆쪽(측면) 또는 대각선 뒤쪽(후측면)</b>에 <b>가로로</b> 거치합니다.</li><li>PC 모니터에서 시험을 보고 있는 <b>응시자의 모습이 보이는지</b> 화면으로 확인합니다.</li></ol>
+    <figure><img src="assets/pose_phone.webp" width="1200" height="660" alt="응시자가 의자에 앉아 PC 모니터로 시험을 보고 있고, 대각선 뒤쪽 삼각대에 가로로 놓인 스마트폰 화면에 응시자의 뒷모습과 모니터가 함께 비치는 그림"><figcaption>대각선 뒤쪽에 거치한 모습. 스마트폰 화면 안에 응시자와 PC 모니터가 함께 들어와야 합니다.</figcaption></figure>
+    <div class="tw2"><figure><svg viewBox="0 0 420 330" role="img" aria-label="위에서 본 배치. 책상 위 모니터를 마주 보고 앉은 응시자의 옆쪽과 대각선 뒤쪽에 스마트폰을 놓는 두 위치" font-family="inherit" shape-rendering="crispEdges">
+      <rect width="420" height="330" fill="#d6dcf0"/>
+      <polygon points="388,176 140,34 140,226" fill="#6f9bff" opacity=".28"/><polygon points="350,296 96,78 236,40" fill="#ff77b0" opacity=".3"/>
+      <rect x="80" y="40" width="200" height="74" fill="#c4926a" stroke="#1c1830" stroke-width="3"/>
+      <rect x="126" y="50" width="108" height="12" fill="#3e4058" stroke="#1c1830" stroke-width="3"/><rect x="146" y="84" width="58" height="14" fill="#fff" stroke="#1c1830" stroke-width="2"/>
+      <rect x="140" y="142" width="80" height="62" rx="8" fill="#626eb0" stroke="#1c1830" stroke-width="3"/>
+      <rect x="146" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/><rect x="200" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/>
+      <g shape-rendering="auto"><ellipse cx="180" cy="160" rx="42" ry="18" fill="#f0eef6" stroke="#1c1830" stroke-width="3"/><circle cx="180" cy="154" r="22" fill="#f08488" stroke="#1c1830" stroke-width="3"/><circle cx="157" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/><circle cx="203" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/></g>
+      <rect x="382" y="150" width="14" height="52" rx="4" fill="#22243a" stroke="#fff" stroke-width="2"/><rect x="326" y="288" width="52" height="14" rx="4" fill="#22243a" stroke="#fff" stroke-width="2" transform="rotate(-40 352 295)"/>
+      <g shape-rendering="auto" font-size="15" font-weight="700" fill="#1c1830"><text x="180" y="30" text-anchor="middle">PC 모니터</text><text x="180" y="228" text-anchor="middle">응시자</text><text x="410" y="140" text-anchor="end" fill="#2a50b8">측면</text><text x="306" y="318" text-anchor="end" fill="#b02a68">대각선 후측면</text></g>
+    </svg><figcaption>위에서 본 배치. 두 위치 가운데 한 곳에 놓으면 됩니다.</figcaption></figure>
+    <div><p><b>거치한 뒤 확인하기</b></p><ul><li>스마트폰이 가로 방향인가요?</li><li>응시자의 옆모습이나 비스듬한 뒷모습이 보이나요?</li><li>시험을 보고 있는 PC 모니터가 함께 보이나요?</li><li>카메라가 켜져 있나요?</li></ul></div></div>
+    <button class="startbtn sub" id="b-start2">유의사항을 읽었습니다. 시험 시작하기 ▶</button>
+  </div>
+  <div class="pxbox g pdfl"><h2>📄 인쇄용 PDF</h2><p>종이로 풀어 보고 싶을 때 쓰세요. 문제지 맨 끝 장은 정답표입니다.</p><a href="pdfs/exam55-sheet.pdf">✏️ 55문제 문제지</a><a href="pdfs/exam55-answers.pdf">📝 55문제 정답과 해설</a></div>
+</section>
+
+<section id="p-exam" class="hidden">
+  <div id="bar"><span id="clock" role="timer" aria-label="남은 시간">40:00</span><span class="stat">푼 문제 <b id="e-done">0</b> / 55</span><span class="sp"></span><button class="mini go" id="b-submit">제출하기</button></div>
+  <div class="pxbox qcard"><div id="e-badge"></div><div class="qtext" id="e-q"></div><div id="e-body"></div>
+    <div class="navrow"><button class="mini" id="b-prev">◀ 이전</button><button class="mini" id="b-flag" aria-pressed="false">★ 다시 볼 문제</button><button class="mini" id="b-next">다음 ▶</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><div style="font-size:12px;color:var(--dim)">번호를 누르면 그 문제로 갑니다. 파란색은 답을 쓴 문제, ★은 다시 볼 문제입니다.</div><div class="pal" id="e-pal"></div></div>
+</section>
+
+<section id="p-res" class="hidden">
+  <div class="pxbox qcard" style="text-align:center"><div style="font-size:14px;color:var(--dim)" id="r-how"></div><div class="score"><span id="r-sc"></span><small> / 100점</small></div><div id="r-line" style="font-size:14px"></div>
+    <table class="typetb"><thead id="r-th"></thead><tbody id="r-tb"></tbody></table>
+    <div class="btnrow"><button class="bigbtn b1" id="b-again">🔄 다시 시험 보기</button><button class="bigbtn b2" id="b-wrong">틀린 문제만 보기</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><h2 style="font-size:16px;color:var(--amber)">문항별 해설</h2><p style="font-size:12px;color:var(--dim);line-height:1.8">단답식은 용어를 맞춰 보고 자동으로 채점합니다. 뜻이 같은 다른 표현으로 썼다면 [맞은 답으로 바꾸기]를 눌러 주세요.</p><div class="pal" id="r-pal"></div><div id="r-list"></div></div>
+</section>
+<div id="cf" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="pxbox"><p id="cf-t"></p><div class="btnrow"><button class="mini" id="cf-no">계속 풀기</button><button class="mini go" id="cf-yes">제출하기</button></div></div></div>
+<p class="foot">글 · 안상선 ((주)M-Robo 대표) · <a href="../index.html">우연의 과학통계학</a></p>
+</div>
+<script>
+const Q=[{"t": "mc", "c": "1", "q": "카페 사장이 손님 전체가 아니라 30명에게만 신메뉴의 만족도를 물었다. 이렇게 일부만 조사하는 까닭으로 가장 적절한 것은?", "o": ["일부만 조사하면 전체의 평균과 늘 똑같은 값이 나오기 때문이다", "전체를 모두 조사하려면 비용과 시간이 너무 많이 들기 때문이다", "일부만 조사하면 결과가 조사할 때마다 같아지기 때문이다", "전체를 모두 조사하면 평균을 계산할 수 없기 때문이다"], "a": 1, "e": "전수조사는 <b>비용과 시간</b>이 많이 들어 대부분 표본조사를 한다. 대신 표본의 결과는 뽑을 때마다 조금씩 달라진다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv1' target='_blank' rel='noopener'>1.1 표본과 통계량</a> · ① 통계학의 체계</span>"}, {"t": "mc", "c": "1", "q": "같은 공장의 과자 10만 봉지에서 10봉지씩 두 번 뽑았더니 평균 무게가 149.2g과 150.6g으로 다르게 나왔다. 옳은 설명은?", "o": ["모집단의 평균이 두 번의 조사 사이에 바뀌었다", "두 조사 가운데 하나는 반드시 잘못 측정한 것이다", "표본이 달라지면 표본평균도 달라질 수 있다", "두 값 가운데 큰 쪽이 모집단의 평균이다"], "a": 2, "e": "모집단의 평균은 그대로인데 <b>표본평균은 어떤 봉지가 뽑히느냐에 따라 달라진다.</b> 두 값이 다르다고 측정이 잘못된 것은 아니다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#life-5' target='_blank' rel='noopener'>1.1 표본과 통계량</a> · 사례 5 · 과자 봉지 무게</span>"}, {"t": "mc", "c": "1", "q": "다음 중 모은 자료를 정리하고 요약하는 기술통계에 해당하는 것은?", "o": ["우리 반 40명의 시험 점수를 모아 평균과 범위를 적었다", "1,000명의 응답으로 전체 유권자의 지지율을 짐작했다", "건전지 25개로 공장 제품의 평균수명을 검정했다", "환자 100명의 결과로 전체 환자의 효과를 판단했다"], "a": 0, "e": "알고 싶은 대상인 우리 반을 <b>있는 그대로 요약</b>했으므로 기술통계다. 표본으로 더 큰 집단을 짐작하거나 판단하면 추리통계다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv1' target='_blank' rel='noopener'>1.1 표본과 통계량</a> · ① 통계학의 체계</span>"}, {"t": "mc", "c": "1", "q": "\"A의 값은 B의 값의 2배이다\"라고 말할 수 있는 자료는?", "o": ["IQ 점수", "만족도 등급", "섭씨온도", "걸린 시간"], "a": 3, "e": "걸린 시간은 0이 \"전혀 걸리지 않음\"을 뜻하는 <b>비율변수</b>라 몇 배인지 말할 수 있다. IQ와 섭씨온도는 등간변수, 만족도는 서열변수다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv3' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ③ 자료의 종류</span>"}, {"t": "mc", "c": "1", "q": "소득이 아주 많은 몇 가구가 섞인 동네에서 \"보통 가구\"의 소득을 한 숫자로 보여 주려 한다. 가장 알맞은 대표값과 이유는?", "o": ["평균 — 모든 가구의 소득을 빠짐없이 반영하기 때문", "중앙값 — 극단값의 영향을 거의 받지 않기 때문", "최댓값 — 소득이 가장 많은 가구를 보여 주기 때문", "범위 — 소득이 퍼진 정도를 함께 보여 주기 때문"], "a": 1, "e": "소득처럼 오른쪽 꼬리가 긴 자료에서 평균은 극단값에 끌려간다. <b>중앙값</b>은 거의 움직이지 않아 보통 가구를 더 잘 나타낸다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#life-1' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · 사례 1 · 동네 소득</span>"}, {"t": "mc", "c": "1", "q": "두 가게의 평균 배달 시간은 모두 30분이고 표준편차는 가 가게가 3분, 나 가게가 10분이다. 옳은 설명은?", "o": ["평균이 같으므로 두 가게의 배달 시간은 늘 같다", "나 가게의 배달 시간이 평균에 더 가깝게 모여 있다", "가 가게의 배달 시간을 예상하기가 더 쉽다", "표준편차가 다르므로 두 평균은 비교할 수 없다"], "a": 2, "e": "표준편차가 작을수록 값이 평균 가까이에 모인다. <b>가 가게</b>는 30분에서 크게 벗어나는 일이 드물어 예상하기 쉽다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#life-5' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · 사례 5 · 배달 시간</span>"}, {"t": "mc", "c": "1", "q": "같은 사람들의 키를 m로 잰 자료를 cm로 바꾸어 분산을 다시 계산했다. 분산은 어떻게 되는가?", "o": ["10,000배가 된다", "100배가 된다", "100분의 1이 된다", "변하지 않는다"], "a": 0, "e": "값이 100배가 되면 분산은 100² = <b>10,000배</b>가 된다. 분산의 단위가 원래 단위의 제곱이기 때문이다. 표준편차는 100배가 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ⑤ 분산도</span>"}, {"t": "mc", "c": "1", "q": "아주 쉬운 시험이라 점수가 대부분 90점 근처에 몰리고 몇 명만 낮은 점수를 받았다. 이 분포의 설명으로 옳은 것은?", "o": ["왜도가 0보다 크고 평균이 중앙값보다 크다", "왜도가 0보다 크고 평균이 중앙값보다 작다", "왜도가 0보다 작고 평균이 중앙값보다 크다", "왜도가 0보다 작고 평균이 중앙값보다 작다"], "a": 3, "e": "낮은 점수 쪽으로 꼬리가 길므로 왼쪽 꼬리, 곧 <b>왜도 &lt; 0</b>이다. 낮은 점수 몇 개가 평균을 끌어내려 평균이 중앙값보다 작다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv6' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ⑥ 왜도와 첨도</span>"}, {"t": "mc", "c": "1", "q": "상관계수가 가는 −0.9, 나는 0.5, 다는 0.1, 라는 −0.3이다. 직선 관계가 가장 강한 것은?", "o": ["다", "나", "라", "가"], "a": 3, "e": "강도는 부호가 아니라 <b>절댓값</b>으로 본다. |−0.9|가 가장 크므로 가의 직선 관계가 가장 강하고, 음의 부호는 반대 방향임을 뜻한다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 상관관계와 인과관계</a> · ⑦ 상관계수</span>"}, {"t": "mc", "c": "1", "q": "&lt;보기&gt; 중 공분산과 상관계수에 대한 설명으로 옳은 것만 고른 것은?<br><span class='bogibox'>[보기]<br>ㄱ. 공분산이 양수이면 두 변수는 같은 방향으로 움직이는 경향이 있다<br>ㄴ. 상관계수는 −1보다 작아질 수 있다<br>ㄷ. 상관계수가 1에 가까우면 원인과 결과의 관계가 증명된다<br>ㄹ. 공분산과 상관계수는 모두 이상치에 민감하다</span>", "o": ["ㄱ, ㄴ", "ㄱ, ㄹ", "ㄴ, ㄷ", "ㄱ, ㄷ, ㄹ"], "a": 1, "e": "ㄱ·ㄹ이 옳다. ㄴ — 상관계수는 −1과 1 사이의 값이다. ㄷ — 상관이 아무리 강해도 인과가 증명되지는 않는다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 상관관계와 인과관계</a> · ⑦ 공분산과 상관계수</span>"}, {"t": "mc", "c": "1", "q": "앱을 자주 쓰는 사람일수록 저축액이 많다는 자료를 보고 \"앱을 쓰게 하면 저축이 늘 것\"이라고 주장한다. 이 주장을 확인하는 방법으로 가장 적절한 것은?", "o": ["사람들을 무작위로 나눠 한쪽만 앱을 쓰게 하고 저축액을 비교한다", "앱을 자주 쓰는 사람만 더 모아서 저축액의 평균을 구한다", "상관계수를 소수 넷째 자리까지 더 정확하게 계산한다", "저축액의 단위를 만 원에서 원으로 바꾸어 다시 계산한다"], "a": 0, "e": "원래 저축을 많이 하는 사람이 앱을 자주 열 수도 있다. <b>무작위로 나누어 비교</b>해야 앱의 효과를 다른 이유와 구분할 수 있다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 상관관계와 인과관계</a> · ⑦ 인과 분석 방법</span>"}, {"t": "mc", "c": "1", "q": "기업의 규모, 수익성, 성장률이라는 세 변수를 한 그림에 나타내려 한다. 가장 알맞은 차트는?", "o": ["히스토그램", "파이 차트", "버블 차트", "박스 플롯"], "a": 2, "e": "<b>버블 차트</b>는 가로축과 세로축에 두 변수를 놓고 원의 크기로 세 번째 변수를 나타낸다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 데이터 시각화</a> · ⑧ 자료와 목적에 맞는 차트</span>"}, {"t": "mc", "c": "1", "q": "주식 40%, 채권 30%, 부동산 15%, 현금 10%, 원자재 5%로 나눈 자산의 비중을 보여 주려 한다. 작은 비중도 알아보기 쉽게 하려면 어떤 차트가 알맞은가?", "o": ["산점도 — 두 변수의 값을 점의 위치로 나타낸다", "트리맵 — 비중을 사각형의 넓이로 나타낸다", "선 그래프 — 시간에 따른 변화를 선으로 잇는다", "캔들스틱 — 하루의 네 가지 가격을 함께 나타낸다"], "a": 1, "e": "<b>트리맵</b>은 비중을 넓이와 글자로 보여 주므로 작은 조각도 알아보기 쉽다. 파이 차트는 작은 조각끼리 비교하기 어렵다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#life-4' target='_blank' rel='noopener'>1.4 데이터 시각화</a> · 사례 4 · 자산 배분</span>"}, {"t": "mc", "c": "2", "q": "동전을 1,000번 던져 앞면이 498번 나온 것을 보고 앞면의 확률을 약 0.5라고 말했다. 이 말에 쓰인 확률의 관점은?", "o": ["되풀이한 결과의 비율로 확률을 보는 도수론적 관점", "되풀이한 결과의 비율로 확률을 보는 주관적 관점", "개인이 확신하는 정도로 확률을 보는 도수론적 관점", "개인이 확신하는 정도로 확률을 보는 주관적 관점"], "a": 0, "e": "같은 조건에서 되풀이할 때의 <b>상대빈도</b>로 확률을 보는 것이 도수론적 관점이다. 개인의 확신 정도로 보는 것은 주관적 관점이다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv1' target='_blank' rel='noopener'>2.1 확률이란?</a> · ① 확률을 보는 두 가지 관점</span>"}, {"t": "mc", "c": "2", "q": "P(우산|비) = P(우산∩비) ÷ P(비)에서 P(비)로 나누는 까닭은?", "o": ["비가 온 날과 우산을 든 날의 수가 늘 같기 때문이다", "우산을 든 날이 비가 온 날보다 늘 많기 때문이다", "비가 온 날만 따로 떼어 그 안에서의 비율을 보기 때문이다", "비가 올 확률은 항상 1보다 크기 때문이다"], "a": 2, "e": "\"비가 왔다\"는 조건이 붙으면 살펴볼 범위가 비 온 날로 좁아진다. <b>그 안에서 우산을 든 날의 비율</b>을 구하려고 P(비)로 나눈다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 확률이란?</a> · ② 조건부확률</span>"}, {"t": "mc", "c": "2", "q": "P(A) = 0.4, P(B) = 0.5, P(A∩B) = 0.2일 때 두 사건 A와 B의 관계로 옳은 것은?", "o": ["P(A∩B)가 0이 아니므로 배반사건이다", "P(A∩B)가 0이 아니므로 종속사건이다", "P(A) + P(B)와 P(A∩B)가 다르므로 종속사건이다", "P(A) × P(B)와 P(A∩B)가 같으므로 독립사건이다"], "a": 3, "e": "P(A) × P(B) = 0.4 × 0.5 = 0.2로 P(A∩B)와 같으므로 <b>독립</b>이다. 함께 일어날 수 있으므로 배반은 아니다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 확률이란?</a> · ③ 독립사건과 배반사건</span>"}, {"t": "mc", "c": "2", "q": "보험사가 가입자를 많이 모을수록 실제 손실이 예상 손실에 가까워져 수익이 안정된다. 이와 같은 원리로 설명되는 것은?", "o": ["앞면이 이어서 나오면 다음에는 뒷면이 나올 차례가 된다", "동전을 많이 던질수록 앞면의 비율이 0.5에 가까워진다", "한 번의 룰렛 결과는 카지노가 늘 정확히 맞힐 수 있다", "판을 거듭할수록 손님이 이길 확률이 조금씩 커진다"], "a": 1, "e": "시행이 많아질수록 실제 비율이 이론 확률에 가까워지는 <b>대수의 법칙</b>이다. 다음 한 번의 결과를 알려 주는 법칙은 아니다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv7' target='_blank' rel='noopener'>2.1 확률이란?</a> · ⑦ 현업 사례 · 보험</span>"}, {"t": "mc", "c": "2", "q": "똑같은 진단 키트를 감염률 1%인 지역과 20%인 지역에서 썼다. 양성이 나온 사람이 실제로 감염되었을 확률에 대한 설명으로 옳은 것은?", "o": ["같은 키트이므로 두 지역에서 확률이 똑같다", "감염률이 1%인 지역에서 확률이 더 높다", "감염률이 20%인 지역에서 확률이 더 높다", "키트의 정확도와 늘 같으므로 비교할 필요가 없다"], "a": 2, "e": "민감도와 특이도가 모두 90%라면 1% 지역은 약 8%, 20% 지역은 약 69%다. <b>사전확률이 높을수록 사후확률도 높아진다.</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#concept-2' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · 개념 2 · 사전확률의 힘</span>"}, {"t": "mc", "c": "2", "q": "진단 키트에서 \"양성이 나올 확률\"을 구하는 방법으로 옳은 것은?", "o": ["보균자가 양성일 확률과 정상인이 양성일 확률 가운데 큰 값을 고른다", "보균자이면서 양성일 확률과 정상인이면서 양성일 확률을 더한다", "보균자이면서 양성일 확률과 정상인이면서 양성일 확률을 곱한다", "보균자이면서 양성일 확률에서 정상인이면서 양성일 확률을 뺀다"], "a": 1, "e": "양성은 두 길로 나온다. 보균자가 양성인 경우와 정상인이 양성인 경우의 확률을 <b>더하면</b> P(양성)이 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv2' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ② 베이즈 정리의 분모</span>"}, {"t": "mc", "c": "2", "q": "광고 단어가 들어 있는 메일이 스팸일 확률은 44.4%, 두 단어가 함께 들어 있을 때는 그보다 훨씬 높았다. 가장 적절한 판단은?", "o": ["단어 하나만으로 스팸이라 정하면 정상 메일도 많이 버리게 된다", "단어 하나만 있어도 스팸이 확실하므로 바로 지우는 편이 낫다", "단어가 늘어날수록 판단은 흐려지므로 하나만 보는 편이 낫다", "단어는 스팸 여부와 관계가 없으므로 보지 않는 편이 낫다"], "a": 0, "e": "44.4%라면 스팸이 아닐 확률이 더 크다. <b>증거를 더 모아 함께 보아야</b> 판단이 확실해진다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv4' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ④ 스팸메일 필터</span>"}, {"t": "mc", "c": "2", "q": "같은 기사와 같은 증거를 보고도 한 전문가는 가짜뉴스일 확률을 낮게, 다른 전문가는 높게 계산했다. 베이즈 정리로 볼 때 그 까닭으로 가장 적절한 것은?", "o": ["베이즈 정리는 계산할 때마다 답이 달라지기 때문이다", "증거를 하나라도 쓰면 확률이 언제나 1이 되기 때문이다", "사후확률은 증거와 관계없이 정해지기 때문이다", "처음에 정한 사전확률이 서로 달랐기 때문이다"], "a": 3, "e": "사후확률은 우도와 <b>사전확률</b>에 함께 달려 있다. 출발점을 20%로 두었는지 60%로 두었는지에 따라 같은 증거로도 결론이 달라진다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv5' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ⑤ 모델의 한계</span>"}, {"t": "mc", "c": "2", "q": "X의 값이 0, 1, 2일 때 확률분포가 될 수 있는 것은? (확률은 차례대로 적었다)", "o": ["0.5, 0.4, 0.3", "0.7, 0.5, −0.2", "0.2, 0.5, 0.3", "0.3, 0.3, 0.3"], "a": 2, "e": "모든 확률이 0 이상 1 이하이고 <b>합이 1</b>이어야 한다. 나머지는 합이 1.2이거나 0.9이고, 하나는 음수인 확률이 들어 있다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv1' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ① 확률변수와 확률분포</span>"}, {"t": "mc", "c": "2", "q": "당첨금의 기댓값이 1,090원인 복권을 2,000원에 판다. 옳은 해석은?", "o": ["복권을 한 장 사면 언제나 1,090원을 받게 된다", "복권을 여러 번 살수록 평균적으로 손해를 보게 된다", "복권을 한 장 사면 언제나 910원을 잃게 된다", "복권을 여러 번 살수록 평균적으로 이익을 보게 된다"], "a": 1, "e": "기댓값은 여러 번 되풀이했을 때의 평균이다. 한 장마다 평균 <b>910원씩 손해</b>인 셈이지만, 한 장의 결과가 늘 그렇다는 뜻은 아니다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ③ 기댓값과 분산</span>"}, {"t": "mc", "c": "2", "q": "기온의 단위를 ℃에서 ℉로 바꾸었더니 기온과 판매량의 공분산이 1.8배가 되었다. 상관계수는 어떻게 되는가?", "o": ["그대로이다", "1.8배가 된다", "1.8분의 1이 된다", "부호가 바뀐다"], "a": 0, "e": "상관계수는 공분산을 두 표준편차로 나눈 값이다. 기온의 표준편차도 1.8배가 되므로 <b>상관계수는 그대로</b>다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv6' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ⑥ 상관계수</span>"}, {"t": "mc", "c": "2", "q": "&lt;보기&gt; 중 분산에 대한 설명으로 옳은 것만 고른 것은?<br><span class='bogibox'>[보기]<br>ㄱ. 분산은 음수가 될 수 없다<br>ㄴ. 모든 값에 10을 더하면 분산도 10만큼 커진다<br>ㄷ. 모든 값이 같으면 분산은 0이다<br>ㄹ. 모든 값을 3배로 하면 분산은 9배가 된다</span>", "o": ["ㄱ, ㄴ", "ㄴ, ㄹ", "ㄱ, ㄷ", "ㄱ, ㄷ, ㄹ"], "a": 3, "e": "ㄱ·ㄷ·ㄹ이 옳다. ㄴ — 모든 값에 같은 수를 더하면 자리만 옮겨질 뿐 <b>흩어진 정도는 그대로</b>다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ③ 분산의 성질</span>"}, {"t": "short", "c": "1", "q": "전체를 다 조사하지 않고 모집단에서 뽑은 일부를 무엇이라 하는가?", "a": ["표본", "sample", "샘플"], "e": "모집단에서 뽑은 일부가 <b>표본</b>이다. 표본에서 얻은 값으로 모집단을 짐작한다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv2' target='_blank' rel='noopener'>1.1 표본과 통계량</a> · ② 모집단과 표본</span>"}, {"t": "short", "c": "1", "q": "표본평균 x̄나 표본표준편차 s처럼, 뽑은 자료에서 계산해 그 자료의 특성을 나타낸 수치를 무엇이라 하는가?", "a": ["통계량", "statistic", "statistics", "표본통계량"], "e": "뽑은 자료에서 계산한 수치가 <b>통계량</b>이다. 뽑을 때마다 값이 달라지는 확률변수다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv2' target='_blank' rel='noopener'>1.1 표본과 통계량</a> · ② 모수와 통계량</span>"}, {"t": "short", "c": "1", "q": "혈액형이나 종교처럼 특성만 구분할 뿐, 순서도 크기도 비교할 수 없는 변수를 무엇이라 하는가?", "a": ["명목변수", "명목", "명목형", "명목척도", "명목형변수", "명목자료", "nominal"], "e": "이름으로 구분만 하는 변수가 <b>명목변수</b>다. 순서까지 있으면 서열변수가 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv3' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ③ 자료의 종류</span>"}, {"t": "short", "c": "1", "q": "자료를 크기순으로 늘어놓았을 때 한가운데에 놓이는 값을 무엇이라 하는가?", "a": ["중앙값", "median", "중위수", "중위값"], "e": "한가운데의 값이 <b>중앙값</b>이다. 자료가 짝수 개이면 가운데 두 값의 평균을 쓴다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ④ 집중화 경향</span>"}, {"t": "short", "c": "1", "q": "분포가 좌우 어느 쪽으로 치우쳤는지를 나타내며, 오른쪽 꼬리가 길면 양수, 왼쪽 꼬리가 길면 음수가 되는 지표는?", "a": ["왜도", "skewness", "비대칭도"], "e": "<b>왜도</b>는 표준화한 값의 세제곱 평균이다. 좌우 대칭이면 0이 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv6' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ⑥ 왜도와 첨도</span>"}, {"t": "short", "c": "1", "q": "아이스크림 판매량과 물놀이 사고 건수를 함께 늘리는 기온처럼, 두 변수에 모두 영향을 주어 가짜 관계를 만드는 숨은 변수를 무엇이라 하는가?", "a": ["교란변수", "교란요인", "혼란변수", "confounder", "제3의변수", "confoundingvariable"], "e": "<b>교란변수</b>를 살피지 않으면 상관을 인과로 잘못 읽기 쉽다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#life-2' target='_blank' rel='noopener'>1.3 상관관계와 인과관계</a> · 사례 2 · 교란변수</span>"}, {"t": "short", "c": "1", "q": "박스 플롯에서 Q1 − 1.5 × IQR보다 작거나 Q3 + 1.5 × IQR보다 큰 값을 무엇이라 하는가?", "a": ["이상치", "이상값", "outlier", "극단값", "특이값", "아웃라이어"], "e": "기준선을 벗어난 값이 <b>이상치</b> 후보다. 잘못된 값이라는 판정이 아니라 더 살펴볼 대상이라는 뜻이다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 데이터 시각화</a> · ⑧ 박스 플롯</span>"}, {"t": "short", "c": "2", "q": "\"그림카드를 뽑았다는 것을 알 때 하트일 확률\"처럼, 어떤 사건이 일어났다는 조건 아래에서 구하는 확률을 무엇이라 하는가?", "a": ["조건부확률", "조건확률", "conditionalprobability"], "e": "<b>조건부확률</b> P(A|B)는 B가 일어난 경우만 놓고 그 안에서 A가 차지하는 비율이다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 확률이란?</a> · ② 조건부확률</span>"}, {"t": "short", "c": "2", "q": "P(A|B) = P(A)처럼, 한 사건이 일어나도 다른 사건의 확률이 바뀌지 않는 두 사건의 관계를 무엇이라 하는가?", "a": ["독립", "독립사건", "독립관계", "independent", "서로독립"], "e": "서로 확률에 영향을 주지 않으면 <b>독립</b>이다. 이때 P(A∩B) = P(A) × P(B)가 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 확률이란?</a> · ③ 독립사건과 배반사건</span>"}, {"t": "short", "c": "2", "q": "유병률 1%처럼, 검사 결과라는 새 정보를 보기 전에 미리 정해 둔 확률을 무엇이라 하는가?", "a": ["사전확률", "prior", "선험적확률", "priorprobability"], "e": "새 증거를 보기 전의 확률이 <b>사전확률</b>이다. 과거 자료나 전문가의 판단으로 정한다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 확률이란?</a> · ② 사전확률과 사후확률</span>"}, {"t": "short", "c": "2", "q": "새로운 증거를 반영해 고친 다음의 확률로, 베이즈 정리로 구하려는 값을 무엇이라 하는가?", "a": ["사후확률", "posterior", "posteriorprobability"], "e": "증거를 본 다음의 확률이 <b>사후확률</b>이다. 다음 증거가 오면 이 값이 새 출발점이 된다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv2' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ② 베이즈 정리의 네 요소</span>"}, {"t": "short", "c": "2", "q": "단어들이 서로 독립이라고 단순하게 가정하고 베이즈 정리로 스팸 메일을 가려내는 분류 방법의 이름은?", "a": ["나이브베이즈", "나이브베이즈분류기", "naivebayes", "naivebayesclassifier", "순수한베이즈분류", "나이브베이지안", "나이브베이즈분류"], "e": "단어별 확률을 곱하기만 하면 되어 계산이 빠르다. 이 단순한 가정 때문에 <b>나이브(순진한) 베이즈</b>라고 부른다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv4' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ④ 나이브 베이즈</span>"}, {"t": "short", "c": "2", "q": "동전 두 개를 던질 때 앞면의 수처럼, 가질 수 있는 값을 하나씩 셀 수 있는 확률변수를 무엇이라 하는가?", "a": ["이산확률변수", "이산", "이산형", "이산변수", "이산형확률변수", "discrete", "discreterandomvariable"], "e": "셀 수 있으면 <b>이산확률변수</b>, 구간 안의 모든 값을 가질 수 있으면 연속확률변수다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv2' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ② 이산·연속 확률변수</span>"}, {"t": "short", "c": "2", "q": "P(X = x, Y = y)처럼 두 확률변수가 동시에 특정한 값을 가질 확률을 정리한 분포를 무엇이라 하는가?", "a": ["결합확률분포", "결합분포", "jointdistribution", "결합확률", "jointprobabilitydistribution"], "e": "두 변수를 한 표에 함께 놓은 것이 <b>결합확률분포</b>다. 행과 열을 더하면 각 변수의 분포를 얻는다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv4' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ④ 결합·주변확률분포</span>"}, {"t": "short", "c": "2", "q": "공분산을 두 변수의 표준편차로 나누어, 관계의 방향과 강도를 −1에서 1 사이로 나타낸 값은?", "a": ["상관계수", "피어슨상관계수", "correlation", "피어슨", "correlationcoefficient", "r"], "e": "표준편차로 나누면 단위가 사라져 <b>상관계수</b>가 된다. 단위가 다른 자료끼리도 비교할 수 있다.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv6' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ⑥ 상관계수</span>"}, {"t": "calc", "c": "1", "q": "네 사람이 주말에 운동한 시간(시간)이 2.5, 3.5, 4, 5이다. 평균은?", "a": 3.75, "s": "3.75", "u": "시간", "e": "(2.5 + 3.5 + 4 + 5) ÷ 4 = 15 ÷ 4 = <b>3.75</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ④ 집중화 경향</span>"}, {"t": "calc", "c": "1", "q": "여섯 학생의 평점이 3.6, 2.9, 4.0, 3.3, 2.4, 3.9이다. 중앙값은?", "a": 3.45, "s": "3.45", "u": "점", "e": "크기순: 2.4, 2.9, <b>3.3, 3.6</b>, 3.9, 4.0<br>(3.3 + 3.6) ÷ 2 = <b>3.45</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ④ 집중화 경향</span>"}, {"t": "calc", "c": "1", "q": "네 값 2, 4, 5, 7을 모집단으로 보고 분산을 구하면? (데이터 개수 N으로 나눈다)", "a": 3.25, "s": "3.25", "u": "", "e": "평균 = 18 ÷ 4 = 4.5<br>편차 제곱의 합 = 6.25 + 0.25 + 0.25 + 6.25 = 13<br>13 ÷ 4 = <b>3.25</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ⑤ 분산도</span>"}, {"t": "calc", "c": "1", "q": "배달 시간의 평균이 25분, 표준편차가 9분이다. 변동계수를 소수로 구하면?", "a": 0.36, "s": "0.36", "u": "", "e": "9 ÷ 25 = <b>0.36</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ⑤ 분산도</span>"}, {"t": "calc", "c": "1", "q": "어떤 앱의 이용자가 첫해에는 전년의 1.69배, 다음 해에는 전년의 1.21배가 되었다. 두 해의 평균 성장 배수를 기하평균으로 구하면?", "a": 1.43, "s": "1.43", "u": "배", "e": "√(1.69 × 1.21) = 1.3 × 1.1 = <b>1.43</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 자료의 정리와 분포의 특성</a> · ④ 평균의 종류</span>"}, {"t": "calc", "c": "1", "q": "두 변수의 공분산이 11.7이고 표준편차가 각각 3과 6이다. 상관계수는?", "a": 0.65, "s": "0.65", "u": "", "e": "11.7 ÷ (3 × 6) = 11.7 ÷ 18 = <b>0.65</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 상관관계와 인과관계</a> · ⑦ 상관계수</span>"}, {"t": "calc", "c": "1", "q": "1사분위수가 6.4, 3사분위수가 8.1이다. 박스 플롯에서 이상치를 가르는 아래쪽 경계값은?", "a": 3.85, "s": "3.85", "u": "", "e": "IQR = 8.1 − 6.4 = 1.7<br>Q1 − 1.5 × IQR = 6.4 − 2.55 = <b>3.85</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 데이터 시각화</a> · ⑧ 박스 플롯</span>"}, {"t": "calc", "c": "2", "q": "손님 한 명이 음료를 하나만 주문한다. 라테를 고를 확률이 0.28, 에이드를 고를 확률이 0.37일 때, 라테나 에이드를 고를 확률은?", "a": 0.65, "s": "0.65", "u": "", "e": "하나만 주문하므로 두 사건은 배반이다.<br>0.28 + 0.37 = <b>0.65</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 확률이란?</a> · ③ 배반사건의 덧셈</span>"}, {"t": "calc", "c": "2", "q": "학생 200명 가운데 안경을 쓴 학생이 80명이고, 그중 36명이 동아리에 가입했다. 안경을 쓴 학생 한 명을 골랐을 때 동아리에 가입했을 확률은?", "a": 0.45, "s": "0.45", "u": "", "e": "안경을 쓴 80명만 놓고 본다.<br>36 ÷ 80 = <b>0.45</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 확률이란?</a> · ② 조건부확률</span>"}, {"t": "calc", "c": "2", "q": "서로 독립인 두 부품이 정상일 확률이 각각 0.9와 0.7이다. 두 부품이 모두 정상일 확률은?", "a": 0.63, "s": "0.63", "u": "", "e": "독립이므로 곱한다.<br>0.9 × 0.7 = <b>0.63</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 확률이란?</a> · ③ 독립사건의 곱셈</span>"}, {"t": "calc", "c": "2", "q": "가 라인이 제품의 60%, 나 라인이 40%를 만든다. 불량률은 가 라인이 0.05, 나 라인이 0.10이다. 제품 하나를 골랐을 때 불량일 확률은?", "a": 0.07, "s": "0.07", "u": "", "e": "0.05 × 0.6 + 0.10 × 0.4 = 0.03 + 0.04 = <b>0.07</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv6' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ⑥ 연습 문제</span>"}, {"t": "calc", "c": "2", "q": "보균자 비율이 0.2인 집단에서 보균자는 0.85, 정상인은 0.10의 확률로 양성이 나온다. 양성이 나온 사람이 실제로 보균자일 확률은?", "a": 0.68, "s": "0.68", "u": "", "e": "분자 = 0.85 × 0.2 = 0.17<br>분모 = 0.17 + 0.10 × 0.8 = 0.17 + 0.08 = 0.25<br>0.17 ÷ 0.25 = <b>0.68</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv3' target='_blank' rel='noopener'>2.2 베이지안 사고방식</a> · ③ 실제 감염 확률</span>"}, {"t": "calc", "c": "2", "q": "하루 반품 건수 X의 분포가 다음과 같다. 기댓값 E(X)는?<table class='qtb'><tr><th>X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>P(X)</th><td>0.50</td><td>0.28</td><td>0.15</td><td>0.07</td></tr></table>", "a": 0.79, "s": "0.79", "u": "건", "e": "1 × 0.28 + 2 × 0.15 + 3 × 0.07 = 0.28 + 0.30 + 0.21 = <b>0.79</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ③ 기댓값</span>"}, {"t": "calc", "c": "2", "q": "X는 0.3의 확률로 1, 0.7의 확률로 0이 된다. 분산 Var(X)는?", "a": 0.21, "s": "0.21", "u": "", "e": "E(X) = 0.3, E(X²) = 1² × 0.3 = 0.3<br>Var(X) = 0.3 − 0.3² = 0.3 − 0.09 = <b>0.21</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ③ 분산</span>"}, {"t": "calc", "c": "2", "q": "E(X) = 2.1, E(Y) = 3.4, E(XY) = 6.3일 때 공분산 Cov(X, Y)는?", "a": -0.84, "s": "-0.84", "u": "", "e": "Cov(X, Y) = E(XY) − E(X)E(Y) = 6.3 − 2.1 × 3.4 = 6.3 − 7.14 = <b>−0.84</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv5' target='_blank' rel='noopener'>2.3 확률변수와 확률분포</a> · ⑤ 공분산</span>"}];
+const LIMIT=40*60, KEY="statnote-exam55-v1", N=["①","②","③","④"], TN={mc:"객관식",short:"단답식",calc:"계산"}, $=i=>document.getElementById(i);
+let S=null, tid=null, cur=0, onlyWrong=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.order&&s.order.length===Q.length?s:null;}catch(e){return null;}};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const show=id=>{for(const p of["p-guide","p-exam","p-res"])$(p).classList.toggle("hidden",p!==id);scrollTo(0,0);};
+const it=i=>Q[S.order[i]];
+const filled=i=>S.ans[i]!==null&&String(S.ans[i]).trim()!=="";
+function start(){
+  S={order:shuffle(Q.map((_,i)=>i)),opt:null,ans:Q.map(()=>null),flag:Q.map(()=>0),fix:{},end:Date.now()+LIMIT*1000,done:0};
+  S.opt=S.order.map(q=>Q[q].t==="mc"?shuffle([0,1,2,3]):null); save(); run(0);
+}
+function run(i){ show("p-exam"); go(i); clearInterval(tid); tid=setInterval(tick,250); tick(); }
+function tick(){
+  const left=Math.max(0,Math.ceil((S.end-Date.now())/1000)), c=$("clock");
+  c.textContent=fmt(left); c.classList.toggle("warn",left<=600&&left>180); c.classList.toggle("danger",left<=180);
+  if(left<=0) submit(true);
+}
+function pal(){
+  $("e-done").textContent=S.ans.filter((_,i)=>filled(i)).length;
+  $("e-pal").innerHTML=S.order.map((_,i)=>`<button data-i="${i}" class="${filled(i)?"done ":""}${S.flag[i]?"flag ":""}${i===cur?"cur":""}" aria-label="${i+1}번${filled(i)?" 답 씀":""}${S.flag[i]?" 다시 볼 문제":""}">${i+1}</button>`).join("");
+}
+function go(i){
+  cur=i; const q=it(i);
+  $("e-badge").innerHTML=`<span class="badge b-star">${i+1}번</span><span class="badge b-ch">${q.c}장</span><span class="badge b-type">${TN[q.t]}</span>`;
+  $("e-q").innerHTML=q.q; const b=$("e-body");
+  if(q.t==="mc"){
+    b.innerHTML=`<div class="opts" role="group" aria-label="보기">${S.opt[i].map((o,k)=>`<button class="opt${S.ans[i]===o?" sel":""}" data-o="${o}" aria-pressed="${S.ans[i]===o}"><span class="no">${N[k]}</span><span>${esc(q.o[o])}</span></button>`).join("")}</div>`;
+  }else{
+    b.innerHTML=`<input class="ansin" id="e-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 쓰기" placeholder="${q.t==="calc"?"답을 숫자로 쓰세요"+(q.u?" (단위: "+q.u+")":""):"용어를 쓰세요"}">`;
+    $("e-in").value=S.ans[i]||""; $("e-in").oninput=e=>{S.ans[i]=e.target.value;save();pal();};
+    if(matchMedia("(pointer:fine)").matches) $("e-in").focus({preventScroll:true});
+  }
+  $("b-prev").disabled=i===0; $("b-next").textContent=i===Q.length-1?"제출하기 ▶":"다음 ▶"; $("b-flag").setAttribute("aria-pressed",!!S.flag[i]); pal();
+}
+const next=()=>cur<Q.length-1?go(cur+1):ask();
+function ask(){
+  const n=S.ans.filter((_,i)=>!filled(i)).length;
+  $("cf-t").textContent=n?`아직 답을 쓰지 않은 문제가 ${n}개 있습니다. 지금 제출할까요? 제출하면 답을 고칠 수 없습니다.`:"모든 문제에 답을 썼습니다. 제출할까요? 제출하면 답을 고칠 수 없습니다.";
+  $("cf").classList.remove("hidden"); $("cf-no").focus();
+}
+const closeCf=()=>$("cf").classList.add("hidden");
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,"").replace(/[\s.,·'’\-_]/g,"");
+function num(t){
+  t=String(t).trim().replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[^\d.\-+%\/]+$/,"");
+  let m=t.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if(m) return +m[1]/+m[2];
+  m=t.match(/^([-+]?(?:\d+\.?\d*|\.\d+))(%?)$/); return m?+m[1]/(m[2]?100:1):NaN;
+}
+function auto(i){
+  const q=it(i),a=S.ans[i]; if(!filled(i)) return false;
+  if(q.t==="mc") return a===q.a; if(q.t==="calc") return Math.abs(num(a)-q.a)<1e-9;
+  return q.a.map(norm).includes(norm(a));
+}
+const right=i=>i in S.fix?S.fix[i]:auto(i);
+function submit(late){
+  if(!S||S.done) return; clearInterval(tid); S.done=1; S.late=!!late; S.used=Math.min(LIMIT,Math.round((Date.now()-(S.end-LIMIT*1000))/1000)); save(); closeCf(); onlyWrong=false; show("p-res"); result();
+}
+function result(){
+  const ok=S.order.map((_,i)=>right(i)), n=ok.filter(Boolean).length;
+  $("r-how").textContent=S.late?"시간이 끝나 자동으로 제출되었습니다":"제출을 마쳤습니다";
+  $("r-sc").textContent=(n/Q.length*100).toFixed(1).replace(/\.0$/,"");
+  $("r-line").textContent=`55문제 중 ${n}문제 정답 · 걸린 시간 ${fmt(S.used)}`;
+  const cnt=(c,t)=>{let a=0,b=0;S.order.forEach((_,i)=>{const q=it(i);if(q.c===c&&q.t===t){b++;a+=ok[i];}});return `${a} / ${b}`;};
+  $("r-th").innerHTML=`<tr><th></th>${Object.values(TN).map(x=>`<th>${x}</th>`).join("")}</tr>`;
+  $("r-tb").innerHTML=["1","2"].map(c=>`<tr><th>${c}장</th>${Object.keys(TN).map(t=>`<td>${cnt(c,t)}</td>`).join("")}</tr>`).join("");
+  $("r-pal").innerHTML=ok.map((o,i)=>`<button data-i="${i}" class="${o?"ok":"no"}" aria-label="${i+1}번 ${o?"정답":"오답"}">${i+1}</button>`).join("");
+  $("b-wrong").textContent=onlyWrong?"모든 문제 보기":"틀린 문제만 보기";
+  $("r-list").innerHTML=S.order.map((_,i)=>{const q=it(i); if(onlyWrong&&ok[i]) return "";
+    const lab=o=>N[S.opt[i].indexOf(o)]+" "+esc(q.o[o]);
+    const mine=!filled(i)?"답을 쓰지 않음":q.t==="mc"?lab(S.ans[i]):esc(S.ans[i]);
+    const cor=q.t==="mc"?lab(q.a):q.t==="calc"?q.s.replace("-","−")+(q.u?" "+q.u:""):esc(q.a[0]);
+    return `<div class="rv${ok[i]?" ok":""}" id="rv${i}"><span class="badge b-star">${i+1}번 ${ok[i]?"정답":"오답"}</span><span class="badge b-ch">${q.c}장</span><span class="badge b-type">${TN[q.t]}</span><div class="qtext">${q.q}</div><div class="mine">내 답: ${mine}</div><div>정답: <b class="cor">${cor}</b></div><div class="expl" style="margin-top:8px">${q.e}</div>${q.t==="short"&&filled(i)?`<button class="fix" data-f="${i}">${ok[i]?"틀린 답으로 바꾸기":"맞은 답으로 바꾸기"}</button>`:""}</div>`;}).join("");
+}
+$("e-body").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.ans[cur]=+b.dataset.o;save();go(cur);});
+$("e-pal").addEventListener("click",e=>{if(e.target.dataset.i)go(+e.target.dataset.i);});
+$("r-pal").addEventListener("click",e=>{const i=e.target.dataset.i;if(!i)return;if(!$("rv"+i)){onlyWrong=false;result();}$("rv"+i).scrollIntoView({block:"start"});});
+$("r-list").addEventListener("click",e=>{const f=e.target.dataset.f;if(f===undefined)return;S.fix[f]=!right(+f);save();result();});
+$("b-prev").onclick=()=>go(cur-1); $("b-next").onclick=next;
+$("b-flag").onclick=()=>{S.flag[cur]^=1;save();go(cur);};
+$("b-submit").onclick=ask; $("cf-no").onclick=closeCf; $("cf-yes").onclick=()=>submit(false);
+$("b-start").onclick=$("b-start2").onclick=start;
+$("b-again").onclick=()=>{show("p-guide");boot();};
+$("b-wrong").onclick=()=>{onlyWrong=!onlyWrong;result();};
+document.addEventListener("keydown",e=>{
+  if(!$("cf").classList.contains("hidden")){if(e.key==="Escape")closeCf();return;}
+  if($("p-exam").classList.contains("hidden")||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.id==="e-in"){if(e.key==="Enter"){e.preventDefault();next();}return;}
+  if(it(cur).t==="mc"&&/^[1-4]$/.test(e.key)){S.ans[cur]=S.opt[cur][e.key-1];save();go(cur);}
+  else if(e.key==="ArrowRight"&&cur<Q.length-1)go(cur+1); else if(e.key==="ArrowLeft"&&cur>0)go(cur-1);
+});
+function boot(){
+  const s=load(), b=$("b-resume"); b.classList.add("hidden"); $("b-start").textContent="시험 시작하기 ▶"; if(!s)return;
+  b.classList.remove("hidden"); $("b-start").textContent="새로 시작하기 ▶";
+  if(s.done){b.textContent="지난 시험 결과 다시 보기";b.onclick=()=>{S=s;onlyWrong=false;show("p-res");result();};}
+  else if(s.end>Date.now()){b.textContent=`보던 시험 이어서 보기 (약 ${Math.ceil((s.end-Date.now())/60000)}분 남음)`;b.onclick=()=>{S=s;const f=S.ans.findIndex((_,i)=>!filled(i));run(f<0?0:f);};}
+  else{b.textContent="시간이 끝난 시험의 결과 보기";b.onclick=()=>{S=s;submit(true);};}
+}
+boot();
+</script>
+</body></html>
