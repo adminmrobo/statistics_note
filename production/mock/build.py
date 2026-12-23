@@ -81,7 +81,7 @@ function parseNum(t){ t=t.trim().replace(/[−–]/g,"-").replace(/,/g,"").repla
   const fr=t.match(/^(-?\\d+(?:\\.\\d+)?)\\/(\\d+(?:\\.\\d+)?)$/); if(fr) return +fr[1]/+fr[2];
   if(!/^-?(\\d+\\.?\\d*|\\.\\d+)$/.test(t)) return null; return pc?Number(t)/100:Number(t); }
 function renderCalc(it,body){
-  body.innerHTML=`<div class="calcrow"><input id="calc-in" type="text" inputmode="text" autocomplete="off" aria-label="계산 답 입력" placeholder="답을 숫자로 입력"><span class="unit">${it.unit||""}</span><button class="nextbtn" id="calc-ok">채점하기</button></div><div class="calchint" id="calc-hint">답은 소수 둘째 자리에서 딱 떨어집니다. 계산기나 종이를 써도 됩니다.</div>`;
+  body.innerHTML=`<div class="calcrow"><input id="calc-in" type="text" inputmode="text" autocomplete="off" aria-label="계산 답 입력" placeholder="답을 숫자로 입력"><span class="unit">${it.unit||""}</span><button class="nextbtn" id="calc-ok">채점하기</button></div><div class="calchint" id="calc-hint">🧮 계산기를 사용할 수 있습니다. 답은 소수 둘째 자리에서 딱 떨어집니다.</div>`;
   const inp=document.getElementById("calc-in");
   document.getElementById("calc-ok").onclick=()=>answerCalc();
   inp.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); answerCalc(); } });
@@ -113,7 +113,7 @@ function buildPrint(kind,scope){
   const scopeName=scope==="E"?"1·2장 실전 모의시험 (40분)":scope==="all"?"제1·2장 전체":`제${scope}장 ${RAW["ch"+scope].title}`;
   const KIND=full?"문제 · 정답 · 해설":"문제지", p2=n=>String(n).padStart(2,"0"), st=s=>s?` <span class="st">${s}</span>`:"";
   let h=`<h1>통계학 모의고사 — ${KIND}</h1><p class="p-sub">우연의 과학통계학 · ${scopeName}</p>`;
-  h+=`<p class="p-meta">객관식 ${nq("mc")} · 단답식 ${nq("short")} · 계산 ${nq("calc")} — 총 ${tot}문항 ｜ 계산 문제의 답은 소수 둘째 자리에서 딱 떨어집니다${full?" ｜ 📍는 해설 페이지의 위치":" ｜ 정답은 맨 끝 빠른 정답표"}</p>`;
+  h+=`<p class="p-meta">객관식 ${nq("mc")} · 단답식 ${nq("short")} · 계산 ${nq("calc")} — 총 ${tot}문항 ｜ 계산기 사용 가능 ｜ 계산 문제의 답은 소수 둘째 자리에서 딱 떨어집니다${full?" ｜ 📍는 해설 페이지의 위치":" ｜ 정답은 맨 끝 빠른 정답표"}</p>`;
   if(!full) h+=`<div class="name"><span>학과: </span><span>학번: </span><span>이름: </span><span>점수: &emsp;&emsp;&emsp;/ ${tot}&emsp;</span></div>`;
   const keys=[];
   chs.forEach((c,i)=>{const R=RAW["ch"+c], k={c,mc:[],short:[],calc:[]}; let no=0;
