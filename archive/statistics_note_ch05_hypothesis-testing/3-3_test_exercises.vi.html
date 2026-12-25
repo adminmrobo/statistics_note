@@ -265,7 +265,8 @@ footer table.tb{font-size:13.5px}
 .steplist li{margin:4px 0;padding:6px 10px;background:var(--panel);border:1px solid var(--rule);border-radius:10px}
 .ctrl input[type=number]{width:84px;font:inherit;padding:4px 8px;border:1px solid var(--rule);border-radius:8px}
 </style>
-<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="3-3_test_exercises.html"><link rel="alternate" hreflang="en" href="3-3_test_exercises.en.html"><link rel="alternate" hreflang="zh-CN" href="3-3_test_exercises.zh.html"><link rel="alternate" hreflang="ja" href="3-3_test_exercises.ja.html"><link rel="alternate" hreflang="uz" href="3-3_test_exercises.uz.html"><link rel="alternate" hreflang="ru" href="3-3_test_exercises.ru.html"><link rel="alternate" hreflang="vi" href="3-3_test_exercises.vi.html"><link rel="alternate" hreflang="x-default" href="3-3_test_exercises.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<link rel="alternate" hreflang="ko" href="3-3_test_exercises.html"><link rel="alternate" hreflang="en" href="3-3_test_exercises.en.html"><link rel="alternate" hreflang="zh-CN" href="3-3_test_exercises.zh.html"><link rel="alternate" hreflang="ja" href="3-3_test_exercises.ja.html"><link rel="alternate" hreflang="uz" href="3-3_test_exercises.uz.html"><link rel="alternate" hreflang="ru" href="3-3_test_exercises.ru.html"><link rel="alternate" hreflang="vi" href="3-3_test_exercises.vi.html"><link rel="alternate" hreflang="x-default" href="3-3_test_exercises.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="Chuyển nhanh đến mục">
@@ -376,7 +377,7 @@ w &lt;- c(36, 37, 38, 39, 39, 44, 47); chi &lt;- 6 * var(w) / 62
 <!-- 대결 -->
 <section class="level" id="duel">
 <div class="wrap">
-<div class="lvhead"><div class="hexno gray">VS<small>Đối đầu</small></div><div><h2>Đối đầu — khi nào chọn hướng</h2><p class="sub"><span class="lvtag g">Tiêu chí phán định: tỷ lệ sai loại I thực tế (càng gần 5% danh nghĩa càng thắng)</span><span class="lvtag">Phòng thí nghiệm: thế giới H₀ đúng, n = 20, 4.000 lần</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head" data-img-slot="cut_versus"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">Nhà nghiên cứu Ruồi giấm</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">AbaBot</b></div></div></div><p style="margin:12px 0 0">Trong thế giới không có hiệu ứng (H₀ đúng), kiểm định 4.000 lần với mỗi lần 20 mẫu. Ruồi giấm định hai phía (α = 0,05) từ trước khi xem dữ liệu. AbaBot xem trung bình mẫu trước rồi chọn một phía "lớn thì phải, nhỏ thì trái" (α = 0,05). Bên nào có tỷ lệ báo động sai gần 5% thì thắng.</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">Ruồi giấm: hai phía đã định sẵn</b><p>"Không biết hướng thì phải mở cả hai bên chứ."</p><span class="lvtag">|z| > 1.96</span></div><div class="cr"><b style="color:var(--c-robo)">AbaBot: một phía chọn sau khi xem</b><p>"Kiểm định theo hướng dữ liệu chỉ ra cho hiệu quả chứ."</p><span class="lvtag">z > 1,645 hoặc z < −1.645</span></div></div><div class="guess"><span class="glabel">Guess first:</span><button class="bt" aria-pressed="false">Có vẻ Ruồi giấm sẽ thắng</button><button class="bt" aria-pressed="false">I think AbaBot will win</button><button class="bt" aria-pressed="false">Tùy điều kiện mà khác</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">Xem kết quả</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">Haru (trợ lý)</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p></p></div></div><p class="note">Mô hình minh họa · hạt giống 33 cố định · N(0,1), đã biết σ. Lý thuyết: ruồi giấm 0,05, AbaBot 0,10 (tương đương dùng cả hai đuôi 0,05). Độ rộng hòa ±0,005.</p></div></div>
+<div class="lvhead"><div class="hexno gray">VS<small>Đối đầu</small></div><div><h2>Đối đầu — khi nào chọn hướng</h2><p class="sub"><span class="lvtag g">Tiêu chí phán định: tỷ lệ sai loại I thực tế (càng gần 5% danh nghĩa càng thắng)</span><span class="lvtag">Phòng thí nghiệm: thế giới H₀ đúng, n = 20, 4.000 lần</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head" data-img-slot="cut_versus"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">Nhà nghiên cứu Ruồi giấm</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">AbaBot</b></div></div></div><p style="margin:12px 0 0">Trong thế giới không có hiệu ứng (H₀ đúng), kiểm định 4.000 lần với mỗi lần 20 mẫu. Ruồi giấm định hai phía (α = 0,05) từ trước khi xem dữ liệu. AbaBot xem trung bình mẫu trước rồi chọn một phía "lớn thì phải, nhỏ thì trái" (α = 0,05). Bên nào có tỷ lệ báo động sai gần 5% thì thắng.</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">Ruồi giấm: hai phía đã định sẵn</b><p>"Không biết hướng thì phải mở cả hai bên chứ."</p><span class="lvtag">|z| > 1.96</span></div><div class="cr"><b style="color:var(--c-robo)">AbaBot: một phía chọn sau khi xem</b><p>"Kiểm định theo hướng dữ liệu chỉ ra cho hiệu quả chứ."</p><span class="lvtag">z > 1,645 hoặc z < −1.645</span></div></div><div class="guess"><span class="glabel">Guess first:</span><button class="bt" aria-pressed="false">Có vẻ Ruồi giấm sẽ thắng</button><button class="bt" aria-pressed="false">AbaBot sẽ thắng</button><button class="bt" aria-pressed="false">Tùy điều kiện mà khác</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">Xem kết quả</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">Haru (trợ lý)</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">Tiến sĩ</b><p></p></div></div><p class="note">Mô hình minh họa · hạt giống 33 cố định · N(0,1), đã biết σ. Lý thuyết: ruồi giấm 0,05, AbaBot 0,10 (tương đương dùng cả hai đuôi 0,05). Độ rộng hòa ±0,005.</p></div></div>
 </div>
 </section>
 
@@ -413,11 +414,11 @@ w &lt;- c(36, 37, 38, 39, 39, 44, 47); chi &lt;- 6 * var(w) / 62
   <div class="flow" id="kgpath"></div>
   <div class="kggrid">
     <div class="kglist" id="kglist" aria-live="polite"></div>
-    <div><div class="cwrap"><canvas id="kgc" aria-label="Relationship graph of concepts on this page"></canvas></div><div class="legend" id="kgleg"></div></div>
+    <div><div class="cwrap"><canvas id="kgc" aria-label="Biểu đồ quan hệ giữa các khái niệm trong trang này"></canvas></div><div class="legend" id="kgleg"></div></div>
   </div>
   <h3>Câu hỏi mở</h3>
   <ul id="kgopen"></ul>
-  <div class="ctrl"><button class="bt" id="kgjson">Download JSON</button><button class="bt" id="kgmmd">Tải Mermaid</button><span class="glabel">The full package is in the section below →</span></div>
+  <div class="ctrl"><button class="bt" id="kgjson">Download JSON</button><button class="bt" id="kgmmd">Tải Mermaid</button><span class="glabel">Toàn bộ gói tài liệu nằm trong các mục bên dưới →</span></div>
 </div>
 </section>
 <!-- 꾸러미 -->
@@ -716,9 +717,9 @@ function toMermaid(g){var nodes=g.nodes.filter(function(n){return n.type!=='Quiz
   nodes.forEach(function(n,i){ids[n.id]='n'+i; L.push('  n'+i+'["'+n.label.ko.replace(/"/g,"'")+'"]');});
   g.edges.forEach(function(e){if(ids[e.s]&&ids[e.o]) L.push('  '+ids[e.s]+' -->|'+e.p.replace('lab:','')+'| '+ids[e.o]);}); return L.join('\n');}
 function readme(META,g,REF){return ['Ontology · bibliography package — '+META.title,'Series: '+META.series+' '+META.number+' · Version '+META.version+' · '+META.date,'',
-  'Cite this page: '+META.suggestedCitation,'','Files: manifest.json, page_meta.json, kg.json (original), kg.jsonld, kg.ttl, nodes.csv, edges.csv, references.csl.json (bibliography source), references.bib, references.ris, provenance.csv',
-  'Nodes '+g.nodes.length+' · Relations '+g.edges.length+' · Literature '+REF.length,'','To fill in: license (license in page_meta.json).',
-  'lab: prefix IRIs have no fixed address, so urn:lab: is used.','External ontology IDs (Wikidata, etc.) were not verified, so they are left blank.'].join('\r\n');}
+  'Cite this page: '+META.suggestedCitation,'','Tệp: manifest.json, page_meta.json, kg.json (gốc), kg.jsonld, kg.ttl, nodes.csv, edges.csv, references.csl.json (tài liệu tham khảo gốc), references.bib, references.ris, provenance.csv',
+  'Nodes '+g.nodes.length+' · Relations '+g.edges.length+' · Literature '+REF.length,'','Cần điền: giấy phép (license trong page_meta.json).',
+  'lab: Tiền tố IRI chưa có địa chỉ cố định nên dùng urn:lab:.','ID ontology bên ngoài (Wikidata, v.v.) chưa xác nhận nên để trống.'].join('\r\n');}
 function buildPackage(scope){
   var KG=JSON.parse(document.getElementById('kg-raw').textContent), REF=JSON.parse(document.getElementById('refs-csl').textContent), META=JSON.parse(document.getElementById('page-meta').textContent);
   var g=filterScope(KG,scope);
@@ -748,7 +749,7 @@ function LabStart(){
   ['Limitation','Simulation','Dataset','Work','QuizItem'].forEach(function(t){chipOn[t]=false;});
   var byId={}; KG.nodes.forEach(function(n){byId[n.id]=n;});
   var cnt={}; KG.nodes.forEach(function(n){cnt[n.type]=(cnt[n.type]||0)+1;});
-  $('#kgstat').innerHTML='<span class="lvtag g">Nodes '+KG.nodes.length+'</span><span class="lvtag g">Relations '+KG.edges.length+'</span>'+Object.keys(cnt).map(function(t){return '<span class="lvtag">'+(TYPES[t]||[t])[0]+' '+cnt[t]+'</span>';}).join('')+'<span class="lvtag">External mappings to verify: 0</span>';
+  $('#kgstat').innerHTML='<span class="lvtag g">Nodes '+KG.nodes.length+'</span><span class="lvtag g">Relations '+KG.edges.length+'</span>'+Object.keys(cnt).map(function(t){return '<span class="lvtag">'+(TYPES[t]||[t])[0]+' '+cnt[t]+'</span>';}).join('')+'<span class="lvtag">Đã xác nhận ánh xạ ngoài: 0</span>';
   var present=Object.keys(TYPES).filter(function(t){return cnt[t];});
   $('#kgchips').innerHTML=present.map(function(t){return '<button class="chip" data-t="'+t+'" aria-pressed="'+!!chipOn[t]+'">'+TYPES[t][0]+'</button>';}).join('');
   var q='', sel=null;
@@ -758,7 +759,7 @@ function LabStart(){
       var hay=[n.label.ko,n.label.en,(n.altLabel&&n.altLabel.ko||[]).join(' '),(n.definition&&n.definition.ko)||''].join(' ').toLowerCase(); return hay.indexOf(ql)>=0;});
     $('#kglist').innerHTML=list.map(function(n){var t=TYPES[n.type]||[n.type,'#888'];
       return '<div class="kgitem'+(sel===n.id?' hl':'')+'" id="kgi-'+n.id.replace(/[^a-z0-9]/gi,'_')+'"><b>'+n.label.ko+'</b><span class="ty" style="background:'+t[1]+'1f;color:'+t[1]+'">'+t[0]+'</span> <span class="glabel">'+n.label.en+'</span>'+
-        (n.definition?'<p>'+n.definition.ko+'</p>':'')+'<a href="'+n.anchor+'">Go to explanation →</a> <span class="glabel">· Relations '+evCount(n)+'cái'+(n.evidence&&n.evidence.length?' · Evidence '+n.evidence.join(', '):'')+'</span></div>';}).join('')||'<p class="glabel">No matching items found.</p>';}
+        (n.definition?'<p>'+n.definition.ko+'</p>':'')+'<a href="'+n.anchor+'">Xem giải thích →</a> <span class="glabel">· Quan hệ '+evCount(n)+'cái'+(n.evidence&&n.evidence.length?' · Evidence '+n.evidence.join(', '):'')+'</span></div>';}).join('')||'<p class="glabel">Không tìm thấy mục nào.</p>';}
   $('#kgq').addEventListener('input',function(){q=this.value; renderList();});
   $$('#kgchips .chip').forEach(function(b){b.addEventListener('click',function(){var t=this.dataset.t; chipOn[t]=!chipOn[t]; this.setAttribute('aria-pressed',chipOn[t]); renderList(); layoutG(); drawG();});});
   $('#kgpath').innerHTML=PAGE.ladder.map(function(id){var n=byId[id]; if(!n) return ''; var lim=KG.edges.filter(function(e){return e.s===id&&e.p==='lab:hasLimitation';})[0];
@@ -775,7 +776,7 @@ function LabStart(){
     var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9; G.nodes.forEach(function(a){mnx=Math.min(mnx,a.x);mxx=Math.max(mxx,a.x);mny=Math.min(mny,a.y);mxy=Math.max(mxy,a.y);});
     G.nodes.forEach(function(a){a.x=(a.x-mnx)/Math.max(1e-6,mxx-mnx); a.y=(a.y-mny)/Math.max(1e-6,mxy-mny);});}
   var EC={'lab:prerequisiteOf':'#14a06a','lab:hasLimitation':'#e0523e','lab:addressedBy':'#c98600','lab:analogyOf':'#14909f','lab:supports':'#c8407f'};
-  function drawG(){var W=fit(gc,420), x=gc.getContext('2d'), H=420; bg(x,W,H,'Relationship graph (click to expand the list)'); var P=30;
+  function drawG(){var W=fit(gc,420), x=gc.getContext('2d'), H=420; bg(x,W,H,'Biểu đồ quan hệ (nhấn để mở danh sách)'); var P=30;
     function px(a){return P+(W-2*P)*a.x;} function py(a){return 40+(H-60)*a.y;}
     G.edges.forEach(function(e){var a=G.nodes[e[0]],b=G.nodes[e[1]]; x.strokeStyle=(EC[e[2]]||'#9aa0b6')+'99'; x.beginPath(); x.moveTo(px(a),py(a)); x.lineTo(px(b),py(b)); x.stroke();
       var ang=Math.atan2(py(b)-py(a),px(b)-px(a)), ex=px(b)-Math.cos(ang)*7, ey=py(b)-Math.sin(ang)*7; x.fillStyle=x.strokeStyle; x.beginPath(); x.moveTo(ex,ey); x.lineTo(ex-Math.cos(ang-0.4)*6,ey-Math.sin(ang-0.4)*6); x.lineTo(ex-Math.cos(ang+0.4)*6,ey-Math.sin(ang+0.4)*6); x.fill();});
@@ -787,7 +788,7 @@ function LabStart(){
     if(best){sel=best.id; q=''; $('#kgq').value=''; renderList(); drawG();
       var el=document.getElementById('kgi-'+sel.replace(/[^a-z0-9]/gi,'_')); if(el) el.scrollIntoView({block:'nearest'});}});
   $('#kgleg').innerHTML=present.filter(function(t){return t!=='QuizItem';}).map(function(t){return '<span><i style="background:'+TYPES[t][1]+'"></i>'+TYPES[t][0]+'</span>';}).join('')+
-    ' · Lines: <span style="color:#14a06a">prerequisite</span> <span style="color:#e0523e">limitation</span> <span style="color:#c98600">resolution</span> <span style="color:#14909f">analogy</span> <span style="color:#c8407f">evidence</span>';
+    ' · Cạnh: <span style="color:#14a06a">tiền đề</span> <span style="color:#e0523e">hạn chế</span> <span style="color:#c98600">giải quyết</span> <span style="color:#14909f">ẩn dụ</span> <span style="color:#c8407f">bằng chứng</span>';
   renderList(); layoutG(); addMod(gc,function(dt){if(dt===0) drawG();});
   $('#kgjson').addEventListener('click',function(){download(new Blob([JSON.stringify(KG,null,2)],{type:'application/json'}),'kg_'+PAGE.num+'.json');});
   $('#kgmmd').addEventListener('click',function(){download(new Blob([toMermaid(KG)],{type:'text/plain'}),'kg_'+PAGE.num+'.mmd');});
@@ -795,12 +796,12 @@ function LabStart(){
   var REF=JSON.parse($('#refs-csl').textContent), META=JSON.parse($('#page-meta').textContent);
   var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), withSrc=claims.filter(function(n){return KG.edges.some(function(e){return e.s===n.id&&e.p==='lab:assertedIn';});});
   var verifiedRefs=REF.filter(function(r){return r.lab.verified.title&&r.lab.verified.url!==false;}).length;
-  kpis($('#exk'),[[KG.nodes.length,'Nút'],[KG.edges.length,'Quan hệ','m'],[REF.length,'Tài liệu','a'],[Math.round(100*verifiedRefs/Math.max(1,REF.length))+'%','Literature with verified title and address','g'],[(claims.length?Math.round(100*withSrc.length/claims.length):100)+'%','Luận điểm có nguồn','g']]);
+  kpis($('#exk'),[[KG.nodes.length,'Nút'],[KG.edges.length,'Quan hệ','m'],[REF.length,'Tài liệu','a'],[Math.round(100*verifiedRefs/Math.max(1,REF.length))+'%','Tài liệu đã xác nhận tiêu đề và địa chỉ','g'],[(claims.length?Math.round(100*withSrc.length/claims.length):100)+'%','Luận điểm có nguồn','g']]);
   var todo=[]; REF.forEach(function(r){Object.keys(r.lab.verified).forEach(function(k){if(!r.lab.verified[k]) todo.push(r.id+' — '+k+' to verify'+(r.lab.note?' ('+r.lab.note+')':''));});});
   KG.nodes.forEach(function(n){(n.match||[]).forEach(function(m){if(!m.verified) todo.push(n.label.ko+' — '+m.scheme+' external ID unverified');});});
   ['license'].forEach(function(k){if(!META[k]) todo.push('Page bibliography — '+k+' to fill in');});
   $('#extodo').innerHTML=todo.map(function(t){return '<li>'+t+'</li>';}).join('');
-  $('#exsay').textContent='Claims without a source were not included in the package. Items to check: '+todo.length+'các mục nằm bên dưới.';
+  $('#exsay').textContent='Các khẳng định không có nguồn không được đưa vào gói. Mục cần kiểm tra '+todo.length+'các mục nằm bên dưới.';
   var dp=META.date.split('-').map(Number);
   var PAGE_REF={id:'ahn2026_'+PAGE.num.replace(/\./g,'_'),type:'webpage',title:META.title,author:[{literal:META.creator[0].name}],issued:{'date-parts':[dp]},'container-title':META.series,URL:META.url||undefined};
   var cf='txt';
@@ -813,7 +814,7 @@ function LabStart(){
   var ROLE={primary:'Tài liệu chính',background:'Nền',data:'Dữ liệu',figure:'Hình',software:'Phần mềm'};
   $('#exrefs').innerHTML=REF.map(function(r){var v=r.lab.verified, ok=Object.keys(v).filter(function(k){return v[k];}).length, all=Object.keys(v).length;
     var au=(r.author||[]).map(function(a){return a.literal||a.family;}).join(', ')||'(no author listed)';
-    return '<li><b>'+r.title+'</b>. '+au+'. '+(r['container-title']||'')+(r.issued?' ('+r.issued['date-parts'][0][0]+')':'')+(r.URL?' · <a href="'+r.URL+'" target="_blank" rel="noopener">link</a>':'')+
+    return '<li><b>'+r.title+'</b>. '+au+'. '+(r['container-title']||'')+(r.issued?' ('+r.issued['date-parts'][0][0]+')':'')+(r.URL?' · <a href="'+r.URL+'" target="_blank" rel="noopener">liên kết</a>':'')+
      ' <span class="badge" style="background:var(--panel2)">'+(ROLE[r.lab.role]||r.lab.role)+'</span><span class="badge '+(ok===all?'ok':'no')+'">'+(ok===all?'Verified':'Kiểm tra '+ok+'/'+all)+'</span>'+
      '<details><summary class="glabel">Supporting concepts '+r.lab.supports.length+'cái</summary>'+r.lab.supports.map(function(id){return byId[id]?'<a href="#kg" data-go="'+id+'">'+byId[id].label.ko+'</a>':'';}).join(' · ')+'</details></li>';}).join('');
   $$('#exrefs a[data-go]').forEach(function(a){a.addEventListener('click',function(){sel=this.dataset.go; var n=byId[sel]; chipOn[n.type]=true; $$('#kgchips .chip').forEach(function(b){b.setAttribute('aria-pressed',!!chipOn[b.dataset.t]);}); renderList(); layoutG(); drawG();
@@ -824,7 +825,7 @@ function LabStart(){
     $$('#exfiles .bt').forEach(function(b){b.addEventListener('click',function(){var f=buildPackage(scope)[+this.dataset.i]; download(new Blob([f.text],{type:'text/plain;charset=utf-8'}),f.name);});});}
   renderFiles();
   $('#exzip').addEventListener('click',function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');});
-  $('#exver').textContent='Package version '+META.version+' · Created '+META.date+' · Registry '+META.registry+' (Chapter 2 pages use the same IDs)';
+  $('#exver').textContent='Package version '+META.version+' · Created '+META.date+' · Registry '+META.registry+' (các trang chương 2 dùng cùng ID)';
   /* 시작 */
   $$('[data-img]').forEach(function(el){if(el.tagName!=='IMG'&&SPRITE[el.dataset.img]){el.style.backgroundImage='url('+SPRITE[el.dataset.img]+')'; el.style.backgroundSize='cover';}});
   Cast.fill(); Gloss.init();
