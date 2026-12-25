@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "exam.html", "en": "exam.en.html", "zh": "exam.zh.html", "ja": "exam.ja.html", "uz": "exam.uz.html", "ru": "exam.ru.html", "vi": "exam.vi.html"}, "cur": "vi", "auto": true, "key": "statistics_note_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử thực chiến 55 câu · 40 phút — Khoa học Ngẫu nhiên: Thống kê học Chương 1·2</title>
+<meta name="description" content="Đề thi thử thực chiến 55 câu trong 40 phút cho Thống kê học Chương 1·2 và hướng dẫn lưu ý khi thi trực tuyến">
+<meta property="og:title" content="Đề thi thử thực chiến 55 câu · 40 phút — Khoa học Ngẫu nhiên: Thống kê học Chương 1·2">
+<meta property="og:description" content="Đề thi thử thực chiến 55 câu trong 40 phút cho Thống kê học Chương 1·2 và hướng dẫn lưu ý khi thi trực tuyến">
+<meta property="og:image" content="https://adminmrobo.github.io/statistics_note/mock/assets/og_exam.png">
+<meta name="citation_author" content="Ahn Sangsun">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/Galmuri.css">
+<style>
+
+:root{
+  --bg:#14181f; --panel:#1e2430; --panel2:#242c3c; --line:#33405c; --ink:#0c0f15;
+  --blue:#6f9bff; --pink:#ff77b0; --amber:#ffd166; --green:#5dd39e; --red:#ff6b6b;
+  --text:#e9ecf5; --dim:#93a0b8;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); font-family:'Galmuri11','Galmuri9','Noto Sans CJK KR','NanumSquare','Malgun Gothic',monospace;}
+body{min-height:100vh; background-image:radial-gradient(ellipse 80% 50% at 50% -10%, #232c44 0%, var(--bg) 70%);}
+.wrap{max-width:880px; margin:0 auto; padding:20px 16px 60px;}
+img.px{image-rendering:pixelated; image-rendering:crisp-edges;}
+button{font-family:inherit; cursor:pointer;}
+.hidden{display:none !important;}
+
+/* ── pixel frame ── */
+.pxbox{background:var(--panel); border:3px solid var(--line); border-radius:8px; box-shadow:0 4px 0 #0a0d13, inset 0 0 0 2px #0a0d13;}
+.badge{display:inline-block; font-size:11px; padding:3px 8px 2px; border-radius:6px; border:2px solid; line-height:1.2; margin-right:6px; vertical-align:middle;}
+.b-ch{color:var(--blue); border-color:var(--blue); background:#1a2340;}
+.b-type{color:var(--amber); border-color:var(--amber); background:#332a14;}
+.b-star{color:var(--pink); border-color:var(--pink); background:#331727;}
+
+/* ── title screen ── */
+#scr-title .hero{position:relative; overflow:hidden; border-radius:8px 8px 0 0; border-bottom:3px solid var(--line);}
+#scr-title .hero img{width:100%; display:block; filter:saturate(1.05);}
+#scr-title .hero .scan{position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(10,13,19,.22) 0 2px, transparent 2px 5px); pointer-events:none;}
+#scr-title .hero .glow{position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(20,24,31,.92) 96%);}
+#scr-title .hero .ttl{position:absolute; left:0; right:0; bottom:10px; text-align:center;}
+.ttl h1{font-size:clamp(20px,4.6vw,30px); letter-spacing:1px; text-shadow:2px 2px 0 #0a0d13;}
+.ttl h1 .p{color:var(--pink);} .ttl h1 .b{color:var(--blue);}
+.ttl p{font-size:12px; color:var(--dim); margin-top:6px;}
+#scr-title .pad{padding:18px;}
+.modes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:560px){.modes{grid-template-columns:1fr;}}
+.mode{text-align:left; padding:14px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text); transition:transform .08s, border-color .08s;}
+.mode:hover{transform:translateY(-2px); border-color:var(--blue);}
+.mode .k{font-size:18px; color:var(--blue);}
+.mode.alt .k{color:var(--pink);}
+.mode h3{font-size:15px; margin:4px 0 4px;}
+.mode p{font-size:11px; color:var(--dim); line-height:1.6;}
+.notice{margin-top:14px; font-size:11px; color:var(--dim); line-height:1.8; border-top:2px dashed var(--line); padding-top:10px;}
+.notice b{color:var(--amber);}
+.toggles{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.tgl{font-size:12px; padding:8px 14px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text);}
+.tgl.on{border-color:var(--green); color:var(--green);}
+.tgl.off{border-color:#555f70; color:var(--dim);}
+
+/* ── quiz ── */
+#scr-quiz .top{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+#scr-quiz .top .mode-name{font-size:11px; color:var(--dim); flex:1 1 120px;}
+.pbar{height:14px; background:#10141c; border:2px solid var(--line); border-radius:6px; overflow:hidden; margin-bottom:8px;}
+.pbar i{display:block; height:100%; background:repeating-linear-gradient(90deg, var(--blue) 0 12px, #8db1ff 12px 24px); width:0%; transition:width .25s;}
+.tbar{height:8px; background:#10141c; border:2px solid var(--line); border-radius:5px; overflow:hidden; margin-bottom:14px;}
+.tbar i{display:block; height:100%; background:var(--green); width:100%; transition:width .1s linear;}
+.tbar.warn i{background:var(--amber);}
+.tbar.danger i{background:var(--red);}
+.tbar.danger{animation:blink .9s infinite;}
+@keyframes blink{50%{opacity:.45}}
+.stat{font-size:12px; background:var(--panel2); border:2px solid var(--line); border-radius:6px; padding:4px 8px;}
+.stat b{color:var(--amber);}
+.stat.f b{color:#ff8f4d;}
+.sndbtn{cursor:pointer; user-select:none;}
+.sndbtn:hover{border-color:var(--amber);}
+.qcard{padding:18px;}
+.charline{display:flex; gap:14px; align-items:flex-start; margin-bottom:14px;}
+.charbox{flex:0 0 auto; width:104px; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:6px; text-align:center;}
+.charbox img{width:100%; transition:transform .15s;}
+.charbox .cname{font-size:9px; color:var(--dim); margin-top:2px;}
+.bump{animation:bump .3s;}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bubble{flex:1; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; line-height:1.7; color:var(--text);}
+.bubble .say{color:var(--dim); font-size:11px;}
+.qtext{font-size:15px; line-height:1.9; margin:6px 0 4px;}
+.qtext b{color:var(--pink);}
+.bogibox{display:block; border:2px solid var(--line); background:var(--panel2); border-radius:6px; padding:8px 12px; margin:10px 0 4px; font-size:12.5px; line-height:1.9;}
+.opts{display:grid; gap:9px; margin-top:14px;}
+.opt{display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:var(--panel2); border:3px solid var(--line); border-radius:8px; padding:11px 13px; color:var(--text); font-size:13.5px; line-height:1.7; transition:border-color .08s, transform .08s;}
+.opt:hover:not(:disabled){border-color:var(--blue); transform:translateX(2px);}
+.opt .no{color:var(--blue); flex:0 0 auto;}
+.opt.correct{border-color:var(--green); background:#16302a;}
+.opt.correct .no{color:var(--green);}
+.opt.wrong{border-color:var(--red); background:#331b1e;}
+.opt.wrong .no{color:var(--red);}
+.opt:disabled{opacity:.92; cursor:default;}
+.oxrow{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+.oxbtn{font-size:22px; padding:18px 0; background:var(--panel2); border:3px solid var(--line); border-radius:8px; color:var(--text);}
+.oxbtn.o:hover:not(:disabled){border-color:var(--blue); color:var(--blue);}
+.oxbtn.x:hover:not(:disabled){border-color:var(--pink); color:var(--pink);}
+.oxbtn.correct{border-color:var(--green); background:#16302a; color:var(--green);}
+.oxbtn.wrong{border-color:var(--red); background:#331b1e; color:var(--red);}
+.oxbtn:disabled{cursor:default;}
+.shortflow{margin-top:14px; display:grid; gap:9px;}
+.feedback{margin-top:14px; border-top:2px dashed var(--line); padding-top:12px;}
+.fb-head{font-size:14px; margin-bottom:6px;}
+.fb-head.ok{color:var(--green);} .fb-head.no{color:var(--red);}
+.fb-ans{font-size:13px; margin-bottom:8px;}
+.fb-ans b{color:var(--amber);}
+.expl{font-size:12.5px; line-height:1.9; color:#c7cede; background:var(--panel2); border:2px solid var(--line); border-radius:6px; padding:10px 12px;}
+.expl .loc{display:block; margin-top:6px; color:var(--dim); font-size:11px;}
+.selfrow{display:flex; gap:10px; margin-top:10px;}
+.selfbtn{flex:1; padding:10px 0; font-size:13px; border:3px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--text);}
+.selfbtn:hover{border-color:var(--amber);}
+.nextrow{margin-top:16px; text-align:right;}
+.nextbtn{padding:11px 22px; font-size:14px; background:var(--blue); color:#0c1220; border:0; border-radius:8px; box-shadow:0 3px 0 #35529e;}
+.nextbtn:hover{transform:translateY(-1px);}
+.loc{color:var(--dim); font-size:11px;}
+.loc a{color:var(--amber); text-decoration:underline dotted; text-underline-offset:3px;}
+.notice a{color:var(--blue);}
+/* ── 핵심 정리 · PDF로 뽑기 ── */
+.xbox{margin-top:18px; padding:16px 16px 18px;}
+.xbox h2{font-size:17px; margin:0 0 4px; color:var(--amber);}
+.xbox .sub{font-size:11.5px; color:var(--dim); line-height:1.8; margin-bottom:12px;}
+.seg{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;}
+.seg button{padding:7px 12px; border-radius:8px; border:2px solid var(--line); background:var(--panel2); color:var(--text); font-size:12.5px;}
+.seg button[aria-pressed="true"]{border-color:var(--amber); color:var(--amber);}
+.pdfbtns{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+@media (max-width:560px){.pdfbtns{grid-template-columns:1fr;}}
+.pdfbtns button{text-align:left; padding:12px; border-radius:8px; border:3px solid var(--line); background:var(--panel2); color:var(--text);}
+.pdfbtns button:hover{border-color:var(--green);}
+.pdfbtns b{display:block; font-size:14px; margin-bottom:3px;}
+.pdfbtns span{font-size:11px; color:var(--dim); line-height:1.6;}
+.xnote{font-size:11px; color:var(--dim); line-height:1.8; margin-top:10px;}
+.xnote a{color:var(--blue);}
+.sm details{border:2px solid var(--line); border-radius:8px; background:var(--panel2); margin:8px 0;}
+.sm summary{cursor:pointer; padding:10px 12px; font-size:14px; font-weight:700;}
+.sm .sm-body{padding:0 14px 14px; font-size:12.5px; line-height:1.85;}
+.sm .lead{color:var(--amber); margin:2px 0 8px;}
+.sm h4{font-size:13px; color:var(--blue); margin:14px 0 6px;}
+.sm ul{padding-left:18px;} .sm li{margin:3px 0;}
+.sm .flow{background:var(--panel); border:1px dashed var(--line); border-radius:6px; padding:6px 10px; font-weight:700;}
+.sm .warn{color:var(--pink);}
+.sm-t{width:100%; border-collapse:collapse; margin:6px 0; font-size:12px;}
+.sm-t th,.sm-t td{border:1px solid var(--line); padding:5px 7px; text-align:left; vertical-align:top;}
+.sm-t th{background:var(--panel); color:var(--amber);}
+.sm .tw{overflow-x:auto;}
+.sm-t th:first-child,.sm-t td:first-child{white-space:nowrap;}
+#print-root{display:none;}
+@media print{
+  html.printing,html.printing body{background:#fff !important; background-image:none !important; min-height:0 !important;}
+  html.printing body > *:not(#print-root){display:none !important;}
+  html.printing #print-root{display:block !important;}
+}
+#print-root{font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; color:#1d2230; font-size:10.5pt; line-height:1.65; background:#fff;}
+#print-root h1{font-size:20pt; margin:0 0 2pt;}
+#print-root .p-sub{font-size:11pt; font-weight:700; margin:0 0 3pt;}
+#print-root .p-meta{font-size:8.5pt; color:#667; border-bottom:1.5px solid #222; padding-bottom:5pt; margin-bottom:12pt;}
+#print-root h2{font-size:14pt; margin:16pt 0 6pt; padding-bottom:3pt; border-bottom:2px solid #1d2230; break-after:avoid;}
+#print-root h3{font-size:12pt; margin:12pt 0 6pt; color:#2b4bb0; break-after:avoid;}
+#print-root .chap{break-before:page;} #print-root .chap.first{break-before:auto;}
+#print-root .q{break-inside:avoid; margin:0 0 10pt; padding-bottom:8pt; border-bottom:1px dashed #d5d8e0;}
+#print-root .qh{font-weight:800;} #print-root .qh .st{color:#c47c00; font-size:9pt;}
+#print-root .qt{font-weight:700; margin:1pt 0 3pt;}
+#print-root .bogibox{display:block; border:1px solid #bbc; border-radius:4px; padding:4pt 8pt; margin:4pt 0; font-weight:400; background:#f6f7fa;}
+#print-root .opts div{margin:1pt 0 1pt 4pt;}
+#print-root .ans{font-weight:800; margin-top:3pt;} #print-root .ex{margin-top:2pt;}
+#print-root .loc{display:block; color:#7a5a00; font-size:8.5pt; margin-top:2pt;} #print-root .loc a{color:#7a5a00;}
+#print-root .blank{height:22pt; border-bottom:1px solid #999; margin:4pt 0 2pt; width:70%;}
+#print-root .key{width:100%; border-collapse:collapse; font-size:9.5pt; margin:4pt 0 10pt;}
+#print-root .key td,#print-root .key th{border:1px solid #bbb; padding:3pt 5pt; text-align:left;}
+#print-root .key th{background:#eef0f6;}
+#print-root .sm-t{width:100%; border-collapse:collapse; margin:5pt 0; font-size:9.5pt; break-inside:avoid;}
+#print-root .sm-t th,#print-root .sm-t td{border:1px solid #bbb; padding:3pt 5pt; text-align:left; vertical-align:top;}
+#print-root .sm-t th{background:#eef0f6;}
+#print-root .lead{background:#fff7e0; border-left:4px solid #e0a800; padding:5pt 8pt; margin:4pt 0 8pt;}
+#print-root .flow{border:1px dashed #99a; border-radius:4px; padding:4pt 8pt; font-weight:700; break-inside:avoid;}
+#print-root .warn{color:#b0205a;}
+#print-root ul{padding-left:16pt; margin:3pt 0;} #print-root li{margin:2pt 0;}
+#print-root .sec{break-inside:avoid;}
+#print-root .p-end{text-align:center; color:#667; font-size:9pt; margin-top:16pt;}
+
+
+/* ── result ── */
+#scr-result .res{padding:22px; text-align:center;}
+#scr-result .face{width:150px; margin:0 auto 8px;}
+#scr-result .face img{width:100%;}
+#scr-result .tier{font-size:20px; margin:6px 0;}
+#scr-result .tiermsg{font-size:12.5px; color:var(--dim); line-height:1.8;}
+.score{font-size:44px; color:var(--amber); text-shadow:3px 3px 0 #0a0d13; margin:10px 0 2px;}
+.score small{font-size:16px; color:var(--dim);}
+.resgrid{display:flex; gap:10px; justify-content:center; margin:14px 0 4px; flex-wrap:wrap;}
+.chbars{margin-top:16px; text-align:left;}
+.chbars .row{margin:8px 0;}
+.chbars .lbl{font-size:11px; color:var(--dim); margin-bottom:4px;}
+.chbars .bar{height:12px; background:#10141c; border:2px solid var(--line); border-radius:5px; overflow:hidden;}
+.chbars .bar i{display:block; height:100%;}
+.review{margin-top:20px; text-align:left;}
+.review h3{font-size:14px; margin-bottom:10px; color:var(--pink);}
+.review details{background:var(--panel2); border:2px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px;}
+.review summary{font-size:12.5px; cursor:pointer; line-height:1.6;}
+.review .rbody{border-top:2px dashed var(--line); margin-top:8px; padding-top:8px; font-size:12px; line-height:1.9;}
+.btnrow{display:flex; gap:10px; margin-top:18px; justify-content:center; flex-wrap:wrap;}
+.bigbtn{padding:12px 20px; font-size:14px; border:0; border-radius:8px; color:#0c1220; box-shadow:0 3px 0 rgba(0,0,0,.4);}
+.bigbtn.b1{background:var(--pink);} .bigbtn.b2{background:var(--blue);} 
+.bigbtn:hover{transform:translateY(-2px);}
+
+/* confetti */
+#confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50;}
+#confetti i{position:absolute; top:-12px; width:10px; height:10px; animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+.mode.wide{grid-column:1/-1;} a.mode{text-decoration:none; display:block;} .mode.exam{border-color:var(--amber);} .mode.exam .k{color:var(--amber);} .pdfbtns.two{grid-template-columns:1fr 1fr;}
+@media (max-width:560px){.pdfbtns.two{grid-template-columns:1fr;}}
+.qtb{border-collapse:collapse; margin:10px 0 4px; font-size:13px;}
+.qtb th,.qtb td{border:2px solid var(--line); padding:5px 12px; text-align:center;}
+.qtb th{background:var(--panel2); color:var(--amber);}
+.calcrow{display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap;}
+.calcrow input{flex:1 1 140px; min-width:0; font:inherit; font-size:17px; padding:11px 13px; background:#10141c; color:var(--text); border:3px solid var(--line); border-radius:8px;}
+.calcrow input:focus{outline:none; border-color:var(--blue);}
+.calcrow .unit{font-size:14px; color:var(--dim);}
+.calchint{font-size:11px; color:var(--dim); margin-top:8px;}
+#print-root .qtb{border-collapse:collapse; margin:4pt 0; font-size:10pt; font-weight:400;}
+#print-root .qtb th,#print-root .qtb td{border:1px solid #99a; padding:2pt 9pt; text-align:center;}
+#print-root .qtb th{background:#eef0f6; color:#1d2230;}
+#print-root .work{height:78pt; border:1px solid #bbc; border-radius:4px; margin:4pt 0; position:relative;}
+#print-root .work span{position:absolute; right:8pt; bottom:5pt; font-size:10pt;}
+#print-root .name{border:1px solid #889; padding:5pt 8pt; margin:0 0 10pt; font-size:10pt; display:flex; justify-content:space-between;}
+#print-root .key th{white-space:nowrap;}
+
+a{color:var(--blue);}
+.top2{font-size:12px; margin-bottom:12px; display:flex; gap:14px; flex-wrap:wrap;}
+.lead2{font-size:13.5px; line-height:1.9;}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0;}
+.facts div{background:var(--panel2); border:2px solid var(--line); border-radius:8px; padding:10px; text-align:center; font-size:12px; color:var(--dim);}
+.facts b{display:block; font-size:19px; color:var(--amber); margin-bottom:2px;}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr;}}
+.startbtn{width:100%; padding:16px; font-size:17px; border:0; border-radius:8px; background:var(--pink); color:#0c1220; box-shadow:0 4px 0 #9c3f69; margin-top:6px;}
+.startbtn.sub{background:var(--blue); box-shadow:0 4px 0 #35529e;}
+.g{margin-top:18px; padding:18px;}
+.g h2{font-size:18px; color:var(--amber); margin-bottom:4px;}
+.g h3{font-size:15px; color:var(--blue); margin:20px 0 6px; padding-top:14px; border-top:2px dashed var(--line);}
+.g p,.g li{font-size:13.5px; line-height:1.95;}
+.g ul,.g ol{padding-left:22px; margin:6px 0;} .g li{margin:4px 0;}
+.g .tip{background:#332a14; border:2px solid var(--amber); border-radius:8px; padding:10px 12px; margin:10px 0;}
+.g .key{color:var(--green);}
+.g figure{margin:14px 0 4px;} .g figure img,.g figure svg{width:100%; height:auto; display:block; border:3px solid var(--line); border-radius:8px;}
+.g figcaption{font-size:12px; color:var(--dim); line-height:1.8; margin-top:6px;}
+.tw2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:center;}
+@media (max-width:640px){.tw2{grid-template-columns:minmax(0,1fr);}}
+#bar{position:sticky; top:0; z-index:20; background:var(--bg); padding:10px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+#clock{font-size:20px; color:var(--green); border:3px solid var(--line); border-radius:8px; background:var(--panel2); padding:5px 12px; font-variant-numeric:tabular-nums;}
+#clock.warn{color:var(--amber); border-color:var(--amber);} #clock.danger{color:var(--red); border-color:var(--red);}
+#bar .sp{flex:1;}
+.mini{padding:9px 14px; font-size:13px; border-radius:8px; border:3px solid var(--line); background:var(--panel2); color:var(--text);}
+.mini.go{border-color:var(--pink); color:var(--pink);} .mini[aria-pressed="true"]{border-color:var(--amber); color:var(--amber);}
+.mini:disabled{opacity:.4;}
+.opt.sel{border-color:var(--blue); background:#1a2340;}
+.navrow{display:flex; gap:10px; margin-top:18px; justify-content:space-between; flex-wrap:wrap;}
+.ansin{width:100%; font:inherit; font-size:17px; padding:12px 13px; background:#10141c; color:var(--text); border:3px solid var(--line); border-radius:8px; margin-top:14px;}
+.ansin:focus{outline:none; border-color:var(--blue);}
+.pal{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:6px; margin-top:10px;}
+.pal button{height:40px; border-radius:6px; border:2px solid var(--line); background:var(--panel); color:var(--dim); font-size:13px; position:relative;}
+.pal button.done{background:#1a2340; border-color:var(--blue); color:var(--text);}
+.pal button.cur{outline:3px solid var(--amber);} .pal button.flag::after{content:"★"; position:absolute; top:-5px; right:-2px; color:var(--amber); font-size:12px;}
+.pal button.ok{background:#16302a; border-color:var(--green); color:var(--green);} .pal button.no{background:#331b1e; border-color:var(--red); color:var(--red);}
+#cf{position:fixed; inset:0; background:rgba(5,8,14,.75); z-index:40; display:flex; align-items:center; justify-content:center; padding:16px;}
+#cf>div{padding:20px; max-width:420px; width:100%; font-size:14px; line-height:1.9;}
+.typetb{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;} .typetb td,.typetb th{border:1px solid var(--line); padding:7px; text-align:center;} .typetb th{color:var(--amber); background:var(--panel2);}
+.rv{background:var(--panel2); border:2px solid var(--line); border-left:7px solid var(--red); border-radius:8px; padding:12px; margin:10px 0; font-size:13.5px; line-height:1.85;}
+.rv.ok{border-left-color:var(--green);} .rv .mine{color:var(--dim); font-size:12.5px;} .rv .cor{color:var(--amber);}
+.rv .fix{margin-top:8px; font-size:12px; padding:6px 10px; border:2px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text);}
+.pdfl a{display:inline-block; margin:4px 8px 4px 0; padding:9px 13px; border:3px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--text); text-decoration:none; font-size:13px;}
+.foot{text-align:center; color:var(--dim); font-size:11px; margin-top:24px; line-height:1.8;}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="exam.html"><link rel="alternate" hreflang="en" href="exam.en.html"><link rel="alternate" hreflang="zh-CN" href="exam.zh.html"><link rel="alternate" hreflang="ja" href="exam.ja.html"><link rel="alternate" hreflang="uz" href="exam.uz.html"><link rel="alternate" hreflang="ru" href="exam.ru.html"><link rel="alternate" hreflang="vi" href="exam.vi.html"><link rel="alternate" hreflang="x-default" href="exam.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body><div class="wrap">
+<div class="top2"><a href="../index.html">← Mục lục toàn bộ Khoa học Ngẫu nhiên: Thống kê học</a><a href="index.html">Đề luyện tập 100 câu</a></div>
+
+<section id="p-guide">
+  <div class="pxbox">
+    <div class="hero0" id="scr-title"><div class="hero"><img src="assets/cover_mock.jpg" alt="Những người trong phòng thí nghiệm quây quanh bảng có vẽ đồ thị thống kê"><div class="glow"></div>
+      <div class="ttl"><h1><span class="p">Đề thi thử thực chiến</span> · <span class="b">55 câu 40 phút</span></h1><p>Khoa học Ngẫu nhiên: Thống kê học Chương 1 Cơ sở thống kê học · Chương 2 Phép toán xác suất và định lý Bayes</p></div></div></div>
+    <div class="pad" style="padding:18px">
+      <div class="facts"><div><b>55 câu</b>Chương 1 · 27 · Chương 2 · 28</div><div><b>40 phút</b>Tự động nộp khi hết giờ</div><div><b>25 · 15 · 15</b>Trắc nghiệm · điền ngắn · tính toán</div><div><b>100 điểm</b>Mỗi câu cùng điểm</div></div>
+      <button class="startbtn hidden" id="b-resume"></button>
+      <button class="startbtn" id="b-start">Bắt đầu làm bài ▶</button>
+      <p class="lead2" style="margin-top:14px">🧮 <b style="color:var(--green)">Được dùng máy tính</b> · 📖 <b style="color:var(--green)">Được mở tài liệu</b></p>
+      <p class="notice"><b>Hướng dẫn màn hình thi</b> — bạn có thể chuyển qua lại giữa các câu và sửa đáp án; đáp án đúng và lời giải chỉ hiện sau khi nộp bài. Đáp án được lưu trong trình duyệt này, nên nếu lỡ đóng cửa sổ vẫn có thể mở lại và làm tiếp. Thời gian vẫn trôi khi cửa sổ đóng. Thứ tự câu hỏi và đáp án được xáo trộn mỗi lần bắt đầu.<br><b>Cách ghi đáp án</b> — câu điền ngắn ghi thuật ngữ. Đáp án của câu tính toán làm tròn đến chữ số thập phân thứ hai và được chấm đúng khi viết 0.35, 35% hoặc 7/20.</p>
+      <p class="notice"><b>Đề thi thử này dành cho luyện tập.</b> Bạn có thể làm bài mà không cần bật camera hay Zoom, và điểm cũng như đáp án không được gửi đi đâu cả.</p>
+    </div>
+  </div>
+
+  <div class="pxbox g" id="guide">
+    <h2>📋 Lưu ý tại phòng thi</h2>
+    <p>Vui lòng đọc kỹ trước khi thi thật. Bạn cũng nên làm <a href="#g5"><b>bài kiểm tra môi trường thử</b></a> trước kỳ thi (dự kiến đăng ngày 25 tháng 12).</p>
+    <h3>1. Phạm vi được mở tài liệu</h3>
+    <p>Bài thi có <b>khoảng 50–55 câu và được mở tài liệu</b>. Bạn có thể mở file PDF bài giảng trên màn hình.</p>
+    <div class="tip"><b>Nên in sẵn PDF để xem.</b> Có trường hợp bài thi kết thúc vì thao tác chưa quen khiến bạn bấm nhầm.</div>
+    <ul><li>Ghi chú tóm tắt tự làm: <b class="key">được dùng</b></li><li>Giáo trình bài giảng: <b class="key">được dùng</b></li><li>PDF bài giảng: <b class="key">được mở trên màn hình</b> (nên dùng bản in)</li></ul>
+    <h3>2. Zamver và chuyển hướng nhìn</h3>
+    <p>Quá trình làm bài được kiểm tra bằng <b>Zamver</b>. Vì là thi mở tài liệu nên việc nhìn xuống là tự nhiên, và cho đến nay chưa có trường hợp nào bị coi là gian lận chỉ vì hướng nhìn. Xin hiểu đây là quy trình nhằm ngăn thi hộ hoặc làm bài cùng người quen.</p>
+    <h3>3. Sử dụng máy tính</h3>
+    <p><b class="key">Được phép dùng máy tính.</b> Tất nhiên bạn cứ dùng.</p>
+    <h3>4. Kết nối Zoom bằng điện thoại</h3>
+    <p>Giám thị qua Zoom bằng điện thoại là hình thức được áp dụng <b>từ kỳ thi cuối kỳ học kỳ 2 năm 2026</b>. Cách kết nối và các chuẩn bị sẽ được hướng dẫn chi tiết trước kỳ thi.</p>
+    <ol><li><b>Trước khi thi:</b> cài Zoom lên điện thoại thông minh.</li><li><b>Ngày thi:</b> bấm vào liên kết Zoom trong thông báo để kết nối bằng điện thoại.</li><li>Sau khi kết nối, <b>bật camera.</b></li><li>Đặt điện thoại <b>nằm ngang</b> ở <b>bên cạnh (nghiêng) hoặc phía sau chéo (hậu nghiêng)</b> của thí sinh.</li><li>Kiểm tra trên màn hình xem có <b>nhìn thấy thí sinh</b> đang thi trên màn hình PC hay không.</li></ol>
+    <figure><img src="assets/pose_phone.webp?v=2" width="1200" height="660" alt="Thí sinh ngồi ghế làm bài trên màn hình PC, điện thoại nằm ngang trên giá ba chân phía sau chéo, màn hình hiển thị lưng thí sinh cùng màn hình máy tính"><figcaption>Đặt điện thoại phía sau chéo. Thí sinh và màn hình PC đều lọt vào khung hình, nhưng để góc nghiêng để không đọc được chữ trên màn hình.</figcaption></figure>
+    <div class="tw2"><figure><svg viewBox="0 0 420 330" role="img" aria-label="Nhìn từ trên xuống. Hai vị trí đặt điện thoại: bên cạnh và phía sau chéo của thí sinh đang ngồi đối diện màn hình PC trên bàn" font-family="inherit" shape-rendering="crispEdges">
+      <rect width="420" height="330" fill="#d6dcf0"/>
+      <polygon points="388,176 140,34 140,226" fill="#6f9bff" opacity=".28"/><polygon points="366,262 100,96 220,36" fill="#ff77b0" opacity=".3"/>
+      <rect x="80" y="40" width="200" height="74" fill="#c4926a" stroke="#1c1830" stroke-width="3"/>
+      <rect x="126" y="50" width="108" height="12" fill="#3e4058" stroke="#1c1830" stroke-width="3"/><rect x="146" y="84" width="58" height="14" fill="#fff" stroke="#1c1830" stroke-width="2"/>
+      <rect x="140" y="142" width="80" height="62" rx="8" fill="#626eb0" stroke="#1c1830" stroke-width="3"/>
+      <rect x="146" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/><rect x="200" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/>
+      <g shape-rendering="auto"><ellipse cx="180" cy="160" rx="42" ry="18" fill="#f0eef6" stroke="#1c1830" stroke-width="3"/><circle cx="180" cy="154" r="22" fill="#f08488" stroke="#1c1830" stroke-width="3"/><circle cx="157" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/><circle cx="203" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/></g>
+      <rect x="382" y="150" width="14" height="52" rx="4" fill="#22243a" stroke="#fff" stroke-width="2"/><rect x="346" y="257" width="52" height="14" rx="4" fill="#22243a" stroke="#fff" stroke-width="2" transform="rotate(-57 372 264)"/>
+      <g shape-rendering="auto" font-size="15" font-weight="700" fill="#1c1830"><text x="180" y="30" text-anchor="middle">Màn hình PC</text><text x="180" y="228" text-anchor="middle">Thí sinh</text><text x="410" y="140" text-anchor="end" fill="#2a50b8">Bên cạnh</text><text x="398" y="312" text-anchor="end" fill="#b02a68">Phía sau chéo</text></g>
+    </svg><figcaption>Nhìn từ trên xuống. Đặt điện thoại ở một trong hai vị trí này là được.</figcaption></figure>
+    <div><p><b>Kiểm tra sau khi đặt</b></p><ul><li>Điện thoại có đang nằm ngang không?</li><li>Có thấy góc nghiêng hoặc lưng thí sinh không?</li><li>Có thấy màn hình PC đang làm bài không?</li><li>Góc có nghiêng đến mức không đọc được chữ trên màn hình không?</li><li>Camera có đang bật không?</li></ul></div></div>
+    <h3 id="g5">5. Hướng dẫn chương trình chống gian lận và kiểm tra môi trường thử</h3>
+    <p>Xem hướng dẫn sử dụng chương trình chống gian lận (Zamver, Xamver) tại <a href="https://www.cu12.ac.kr/el/info/info_notice_view_form.acl?ARTL_NUM=105&amp;b=G01" target="_blank" rel="noopener"><b>thông báo của Đại học Liên kết</b></a>.</p>
+    <div class="tip"><b>Hãy làm bài kiểm tra môi trường thử trước kỳ thi.</b> Dự kiến đăng bài kiểm tra môi trường thử vào ngày 25 tháng 12.</div>
+    <button class="startbtn sub" id="b-start2">Tôi đã đọc các lưu ý. Bắt đầu làm bài ▶</button>
+  </div>
+  <div class="pxbox g pdfl"><h2>📄 PDF để in</h2><p>Dùng khi muốn làm thử trên giấy. Trang cuối của đề là bảng đáp án.</p><a href="pdfs/exam55-sheet.pdf">✏️ Đề 55 câu</a><a href="pdfs/exam55-answers.pdf">📝 Đáp án và lời giải 55 câu</a></div>
+</section>
+
+<section id="p-exam" class="hidden">
+  <div id="bar"><span id="clock" role="timer" aria-label="Thời gian còn lại">40:00</span><span class="stat">Câu đã làm <b id="e-done">0</b> / 55</span><span class="sp"></span><button class="mini go" id="b-submit">Nộp bài</button></div>
+  <div class="pxbox qcard"><div id="e-badge"></div><div class="qtext" id="e-q"></div><div id="e-body"></div>
+    <div class="navrow"><button class="mini" id="b-prev">◀ Trước</button><button class="mini" id="b-flag" aria-pressed="false">★ Câu cần xem lại</button><button class="mini" id="b-next">Tiếp ▶</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><div style="font-size:12px;color:var(--dim)">Bấm số để tới câu đó. Màu xanh là câu đã trả lời, ★ là câu cần xem lại.</div><div class="pal" id="e-pal"></div></div>
+</section>
+
+<section id="p-res" class="hidden">
+  <div class="pxbox qcard" style="text-align:center"><div style="font-size:14px;color:var(--dim)" id="r-how"></div><div class="score"><span id="r-sc"></span><small> / 100 điểm</small></div><div id="r-line" style="font-size:14px"></div>
+    <table class="typetb"><thead id="r-th"></thead><tbody id="r-tb"></tbody></table>
+    <div class="btnrow"><button class="bigbtn b1" id="b-again">🔄 Làm lại bài thi</button><button class="bigbtn b2" id="b-wrong">Chỉ xem câu sai</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><h2 style="font-size:16px;color:var(--amber)">Lời giải từng câu</h2><p style="font-size:12px;color:var(--dim);line-height:1.8">Câu điền ngắn được chấm tự động bằng cách so khớp thuật ngữ. Nếu bạn viết bằng cách diễn đạt khác có cùng nghĩa, hãy bấm [Đổi thành đáp án đúng].</p><div class="pal" id="r-pal"></div><div id="r-list"></div></div>
+</section>
+<div id="cf" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="pxbox"><p id="cf-t"></p><div class="btnrow"><button class="mini" id="cf-no">Tiếp tục làm bài</button><button class="mini go" id="cf-yes">Nộp bài</button></div></div></div>
+<p class="foot">Tác giả · Ahn Sangsun (Giám đốc điều hành M-Robo) · <a href="../index.html">Khoa học Ngẫu nhiên: Thống kê học</a></p>
+</div>
+<script>
+const Q=[{"t": "mc", "c": "1", "q": "Chủ quán cà phê chỉ hỏi mức độ hài lòng với menu mới của 30 khách thay vì toàn bộ khách. Lý do phù hợp nhất để chỉ khảo sát một phần là gì?", "o": ["Nếu chỉ khảo sát một phần thì trung bình luôn đúng bằng trung bình của toàn thể", "Khảo sát toàn bộ tốn quá nhiều chi phí và thời gian", "Nếu chỉ khảo sát một phần thì kết quả lần nào cũng giống nhau", "Nếu khảo sát toàn bộ thì không thể tính được trung bình"], "a": 1, "e": "Khảo sát toàn bộ (điều tra toàn bộ) <b>tốn nhiều chi phí và thời gian</b> nên hầu hết dùng khảo sát mẫu. Đổi lại, kết quả của mẫu thay đổi ít nhiều mỗi lần lấy.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv1' target='_blank' rel='noopener'>1.1 Mẫu và thống kê mẫu</a> · ① Hệ thống thống kê học</span>"}, {"t": "mc", "c": "1", "q": "Từ 100.000 gói bánh quy cùng một nhà máy, lấy hai lần mỗi lần 10 gói thì trung bình khối lượng là 149,2 g và 150,6 g, khác nhau. Mô tả đúng là?", "o": ["Trung bình của tổng thể đã thay đổi giữa hai lần khảo sát", "Một trong hai lần khảo sát nhất định đã đo sai", "Khi mẫu thay đổi thì trung bình mẫu cũng có thể thay đổi", "Trong hai giá trị, giá trị lớn hơn là trung bình của tổng thể"], "a": 2, "e": "Trung bình của tổng thể không đổi, nhưng <b>trung bình mẫu thay đổi tùy theo gói nào được lấy ra.</b> Hai giá trị khác nhau không có nghĩa là phép đo sai.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#life-5' target='_blank' rel='noopener'>1.1 Mẫu và thống kê mẫu</a> · Ví dụ 5 · Khối lượng gói bánh</span>"}, {"t": "mc", "c": "1", "q": "Trong các phát biểu sau, cái nào thuộc thống kê mô tả — tức là sắp xếp và tóm tắt dữ liệu đã thu thập?", "o": ["Gom điểm thi của 40 học sinh trong lớp và ghi lại trung bình và khoảng", "Dùng 1.000 câu trả lời để đoán tỷ lệ ủng hộ của toàn bộ cử tri", "Dùng 25 viên pin để kiểm định tuổi thọ trung bình của sản phẩm nhà máy", "Dùng kết quả của 100 bệnh nhân để đánh giá hiệu quả với toàn bộ bệnh nhân"], "a": 0, "e": "Đối tượng muốn biết là cả lớp, và ta <b>tóm tắt đúng như hiện có</b>, nên là thống kê mô tả. Dùng mẫu để đoán hay phán đoán về một nhóm lớn hơn là thống kê suy diễn.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv1' target='_blank' rel='noopener'>1.1 Mẫu và thống kê mẫu</a> · ① Hệ thống thống kê học</span>"}, {"t": "mc", "c": "1", "q": "Loại dữ liệu nào cho phép nói \"giá trị của A gấp 2 lần giá trị của B\"?", "o": ["Điểm IQ", "Mức độ hài lòng", "Nhiệt độ theo độ C", "Thời gian đã dùng"], "a": 3, "e": "Thời gian hoàn thành là <b>biến tỉ lệ</b> vì 0 có nghĩa là \"hoàn toàn không mất thời gian\", nên có thể nói gấp bao nhiêu lần. IQ và nhiệt độ Celsius là biến khoảng, mức độ hài lòng là biến thứ bậc.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv3' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng của phân phối</a> · ③ Các loại dữ liệu</span>"}, {"t": "mc", "c": "1", "q": "Trong một khu phố lẫn vài hộ có thu nhập rất cao, bạn muốn dùng một con số để cho thấy thu nhập của \"hộ bình thường\". Giá trị đại diện phù hợp nhất là gì và vì sao?", "o": ["Trung bình — vì phản ánh thu nhập của mọi hộ", "Trung vị — vì hầu như không chịu ảnh hưởng của giá trị cực đoan", "Giá trị lớn nhất — vì cho thấy hộ có thu nhập cao nhất", "Khoảng — vì cho thấy mức độ phân tán của thu nhập"], "a": 1, "e": "Với dữ liệu thu nhập có đuôi phải dài, trung bình bị kéo theo giá trị cực đoan. <b>Trung vị</b> hầu như không dịch chuyển nên thể hiện hộ bình thường tốt hơn.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#life-1' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc tính phân phối</a> · Ví dụ 1 · Thu nhập khu phố</span>"}, {"t": "mc", "c": "1", "q": "Hai cửa hàng đều có thời gian giao hàng trung bình 30 phút, độ lệch chuẩn là 3 phút ở cửa hàng A và 10 phút ở cửa hàng B. Mô tả đúng là?", "o": ["Vì trung bình bằng nhau nên thời gian giao hàng của hai cửa hàng luôn bằng nhau", "Thời gian giao hàng của cửa hàng B tập trung gần trung bình hơn", "Dễ dự đoán thời gian giao hàng của cửa hàng A hơn", "Vì độ lệch chuẩn khác nhau nên không thể so sánh hai trung bình"], "a": 2, "e": "Độ lệch chuẩn càng nhỏ thì các giá trị càng tập trung gần trung bình. <b>Cửa hàng A</b> hiếm khi lệch xa 30 phút nên dễ dự đoán hơn.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#life-5' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc tính phân phối</a> · Ví dụ 5 · Thời gian giao hàng</span>"}, {"t": "mc", "c": "1", "q": "Đo chiều cao của cùng những người bằng m rồi đổi sang cm và tính lại phương sai. Phương sai thay đổi thế nào?", "o": ["Tăng 10.000 lần", "Tăng 100 lần", "Giảm còn 1/100", "Không đổi"], "a": 0, "e": "Nếu giá trị gấp 100 lần thì phương sai gấp 100² = <b>10.000 lần</b>. Vì đơn vị của phương sai là bình phương đơn vị gốc. Độ lệch chuẩn tăng 100 lần.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc tính phân phối</a> · ⑤ Độ phân tán</span>"}, {"t": "mc", "c": "1", "q": "Bài thi rất dễ nên điểm tập trung quanh 90, chỉ vài người được điểm thấp. Mô tả đúng về phân phối này là?", "o": ["Độ lệch > 0 và trung bình lớn hơn trung vị", "Độ lệch > 0 và trung bình nhỏ hơn trung vị", "Độ lệch < 0 và trung bình lớn hơn trung vị", "Độ lệch < 0 và trung bình nhỏ hơn trung vị"], "a": 3, "e": "Đuôi kéo về phía điểm thấp nên là đuôi trái, tức <b>độ lệch &lt; 0</b>. Vài điểm thấp kéo trung bình xuống, nên trung bình nhỏ hơn trung vị.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv6' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân bố</a> · ⑥ Độ lệch và độ nhọn</span>"}, {"t": "mc", "c": "1", "q": "Hệ số tương quan của bốn dữ liệu là A −0,9, B 0,5, C 0,1, D −0,3. Dữ liệu nào có quan hệ tuyến tính mạnh nhất?", "o": ["C", "B", "D", "A"], "a": 3, "e": "Độ mạnh được xét bằng <b>giá trị tuyệt đối</b>, không phải dấu. |−0,9| là lớn nhất nên A có quan hệ tuyến tính mạnh nhất; dấu âm cho biết chiều ngược lại.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 Tương quan và nhân quả</a> · ⑦ Hệ số tương quan</span>"}, {"t": "mc", "c": "1", "q": "Trong &lt;các ý&gt; dưới đây, chọn tập hợp các mô tả đúng về hiệp phương sai và hệ số tương quan?<br><span class='bogibox'>[Các ý]<br>ㄱ. Nếu hiệp phương sai dương thì hai biến có xu hướng dịch chuyển cùng chiều<br>ㄴ. Hệ số tương quan có thể nhỏ hơn −1<br>ㄷ. Khi hệ số tương quan gần 1 thì quan hệ nhân quả được chứng minh<br>ㄹ. Hiệp phương sai và hệ số tương quan đều nhạy với giá trị ngoại lai</span>", "o": ["ㄱ, ㄴ", "ㄱ, ㄹ", "ㄴ, ㄷ", "ㄱ, ㄷ, ㄹ"], "a": 1, "e": "ㄱ và ㄹ đúng. ㄴ — Hệ số tương quan nằm trong khoảng từ −1 đến 1. ㄷ — Dù tương quan mạnh đến đâu, điều đó cũng không chứng minh được quan hệ nhân quả.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 Tương quan và quan hệ nhân quả</a> · ⑦ Hiệp phương sai và hệ số tương quan</span>"}, {"t": "mc", "c": "1", "q": "Thấy dữ liệu cho thấy người dùng ứng dụng thường xuyên có tiền tiết kiệm nhiều hơn, có người khẳng định \"cho người ta dùng ứng dụng thì tiền tiết kiệm sẽ tăng\". Cách thích hợp nhất để kiểm chứng khẳng định này là gì?", "o": ["Chia người tham gia ngẫu nhiên, chỉ một nhóm dùng app rồi so sánh số tiền tiết kiệm", "Chỉ gom những người thường dùng app rồi tính trung bình tiền tiết kiệm", "Tính hệ số tương quan chính xác hơn đến chữ số thập phân thứ tư", "Đổi đơn vị tiền tiết kiệm từ vạn đồng sang đồng rồi tính lại"], "a": 0, "e": "Vốn dĩ người tiết kiệm nhiều có thể mở app thường xuyên hơn. <b>Chia ngẫu nhiên rồi so sánh</b> mới phân biệt được hiệu quả của app với các lý do khác.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 Tương quan và nhân quả</a> · ⑦ Phương pháp phân tích nhân quả</span>"}, {"t": "mc", "c": "1", "q": "Muốn thể hiện ba biến — quy mô doanh nghiệp, mức sinh lời và tốc độ tăng trưởng — trên cùng một hình. Biểu đồ nào phù hợp nhất?", "o": ["Histogram", "Pie chart", "Bubble chart", "Box plot"], "a": 2, "e": "<b>Biểu đồ bong bóng</b> đặt hai biến lên trục ngang và trục đứng, còn biến thứ ba được thể hiện bằng kích thước của hình tròn.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 Trực quan hóa dữ liệu</a> · ⑧ Biểu đồ phù hợp với dữ liệu và mục đích</span>"}, {"t": "mc", "c": "1", "q": "Muốn thể hiện tỷ trọng tài sản chia thành cổ phiếu 40%, trái phiếu 30%, bất động sản 15%, tiền mặt 10%, hàng hóa 5%. Biểu đồ nào giúp dễ thấy cả phần nhỏ?", "o": ["Biểu đồ phân tán — thể hiện giá trị hai biến bằng vị trí các điểm", "Treemap — thể hiện tỷ trọng bằng diện tích hình chữ nhật", "Biểu đồ đường — nối các điểm để thể hiện thay đổi theo thời gian", "Biểu đồ nến — thể hiện bốn mức giá trong một ngày"], "a": 1, "e": "<b>Treemap</b> thể hiện tỷ trọng bằng diện tích và chữ nên dễ thấy cả phần nhỏ. Biểu đồ tròn khó so sánh các phần nhỏ với nhau.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#life-4' target='_blank' rel='noopener'>1.4 Trực quan hóa dữ liệu</a> · Ví dụ 4 · Phân bổ tài sản</span>"}, {"t": "mc", "c": "2", "q": "Gieo đồng xu 1.000 lần, mặt ngửa ra 498 lần, nên nói xác suất ngửa khoảng 0,5. Quan điểm xác suất nào được dùng trong lập luận này?", "o": ["Quan điểm tần suất: xem xác suất là tỷ lệ kết quả khi lặp lại", "Quan điểm chủ quan: xem xác suất là tỷ lệ kết quả khi lặp lại", "Quan điểm tần suất: xem xác suất là mức độ tin tưởng của cá nhân", "Quan điểm chủ quan: xem xác suất là mức độ tin tưởng của cá nhân"], "a": 0, "e": "Quan điểm tần suất xem xác suất là <b>tần suất tương đối</b> khi lặp lại trong cùng điều kiện. Xem xác suất là mức độ tin tưởng của cá nhân là quan điểm chủ quan.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv1' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ① Hai quan điểm về xác suất</span>"}, {"t": "mc", "c": "2", "q": "Trong P(ô|mưa) = P(ô∩mưa) ÷ P(mưa), lý do chia cho P(mưa) là gì?", "o": ["Vì số ngày trời mưa và số ngày cầm ô luôn bằng nhau", "Vì số ngày cầm ô luôn nhiều hơn số ngày trời mưa", "Vì chỉ xét riêng các ngày mưa và tính tỷ lệ trong đó", "Vì xác suất trời mưa luôn lớn hơn 1"], "a": 2, "e": "Khi có điều kiện \"trời mưa\", phạm vi xét thu hẹp về những ngày mưa. Ta chia cho P(mưa) để tìm <b>tỉ lệ ngày mang ô trong số đó</b>.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ② Xác suất có điều kiện</span>"}, {"t": "mc", "c": "2", "q": "Biết P(A) = 0,4, P(B) = 0,5, P(A∩B) = 0,2. Mối quan hệ đúng giữa hai biến cố A và B là?", "o": ["Vì P(A∩B) khác 0 nên là biến cố xung khắc", "Vì P(A∩B) khác 0 nên là biến cố phụ thuộc", "Vì P(A) + P(B) khác P(A∩B) nên là biến cố phụ thuộc", "Vì P(A) × P(B) bằng P(A∩B) nên là biến cố độc lập"], "a": 3, "e": "P(A) × P(B) = 0,4 × 0,5 = 0,2 bằng P(A∩B), nên <b>độc lập</b>. Có thể xảy ra cùng lúc nên không xung khắc.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ③ Biến cố độc lập và xung khắc</span>"}, {"t": "mc", "c": "2", "q": "Công ty bảo hiểm càng thu nhiều người tham gia thì tổn thất thực tế càng gần tổn thất dự kiến, nhờ đó lợi nhuận ổn định. Nguyên lý nào giải thích điều này?", "o": ["Nếu mặt ngửa ra liên tiếp thì lần tới đến lượt mặt sấp", "Gieo đồng xu càng nhiều thì tỷ lệ mặt ngửa càng gần 0,5", "Kết quả một lần quay roulette luôn được casino đoán trúng chính xác", "Càng chơi nhiều ván thì khách càng dần có xác suất thắng cao hơn"], "a": 1, "e": "Đây là <b>luật số lớn</b>: số phép thử càng nhiều thì tỷ lệ thực tế càng gần xác suất lý thuyết. Nó không cho biết kết quả của lần tiếp theo.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv7' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ⑦ Ứng dụng thực tế · Bảo hiểm</span>"}, {"t": "mc", "c": "2", "q": "Cùng một bộ test chẩn đoán được dùng ở vùng có tỷ lệ nhiễm 1% và vùng có 20%. Mô tả đúng về xác suất nhiễm thật sự khi kết quả dương tính là?", "o": ["Vì cùng bộ test nên xác suất ở hai vùng như nhau", "Ở vùng có tỷ lệ nhiễm 1% xác suất cao hơn", "Ở vùng có tỷ lệ nhiễm 20% xác suất cao hơn", "Vì luôn bằng độ chính xác của test nên không cần so sánh"], "a": 2, "e": "Nếu độ nhạy và độ đặc hiệu đều 90% thì vùng 1% khoảng 8%, vùng 20% khoảng 69%. <b>Xác suất tiên nghiệm càng cao thì xác suất hậu nghiệm cũng càng cao.</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#concept-2' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · Khái niệm 2 · Sức mạnh của xác suất tiên nghiệm</span>"}, {"t": "mc", "c": "2", "q": "Cách đúng để tính \"xác suất ra kết quả dương tính\" của bộ xét nghiệm là gì?", "o": ["Chọn số lớn hơn giữa xác suất người mang bệnh dương tính và người khỏe mạnh dương tính", "Cộng xác suất người mang bệnh mà dương tính với xác suất người khỏe mà dương tính", "Nhân xác suất người mang bệnh mà dương tính với xác suất người khỏe mà dương tính", "Lấy xác suất người mang bệnh mà dương tính trừ đi xác suất người khỏe mà dương tính"], "a": 1, "e": "Dương tính có hai đường đi: người mang bệnh dương tính và người khỏe dương tính. <b>Cộng</b> hai xác suất đó thì được P(dương tính).<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv2' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ② Mẫu số của định lý Bayes</span>"}, {"t": "mc", "c": "2", "q": "Thư có từ quảng cáo có xác suất là spam 44,4%, còn khi có hai từ cùng lúc thì cao hơn nhiều. Phán đoán hợp lý nhất là?", "o": ["Nếu chỉ dựa vào một từ để kết luận là spam thì sẽ bỏ nhiều thư bình thường", "Chỉ cần một từ là chắc chắn spam nên xóa ngay là tốt hơn", "Càng nhiều từ phán đoán càng mơ hồ nên chỉ nên xét một từ", "Từ không liên quan đến spam nên không cần xét"], "a": 0, "e": "Với 44,4% thì xác suất không phải spam lớn hơn. <b>Cần thu thập thêm bằng chứng và xét cùng nhau</b> để phán đoán chắc chắn hơn.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv4' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ④ Bộ lọc thư spam</span>"}, {"t": "mc", "c": "2", "q": "Cùng một bài báo và cùng bằng chứng, một chuyên gia tính xác suất tin giả thấp còn chuyên gia khác tính cao. Theo định lý Bayes, lý do phù hợp nhất là?", "o": ["Định lý Bayes cho đáp án khác nhau mỗi lần tính", "Chỉ cần dùng một bằng chứng là xác suất luôn bằng 1", "Xác suất hậu nghiệm được quyết định không liên quan đến bằng chứng", "Vì xác suất tiên nghiệm ban đầu khác nhau"], "a": 3, "e": "Xác suất hậu nghiệm phụ thuộc vào cả khả năng xảy ra (likelihood) và <b>xác suất tiên nghiệm</b>. Việc xuất phát từ 20% hay 60% sẽ làm kết luận khác đi dù cùng một bằng chứng.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv5' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ⑤ Giới hạn của mô hình</span>"}, {"t": "mc", "c": "2", "q": "Phân phối xác suất của X nhận giá trị 0, 1, 2 có thể là phân phối nào? (xác suất được ghi lần lượt)", "o": ["0.5, 0.4, 0.3", "0.7, 0.5, −0.2", "0.2, 0.5, 0.3", "0.3, 0.3, 0.3"], "a": 2, "e": "Mọi xác suất phải nằm trong khoảng 0 đến 1 và <b>tổng bằng 1</b>. Các phương án còn lại có tổng 1.2 hoặc 0.9, hoặc có một xác suất âm.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv1' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ① Biến ngẫu nhiên và phân phối xác suất</span>"}, {"t": "mc", "c": "2", "q": "Một vé số có kỳ vọng tiền trúng là 1.090 won được bán với giá 2.000 won. Cách hiểu đúng là gì?", "o": ["Mỗi lần mua một vé luôn nhận được 1.090 won", "Mua càng nhiều vé thì trung bình càng lỗ", "Mỗi lần mua một vé luôn mất 910 won", "Mua càng nhiều vé thì trung bình càng lãi"], "a": 1, "e": "Kỳ vọng là trung bình khi lặp lại nhiều lần. Trung bình mỗi vé <b>lỗ 910 won</b>, nhưng không có nghĩa kết quả của một vé lúc nào cũng như vậy.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ③ Kỳ vọng và phương sai</span>"}, {"t": "mc", "c": "2", "q": "Đổi đơn vị nhiệt độ từ ℃ sang ℉ thì hiệp phương sai giữa nhiệt độ và doanh số tăng 1,8 lần. Hệ số tương quan thay đổi thế nào?", "o": ["Không đổi", "Tăng 1,8 lần", "Giảm còn 1/1,8", "Đổi dấu"], "a": 0, "e": "Hệ số tương quan là hiệp phương sai chia cho hai độ lệch chuẩn. Độ lệch chuẩn của nhiệt độ cũng tăng 1,8 lần nên <b>hệ số tương quan không đổi</b>.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv6' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ⑥ Hệ số tương quan</span>"}, {"t": "mc", "c": "2", "q": "Trong &lt;các mục&gt;, chọn các phát biểu đúng về phương sai.<br><span class='bogibox'>[Các mục]<br>a. Phương sai không thể âm<br>b. Cộng 10 vào mọi giá trị thì phương sai cũng tăng 10<br>c. Nếu mọi giá trị bằng nhau thì phương sai bằng 0<br>d. Nhân mọi giá trị với 3 thì phương sai tăng gấp 9</span>", "o": ["ㄱ, ㄴ", "ㄴ, ㄹ", "ㄱ, ㄷ", "ㄱ, ㄷ, ㄹ"], "a": 3, "e": "ㄱ, ㄷ, ㄹ là đúng. ㄴ — cộng cùng một số vào mọi giá trị chỉ làm dịch chuyển vị trí, <b>mức độ phân tán vẫn giữ nguyên</b>.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ③ Tính chất của phương sai</span>"}, {"t": "short", "c": "1", "q": "Phần nhỏ được lấy từ tổng thể mà không khảo sát toàn bộ được gọi là gì?", "a": ["Mẫu", "sample", "Mẫu"], "e": "Phần được lấy từ tổng thể là <b>mẫu</b>. Ta dùng giá trị thu được từ mẫu để suy đoán tổng thể.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv2' target='_blank' rel='noopener'>1.1 Mẫu và thống kê lượng</a> · ② Tổng thể và mẫu</span>"}, {"t": "short", "c": "1", "q": "Con số tính từ dữ liệu đã lấy, như trung bình mẫu x̄ hay độ lệch chuẩn mẫu s, thể hiện đặc trưng của dữ liệu đó được gọi là gì?", "a": ["Statistic", "statistic", "statistics", "Thống kê lượng"], "e": "Con số tính từ dữ liệu đã lấy là <b>thống kê lượng</b>. Mỗi lần lấy mẫu giá trị lại khác nhau nên nó là biến ngẫu nhiên.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-1_sample_statistic.html#lv2' target='_blank' rel='noopener'>1.1 Mẫu và thống kê lượng</a> · ② Tham số và thống kê lượng</span>"}, {"t": "short", "c": "1", "q": "Biến chỉ phân loại đặc trưng như nhóm máu hay tôn giáo, không so sánh được thứ tự hay độ lớn, được gọi là gì?", "a": ["Nominal variable", "Danh nghĩa", "Biến danh nghĩa", "Thang đo danh nghĩa", "Biến dạng danh mục", "Dữ liệu danh nghĩa", "nominal"], "e": "Biến chỉ phân loại bằng tên gọi là <b>biến danh nghĩa</b>. Nếu có thứ tự thì trở thành biến thứ bậc.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv3' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ③ Các loại dữ liệu</span>"}, {"t": "short", "c": "1", "q": "Giá trị nằm chính giữa khi sắp dữ liệu theo thứ tự độ lớn được gọi là gì?", "a": ["Median", "median", "Trung vị", "Giá trị trung vị"], "e": "Giá trị ở chính giữa là <b>trung vị</b>. Nếu số dữ liệu là chẵn, ta lấy trung bình của hai giá trị giữa.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ④ Xu hướng tập trung</span>"}, {"t": "short", "c": "1", "q": "Chỉ số cho biết phân phối lệch về phía nào — đuôi bên phải dài thì dương, đuôi bên trái dài thì âm — là gì?", "a": ["Skewness", "skewness", "Độ bất đối xứng"], "e": "<b>Độ lệch (skewness)</b> là trung bình lập phương của giá trị đã chuẩn hóa. Nếu đối xứng trái phải thì bằng 0.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv6' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ⑥ Độ lệch và độ nhọn</span>"}, {"t": "short", "c": "1", "q": "Biến ẩn như nhiệt độ làm cả doanh số kem và số tai nạn đuối nước cùng tăng, tạo ra quan hệ giả, được gọi là gì?", "a": ["Biến gây nhiễu", "Yếu tố gây nhiễu", "Biến gây nhầm lẫn", "confounder", "Biến thứ ba", "confoundingvariable"], "e": "Nếu không xét <b>biến gây nhiễu</b>, rất dễ đọc tương quan thành nhân quả.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#life-2' target='_blank' rel='noopener'>1.3 Tương quan và nhân quả</a> · Ví dụ 2 · Biến gây nhiễu</span>"}, {"t": "short", "c": "1", "q": "Trong biểu đồ hộp, giá trị nhỏ hơn Q1 − 1,5 × IQR hoặc lớn hơn Q3 + 1,5 × IQR được gọi là gì?", "a": ["Ngoại lai", "Giá trị bất thường", "outlier", "Extreme values", "Giá trị đặc biệt", "Giá trị ngoại lai"], "e": "Giá trị vượt ra ngoài ngưỡng là <b>giá trị ngoại lai</b> ứng viên. Đó không phải phán định là giá trị sai, mà là đối tượng cần xem xét thêm.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 Trực quan hóa dữ liệu</a> · ⑧ Biểu đồ hộp</span>"}, {"t": "short", "c": "2", "q": "Như \"xác suất là cơ khi biết đã rút được lá hình người\", xác suất tính dưới điều kiện một biến cố đã xảy ra được gọi là gì?", "a": ["Xác suất có điều kiện", "Xác suất có điều kiện", "conditionalprobability"], "e": "<b>Xác suất có điều kiện</b> P(A|B) là tỷ lệ A chiếm trong trường hợp B đã xảy ra.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ② Xác suất có điều kiện</span>"}, {"t": "short", "c": "2", "q": "Quan hệ giữa hai sự kiện mà P(A|B) = P(A), tức một sự kiện xảy ra không làm đổi xác suất của sự kiện kia, được gọi là gì?", "a": ["Độc lập", "Sự kiện độc lập", "Quan hệ độc lập", "independent", "Độc lập với nhau"], "e": "Nếu hai sự kiện không ảnh hưởng xác suất của nhau thì <b>độc lập</b>. Khi đó P(A∩B) = P(A) × P(B).<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ③ Sự kiện độc lập và xung khắc</span>"}, {"t": "short", "c": "2", "q": "Xác suất định trước, trước khi thấy thông tin mới như kết quả xét nghiệm (ví dụ tỷ lệ mắc bệnh 1%), được gọi là gì?", "a": ["Xác suất hậu nghiệm", "prior", "Xác suất tiên nghiệm", "priorprobability"], "e": "Xác suất trước khi thấy bằng chứng mới là <b>xác suất tiên nghiệm</b>. Nó được xác định từ dữ liệu quá khứ hoặc phán đoán chuyên gia.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ② Xác suất tiên nghiệm và hậu nghiệm</span>"}, {"t": "short", "c": "2", "q": "Xác suất đã được cập nhật nhờ bằng chứng mới, là giá trị ta muốn tính bằng định lý Bayes, được gọi là gì?", "a": ["Xác suất hậu nghiệm", "posterior", "posteriorprobability"], "e": "Xác suất sau khi thấy bằng chứng là <b>xác suất hậu nghiệm</b>. Khi có bằng chứng tiếp theo, giá trị này trở thành điểm xuất phát mới.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv2' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ② Bốn thành phần của định lý Bayes</span>"}, {"t": "short", "c": "2", "q": "Phương pháp phân loại lọc thư rác bằng định lý Bayes, giả định đơn giản rằng các từ độc lập với nhau, tên gọi là gì?", "a": ["Phương pháp phân loại Bayes giả định các đặc trưng (từ) độc lập với nhau.", "Bộ phân loại Naive Bayes", "naivebayes", "naivebayesclassifier", "Phân loại Bayes thuần", "Naive Bayes", "Phân loại Naive Bayes"], "e": "Chỉ cần nhân xác suất từng từ nên tính nhanh. Vì giả định đơn giản này, nó được gọi là <b>Naive (ngây thơ) Bayes</b>.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv4' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ④ Naive Bayes</span>"}, {"t": "short", "c": "2", "q": "Biến ngẫu nhiên có thể đếm từng giá trị một, như số mặt ngửa khi tung hai đồng xu, được gọi là gì?", "a": ["Biến ngẫu nhiên rời rạc", "Rời rạc", "Rời rạc", "Biến rời rạc", "Biến ngẫu nhiên rời rạc", "discrete", "discreterandomvariable"], "e": "Đếm được thì là <b>biến ngẫu nhiên rời rạc</b>; nhận mọi giá trị trong một khoảng thì là biến ngẫu nhiên liên tục.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv2' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ② Biến ngẫu nhiên rời rạc và liên tục</span>"}, {"t": "short", "c": "2", "q": "Bảng tổng hợp xác suất để hai biến ngẫu nhiên cùng nhận giá trị cụ thể, như P(X = x, Y = y), được gọi là gì?", "a": ["Phân phối xác suất đồng thời", "Phân phối đồng thời", "jointdistribution", "Xác suất đồng thời", "jointprobabilitydistribution"], "e": "Bảng đặt hai biến cùng nhau là <b>phân phối xác suất đồng thời</b>. Cộng theo hàng và cột sẽ cho phân phối biên của từng biến.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv4' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ④ Phân phối đồng thời và biên</span>"}, {"t": "short", "c": "2", "q": "Chia hiệp phương sai cho độ lệch chuẩn của hai biến để biểu diễn chiều và độ mạnh của quan hệ trong khoảng −1 đến 1 là gì?", "a": ["Correlation coefficient", "ρ", "Hệ số tương quan Pearson", "correlation", "Pearson", "correlationcoefficient", "r"], "e": "Chia cho độ lệch chuẩn làm mất đơn vị, nên ta có <b>hệ số tương quan</b>. Có thể so sánh cả dữ liệu có đơn vị khác nhau.<br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv6' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ⑥ Hệ số tương quan</span>"}, {"t": "calc", "c": "1", "q": "Bốn người tập thể dục cuối tuần trong (giờ) 2,5, 3,5, 4, 5. Trung bình là bao nhiêu?", "a": 3.75, "s": "3.75", "u": "giờ", "e": "(2,5 + 3,5 + 4 + 5) ÷ 4 = 15 ÷ 4 = <b>3,75</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ④ Xu hướng tập trung</span>"}, {"t": "calc", "c": "1", "q": "Điểm trung bình của sáu sinh viên là 3,6, 2,9, 4,0, 3,3, 2,4, 3,9. Trung vị là bao nhiêu?", "a": 3.45, "s": "3.45", "u": "Điểm", "e": "Sắp xếp: 2,4, 2,9, <b>3,3, 3,6</b>, 3,9, 4,0<br>(3,3 + 3,6) ÷ 2 = <b>3,45</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ④ Xu hướng tập trung</span>"}, {"t": "calc", "c": "1", "q": "Coi bốn giá trị 2, 4, 5, 7 là tổng thể và tính phương sai. (chia cho số dữ liệu N)", "a": 3.25, "s": "3.25", "u": "", "e": "Trung bình = 18 ÷ 4 = 4,5<br>Tổng bình phương độ lệch = 6,25 + 0,25 + 0,25 + 6,25 = 13<br>13 ÷ 4 = <b>3,25</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ⑤ Độ phân tán</span>"}, {"t": "calc", "c": "1", "q": "Thời gian giao hàng có trung bình 25 phút, độ lệch chuẩn 9 phút. Hệ số biến thiên (dạng số thập phân) là bao nhiêu?", "a": 0.36, "s": "0.36", "u": "", "e": "9 ÷ 25 = <b>0,36</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv5' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ⑤ Độ phân tán</span>"}, {"t": "calc", "c": "1", "q": "Số người dùng một ứng dụng năm đầu tăng 1,69 lần so với năm trước, năm sau tăng 1,21 lần. Hệ số tăng trưởng trung bình hai năm theo trung bình nhân là bao nhiêu?", "a": 1.43, "s": "1.43", "u": "lần", "e": "√(1,69 × 1,21) = 1,3 × 1,1 = <b>1,43</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-2_data_distribution.html#lv4' target='_blank' rel='noopener'>1.2 Sắp xếp dữ liệu và đặc trưng phân phối</a> · ④ Các loại trung bình</span>"}, {"t": "calc", "c": "1", "q": "Hiệp phương sai của hai biến là 11,7, độ lệch chuẩn lần lượt là 3 và 6. Hệ số tương quan là bao nhiêu?", "a": 0.65, "s": "0.65", "u": "", "e": "11,7 ÷ (3 × 6) = 11,7 ÷ 18 = <b>0,65</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-3_correlation_causation.html#lv7' target='_blank' rel='noopener'>1.3 Tương quan và nhân quả</a> · ⑦ Hệ số tương quan</span>"}, {"t": "calc", "c": "1", "q": "Tứ phân vị thứ nhất là 6,4, tứ phân vị thứ ba là 8,1. Trong biểu đồ hộp, ngưỡng dưới để phân biệt giá trị ngoại lai là bao nhiêu?", "a": 3.85, "s": "3.85", "u": "", "e": "IQR = 8,1 − 6,4 = 1,7<br>Q1 − 1,5 × IQR = 6,4 − 2,55 = <b>3,85</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch01/1-4_data_visualization.html#lv8' target='_blank' rel='noopener'>1.4 Trực quan hóa dữ liệu</a> · ⑧ Biểu đồ hộp</span>"}, {"t": "calc", "c": "2", "q": "Một khách chỉ gọi một đồ uống. Xác suất chọn latte là 0,28, nước ép là 0,37. Xác suất chọn latte hoặc nước ép là bao nhiêu?", "a": 0.65, "s": "0.65", "u": "", "e": "Vì chỉ gọi một món nên hai sự kiện xung khắc.<br>0,28 + 0,37 = <b>0,65</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ③ Phép cộng cho sự kiện xung khắc</span>"}, {"t": "calc", "c": "2", "q": "Trong 200 học sinh có 80 người đeo kính, trong đó 36 người tham gia câu lạc bộ. Chọn ngẫu nhiên một học sinh đeo kính, xác suất người đó tham gia câu lạc bộ là bao nhiêu?", "a": 0.45, "s": "0.45", "u": "", "e": "Chỉ xét 80 người đeo kính.<br>36 ÷ 80 = <b>0,45</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv2' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ② Xác suất có điều kiện</span>"}, {"t": "calc", "c": "2", "q": "Hai linh kiện độc lập có xác suất bình thường lần lượt là 0,9 và 0,7. Xác suất cả hai đều bình thường là bao nhiêu?", "a": 0.63, "s": "0.63", "u": "", "e": "Vì độc lập nên nhân lại.<br>0,9 × 0,7 = <b>0,63</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-1_probability_basics.html#lv3' target='_blank' rel='noopener'>2.1 Xác suất là gì?</a> · ③ Phép nhân cho sự kiện độc lập</span>"}, {"t": "calc", "c": "2", "q": "Dây chuyền A sản xuất 60% sản phẩm, dây chuyền B 40%. Tỷ lệ lỗi lần lượt là 0,05 và 0,10. Chọn một sản phẩm, xác suất lỗi là bao nhiêu?", "a": 0.07, "s": "0.07", "u": "", "e": "0,05 × 0,6 + 0,10 × 0,4 = 0,03 + 0,04 = <b>0,07</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv6' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ⑥ Bài tập</span>"}, {"t": "calc", "c": "2", "q": "Trong nhóm có tỷ lệ người mang mầm bệnh là 0,2, người mang mầm bệnh có kết quả dương tính với xác suất 0,85, người bình thường dương tính với xác suất 0,10. Người có kết quả dương tính thực sự mang mầm bệnh với xác suất bao nhiêu?", "a": 0.68, "s": "0.68", "u": "", "e": "Tử số = 0,85 × 0,2 = 0,17<br>Mẫu số = 0,17 + 0,10 × 0,8 = 0,17 + 0,08 = 0,25<br>0,17 ÷ 0,25 = <b>0,68</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-2_bayes_theorem.html#lv3' target='_blank' rel='noopener'>2.2 Tư duy Bayes</a> · ③ Xác suất nhiễm thực tế</span>"}, {"t": "calc", "c": "2", "q": "Phân phối số lượng hàng trả lại X trong một ngày như sau. Kỳ vọng E(X) là bao nhiêu?<table class='qtb'><tr><th>X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>P(X)</th><td>0,50</td><td>0,28</td><td>0,15</td><td>0,07</td></tr></table>", "a": 0.79, "s": "0.79", "u": "cái", "e": "1 × 0,28 + 2 × 0,15 + 3 × 0,07 = 0,28 + 0,30 + 0,21 = <b>0,79</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ③ Kỳ vọng</span>"}, {"t": "calc", "c": "2", "q": "X nhận 1 với xác suất 0,3 và 0 với xác suất 0,7. Phương sai Var(X) là bao nhiêu?", "a": 0.21, "s": "0.21", "u": "", "e": "E(X) = 0,3, E(X²) = 1² × 0,3 = 0,3<br>Var(X) = 0,3 − 0,3² = 0,3 − 0,09 = <b>0,21</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv3' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ③ Phương sai</span>"}, {"t": "calc", "c": "2", "q": "Khi E(X) = 2,1, E(Y) = 3,4, E(XY) = 6,3, hiệp phương sai Cov(X, Y) là bao nhiêu?", "a": -0.84, "s": "-0.84", "u": "", "e": "Cov(X, Y) = E(XY) − E(X)E(Y) = 6,3 − 2,1 × 3,4 = 6,3 − 7,14 = <b>−0,84</b><br><span class='loc'>📍 <a href='https://adminmrobo.github.io/statistics_note/ch02/2-3_random_variable_covariance.html#lv5' target='_blank' rel='noopener'>2.3 Biến ngẫu nhiên và phân phối xác suất</a> · ⑤ Hiệp phương sai</span>"}];
+const LIMIT=40*60, KEY="statnote-exam55-v1", N=["①","②","③","④"], TN={mc:"Trả lời ngắn",short:"Trắc nghiệm",calc:"Phép tính"}, $=i=>document.getElementById(i);
+let S=null, tid=null, cur=0, onlyWrong=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.order&&s.order.length===Q.length?s:null;}catch(e){return null;}};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const show=id=>{for(const p of["p-guide","p-exam","p-res"])$(p).classList.toggle("hidden",p!==id);scrollTo(0,0);};
+const it=i=>Q[S.order[i]];
+const filled=i=>S.ans[i]!==null&&String(S.ans[i]).trim()!=="";
+function start(){
+  S={order:shuffle(Q.map((_,i)=>i)),opt:null,ans:Q.map(()=>null),flag:Q.map(()=>0),fix:{},end:Date.now()+LIMIT*1000,done:0};
+  S.opt=S.order.map(q=>Q[q].t==="mc"?shuffle([0,1,2,3]):null); save(); run(0);
+}
+function run(i){ show("p-exam"); go(i); clearInterval(tid); tid=setInterval(tick,250); tick(); }
+function tick(){
+  const left=Math.max(0,Math.ceil((S.end-Date.now())/1000)), c=$("clock");
+  c.textContent=fmt(left); c.classList.toggle("warn",left<=600&&left>180); c.classList.toggle("danger",left<=180);
+  if(left<=0) submit(true);
+}
+function pal(){
+  $("e-done").textContent=S.ans.filter((_,i)=>filled(i)).length;
+  $("e-pal").innerHTML=S.order.map((_,i)=>`<button data-i="${i}" class="${filled(i)?"done ":""}${S.flag[i]?"flag ":""}${i===cur?"cur":""}" aria-label="Câu ${i+1}${filled(i)?" 답 씀":""}${S.flag[i]?" 다시 볼 문제":""}">${i+1}</button>`).join("");
+}
+function go(i){
+  cur=i; const q=it(i);
+  $("e-badge").innerHTML=`<span class="badge b-star">Câu ${i+1}</span><span class="badge b-ch">Chương ${q.c}</span><span class="badge b-type">${TN[q.t]}</span>`;
+  $("e-q").innerHTML=q.q; const b=$("e-body");
+  if(q.t==="mc"){
+    b.innerHTML=`<div class="opts" role="group" aria-label="Đáp án">${S.opt[i].map((o,k)=>`<button class="opt${S.ans[i]===o?" sel":""}" data-o="${o}" aria-pressed="${S.ans[i]===o}"><span class="no">${N[k]}</span><span>${esc(q.o[o])}</span></button>`).join("")}</div>`;
+  }else{
+    b.innerHTML=`<input class="ansin" id="e-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nhập đáp án" placeholder="${q.t==="calc"?"답을 숫자로 쓰세요"+(q.u?" (단위: "+q.u+")":""):"용어를 쓰세요"}">${q.t==="calc"?'<div class="calchint">🧮 계산기를 사용할 수 있습니다. 답은 소수 둘째 자리에서 딱 떨어집니다.</div>':""}`;
+    $("e-in").value=S.ans[i]||""; $("e-in").oninput=e=>{S.ans[i]=e.target.value;save();pal();};
+    if(matchMedia("(pointer:fine)").matches) $("e-in").focus({preventScroll:true});
+  }
+  $("b-prev").disabled=i===0; $("b-next").textContent=i===Q.length-1?"Nộp bài ▶":"Tiếp ▶"; $("b-flag").setAttribute("aria-pressed",!!S.flag[i]); pal();
+}
+const next=()=>cur<Q.length-1?go(cur+1):ask();
+function ask(){
+  const n=S.ans.filter((_,i)=>!filled(i)).length;
+  $("cf-t").textContent=n?`Còn ${n} câu chưa trả lời. Bạn có muốn nộp bài ngay không? Sau khi nộp sẽ không thể sửa đáp án.`:"Bạn đã trả lời tất cả các câu. Bạn có muốn nộp bài không? Sau khi nộp sẽ không thể sửa đáp án.";
+  $("cf").classList.remove("hidden"); $("cf-no").focus();
+}
+const closeCf=()=>$("cf").classList.add("hidden");
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,"").replace(/[\s.,·'’\-_]/g,"");
+function num(t){
+  t=String(t).trim().replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[^\d.\-+%\/]+$/,"");
+  let m=t.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if(m) return +m[1]/+m[2];
+  m=t.match(/^([-+]?(?:\d+\.?\d*|\.\d+))(%?)$/); return m?+m[1]/(m[2]?100:1):NaN;
+}
+function auto(i){
+  const q=it(i),a=S.ans[i]; if(!filled(i)) return false;
+  if(q.t==="mc") return a===q.a; if(q.t==="calc") return Math.abs(num(a)-q.a)<1e-9;
+  return q.a.map(norm).includes(norm(a));
+}
+const right=i=>i in S.fix?S.fix[i]:auto(i);
+function submit(late){
+  if(!S||S.done) return; clearInterval(tid); S.done=1; S.late=!!late; S.used=Math.min(LIMIT,Math.round((Date.now()-(S.end-LIMIT*1000))/1000)); save(); closeCf(); onlyWrong=false; show("p-res"); result();
+}
+function result(){
+  const ok=S.order.map((_,i)=>right(i)), n=ok.filter(Boolean).length;
+  $("r-how").textContent=S.late?"Hết giờ nên bài đã được nộp tự động":"Đã hoàn thành nộp bài";
+  $("r-sc").textContent=(n/Q.length*100).toFixed(1).replace(/\.0$/,"");
+  $("r-line").textContent=`Đúng ${n}/55 câu · Thời gian làm bài ${fmt(S.used)}`;
+  const cnt=(c,t)=>{let a=0,b=0;S.order.forEach((_,i)=>{const q=it(i);if(q.c===c&&q.t===t){b++;a+=ok[i];}});return `${a} / ${b}`;};
+  $("r-th").innerHTML=`<tr><th></th>${Object.values(TN).map(x=>`<th>${x}</th>`).join("")}</tr>`;
+  $("r-tb").innerHTML=["1","2"].map(c=>`<tr><th>Chương ${c}</th>${Object.keys(TN).map(t=>`<td>${cnt(c,t)}</td>`).join("")}</tr>`).join("");
+  $("r-pal").innerHTML=ok.map((o,i)=>`<button data-i="${i}" class="${o?"ok":"no"}" aria-label="Câu ${i+1} ${o?"정답":"오답"}">${i+1}</button>`).join("");
+  $("b-wrong").textContent=onlyWrong?"Xem tất cả câu hỏi":"Chỉ xem câu sai";
+  $("r-list").innerHTML=S.order.map((_,i)=>{const q=it(i); if(onlyWrong&&ok[i]) return "";
+    const lab=o=>N[S.opt[i].indexOf(o)]+" "+esc(q.o[o]);
+    const mine=!filled(i)?"Chưa trả lời":q.t==="mc"?lab(S.ans[i]):esc(S.ans[i]);
+    const cor=q.t==="mc"?lab(q.a):q.t==="calc"?q.s.replace("-","−")+(q.u?" "+q.u:""):esc(q.a[0]);
+    return `<div class="rv${ok[i]?" ok":""}" id="rv${i}"><span class="badge b-star">Câu ${i+1} ${ok[i]?"정답":"오답"}</span><span class="badge b-ch">Chương ${q.c}</span><span class="badge b-type">${TN[q.t]}</span><div class="qtext">${q.q}</div><div class="mine">Bài làm của bạn: ${mine}</div><div>Đáp án đúng: <b class="cor">${cor}</b></div><div class="expl" style="margin-top:8px">${q.e}</div>${q.t==="short"&&filled(i)?`<button class="fix" data-f="${i}">${ok[i]?"틀린 답으로 바꾸기":"맞은 답으로 바꾸기"}</button>`:""}</div>`;}).join("");
+}
+$("e-body").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.ans[cur]=+b.dataset.o;save();go(cur);});
+$("e-pal").addEventListener("click",e=>{if(e.target.dataset.i)go(+e.target.dataset.i);});
+$("r-pal").addEventListener("click",e=>{const i=e.target.dataset.i;if(!i)return;if(!$("rv"+i)){onlyWrong=false;result();}$("rv"+i).scrollIntoView({block:"start"});});
+$("r-list").addEventListener("click",e=>{const f=e.target.dataset.f;if(f===undefined)return;S.fix[f]=!right(+f);save();result();});
+$("b-prev").onclick=()=>go(cur-1); $("b-next").onclick=next;
+$("b-flag").onclick=()=>{S.flag[cur]^=1;save();go(cur);};
+$("b-submit").onclick=ask; $("cf-no").onclick=closeCf; $("cf-yes").onclick=()=>submit(false);
+$("b-start").onclick=$("b-start2").onclick=start;
+$("b-again").onclick=()=>{show("p-guide");boot();};
+$("b-wrong").onclick=()=>{onlyWrong=!onlyWrong;result();};
+document.addEventListener("keydown",e=>{
+  if(!$("cf").classList.contains("hidden")){if(e.key==="Escape")closeCf();return;}
+  if($("p-exam").classList.contains("hidden")||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.id==="e-in"){if(e.key==="Enter"){e.preventDefault();next();}return;}
+  if(it(cur).t==="mc"&&/^[1-4]$/.test(e.key)){S.ans[cur]=S.opt[cur][e.key-1];save();go(cur);}
+  else if(e.key==="ArrowRight"&&cur<Q.length-1)go(cur+1); else if(e.key==="ArrowLeft"&&cur>0)go(cur-1);
+});
+function boot(){
+  const s=load(), b=$("b-resume"); b.classList.add("hidden"); $("b-start").textContent="Bắt đầu làm bài ▶"; if(!s)return;
+  b.classList.remove("hidden"); $("b-start").textContent="Bắt đầu lại ▶";
+  if(s.done){b.textContent="Xem lại kết quả bài thi trước";b.onclick=()=>{S=s;onlyWrong=false;show("p-res");result();};}
+  else if(s.end>Date.now()){b.textContent=`Tiếp tục bài thi đang làm (còn khoảng ${Math.ceil((s.end-Date.now())/60000)} phút)`;b.onclick=()=>{S=s;const f=S.ans.findIndex((_,i)=>!filled(i));run(f<0?0:f);};}
+  else{b.textContent="Xem kết quả của bài đã hết giờ";b.onclick=()=>{S=s;submit(true);};}
+}
+boot();
+</script>
+</body></html>

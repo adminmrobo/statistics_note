@@ -43,8 +43,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="citation_title" content="两个群体的假设检验 — 吸烟者肺损伤（独立样本）与免疫前后（配对样本）"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/20">
 <meta name="dc.title" content="两个群体的假设检验 — 吸烟者肺损伤（独立样本）与免疫前后（配对样本）"><meta name="dc.creator" content="Ahn Sangsun"><meta name="dc.date" content="2026-11-20"><meta name="dc.language" content="ko">
 <meta name="dcterms.isPartOf" content="偶然的科学统计学 · 第 5 章 统计假设检验">
-<meta property="og:title" content="两个群体的假设检验 — 吸烟者肺损伤（独立样本）与免疫前后（配对样本）"><meta property="og:description" content="《偶然的科学统计学》3.4：单一群体与两个群体的估计，独立样本与配对样本的区别，以吸烟者与非吸烟者肺损伤数据的方差齐性检验与独立样本 t 检验、免疫前后配对样本 t 检验，通过读取结果表进行讲解"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch05/3-4_two_sample_tests.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch05/assets/og_3_4.png">
-<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch05/3-4_two_sample_tests.html">
+<meta property="og:title" content="两个群体的假设检验 — 吸烟者肺损伤（独立样本）与免疫前后（配对样本）"><meta property="og:description" content="《偶然的科学统计学》3.4：单一群体与两个群体的估计，独立样本与配对样本的区别，以吸烟者与非吸烟者肺损伤数据的方差齐性检验与独立样本 t 检验、免疫前后配对样本 t 检验，通过读取结果表进行讲解"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch05/3-4_two_sample_tests.zh.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch05/assets/og_3_4.png">
+<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch05/3-4_two_sample_tests.zh.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>:root{
@@ -341,16 +341,15 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </style>
 
 
-<link rel="alternate" hreflang="ko" href="3-4_two_sample_tests.html"><link rel="alternate" hreflang="en" href="3-4_two_sample_tests.en.html"><link rel="alternate" hreflang="zh-CN" href="3-4_two_sample_tests.zh.html"><link rel="alternate" hreflang="ja" href="3-4_two_sample_tests.ja.html"><link rel="alternate" hreflang="uz" href="3-4_two_sample_tests.uz.html"><link rel="alternate" hreflang="ru" href="3-4_two_sample_tests.ru.html"><link rel="alternate" hreflang="vi" href="3-4_two_sample_tests.vi.html"><link rel="alternate" hreflang="x-default" href="3-4_two_sample_tests.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head><body>
+
+<link rel="stylesheet" href="../assets/lifecase/lifecase.css" id="lc-css"><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="3-4_two_sample_tests.html"><link rel="alternate" hreflang="en" href="3-4_two_sample_tests.en.html"><link rel="alternate" hreflang="zh-CN" href="3-4_two_sample_tests.zh.html"><link rel="alternate" hreflang="ja" href="3-4_two_sample_tests.ja.html"><link rel="alternate" hreflang="uz" href="3-4_two_sample_tests.uz.html"><link rel="alternate" hreflang="ru" href="3-4_two_sample_tests.ru.html"><link rel="alternate" hreflang="vi" href="3-4_two_sample_tests.vi.html"><link rel="alternate" hreflang="x-default" href="3-4_two_sample_tests.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="章节快速导航">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>假设检验 3.4</a>
-  <div class="links"><a href="#three">三句话总结</a><a href="#cast">人物</a><a href="#why">为什么</a><a href="#map">整体图景</a><a href="##lv1">① 两个群体的估计</a><a href="##lv2">② 独立 vs 配对</a><a href="##lv3">③ 吸烟者案例</a><a href="##lv4">④ 读懂结果表</a><a href="##lv5">⑤ 免疫前后案例</a><a href="#duel">对决</a><a href="#sum">总结</a><a href="#outro">结尾</a><a href="#kg">知识索引</a><a href="#export">导出包</a></div>
+  <div class="links"><a href="#three">三句话总结</a><a href="#cast">登场人物</a><a href="#story">今日故事</a><a href="#why">为什么</a><a href="#map">全景图</a><a href="##lv1">① 两组的估计</a><a href="##lv2">② 独立 vs 配对</a><a href="##lv3">③ 吸烟者案例</a><a href="##lv4">④ 读懂结果表</a><a href="##lv5">⑤ 免疫前后案例</a><a href="#duel">对决</a><a href="#life">生活案例</a><a href="#sum">总结</a><a href="#outro">结尾</a><a href="#kg">知识索引</a><a href="#export">打包</a></div>
 </nav>
-<header class="cover" id="cover" role="img" aria-label="两组实验记录板前的四个角色（替代图）">
-  <div class="row"><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"></div>
-  <span class="cover-chip">偶然的科学统计学 · 第5章 统计假设检验 · 3.4</span>
+<header class="cover" id="cover" role="img" aria-label="两组假设检验 — 独立还是配对？ — 讲解团队、学员、助教齐聚的封面"><img class="cv" src="assets/cover_3-4_two_sample_tests.webp" alt="">
 </header>
 <header class="hero" id="top">
   <div class="wrap hero-grid">
@@ -361,7 +360,7 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
       <p class="lead">比较 10 名吸烟者和 10 名非吸烟者这样<b>不同的人</b>时用独立样本 t 检验；比较同一 10 人<b>免疫 4 周前后</b>时用配对样本 t 检验。也会学习如何按顺序读懂统计软件输出的结果表（方差齐性检验 → t 检验）。</p>
       <section class="kpis" aria-label="数字概览"><div class="kpi g"><b>两个群体的估计</b><span>均值差、比例差</span></div><div class="kpi a"><b>独立 vs 配对</b><span>数据收集方式</span></div><div class="kpi m"><b>吸烟者肺损伤</b><span>方差齐性检验 + 独立样本 t</span></div><div class="kpi b"><b>读懂结果表</b><span>该看哪一行</span></div><div class="kpi r"><b>免疫前后 4 周</b><span>配对样本 t 检验</span></div></section>
     </div>
-    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>比较两组时先问"怎么收集的"。是不同的人，还是同一个人的前后？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>我来直接算一遍，让你看清结果表里的数字从哪里来。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>同一个人的前后数据，如果当作独立样本来算会怎样？</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>均值不同就是不同吧，为什么还需要检验？</p></div></div></div></div>
+    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>比较两组时先问"怎么收集的"。是不同的人，还是同一个人的前后？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>我来直接算一遍，让你看清结果表里的数字从哪里来。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>同一个人的前后数据，如果当作独立样本来算会怎样？</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>均值不同就是不同吧，为什么还需要检验？</p></div></div></div></div>
   </div>
 </header>
 <section class="level" id="three">
@@ -373,14 +372,29 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </section>
 <section class="level" id="cast">
 <div class="wrap">
-<h2>登场人物与本页用法</h2><div class="cast">
-    <div style="border-top-color:var(--c-doc)"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>实验室负责人，也是亲切的老师。带着大家逐行把例题算完。</p></div>
-    <div style="border-top-color:var(--c-asst)"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><b style="color:var(--c-asst)">助手（Haru）</b><p>替看不懂公式的读者逐个符号发问，并负责汇报计算结果。</p></div>
-    <div style="border-top-color:var(--c-fly)"><img data-who="fly" data-mood="clip" data-img="fly_e10" alt="" aria-hidden="true"><b style="color:var(--c-fly)">果蝇研究员</b><p>持怀疑态度的一方。“真的是这样吗？点这个看看。”</p></div>
-    <div style="border-top-color:var(--c-robo)"><img data-who="robo" data-mood="smile" data-img="robo_e13" alt="" aria-hidden="true"><b style="color:var(--c-robo)">算盘宝</b><p>急于下结论的一方。像“AI给出的答案”一样，需要复核。</p></div>
-  </div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
+<h2>登场人物与本页用法</h2><div class="lc-castwrap">
+<div class="lc-grp"><h4>讲解的人 — 解说团队</h4><div class="lc-cast">
+<div class="lc-doc"><img class="lc-av" data-lc="doc_e08" alt="" aria-hidden="true"><b>博士</b><p>研究室负责人。负责原理与定理。一步步讲清“数字背后的理由”。</p></div>
+<div class="lc-robo"><img class="lc-av" data-lc="robo_e01" alt="" aria-hidden="true"><b>算盘宝</b><p>计算担当解说员。像算盘一样快速给出数字，但有时太急，会被复核。</p></div>
+<div class="lc-fly"><img class="lc-av" data-lc="fly_e08" alt="" aria-hidden="true"><b>果蝇研究员</b><p>反例担当解说员。用“真的是这样吗？”来指出陷阱与注意事项。</p></div></div></div>
+<div class="lc-grp"><h4>学习的人 — 学员</h4><div class="lc-cast">
+<div class="lc-asst"><img class="lc-av" data-lc="asst_e01" alt="" aria-hidden="true"><b>哈鲁</b><p>在街角咖啡店打工。从销售和客流数据里提出问题。</p></div>
+<div class="lc-sia"><img class="lc-av" data-lc="sia_e01" alt="" aria-hidden="true"><b>西娅</b><p>投资社团总务。对股票、币圈、民调数字很感兴趣。</p></div>
+<div class="lc-moa"><img class="lc-av" data-lc="moa_e01" alt="" aria-hidden="true"><b>茉雅</b><p>保健专业。带来医院、健康、工厂实验的数据。</p></div></div></div>
+<div class="lc-grp"><h4>帮忙的人 — 助教</h4><div class="lc-cast">
+<div class="lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><b>X1</b><p>资料收集担当。从问卷、公共数据、API 收集资料。</p></div>
+<div class="lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><b>X2</b><p>模拟担当。运行动态图表，展示数字如何变化。</p></div>
+<div class="lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><b>X3</b><p>复核担当。最后检查计算与结论是否正确，并找出陷阱。</p></div></div></div>
+</div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
 </div>
 </section>
+<section class="level lc-sec" id="story"><div class="wrap">
+<h2>今日故事 — A/B 测试结果汇报</h2>
+<p class="lc-place">📍 初创公司实习会议室</p>
+<div class="lc-scene"><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e13" alt="" aria-hidden="true"><div><b class="lc-name">西娅<small>学员</small></b><p>实习公司说按钮颜色改为 B 方案后转化率更高。可以直接改吗？</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>B 高就选 B！</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>两组是独立的，还是同一批人前后测？检验完全不同。</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>我准备了吸烟者与非吸烟者（独立）、免疫前后（配对）以及 A/B 转化率。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>两组比较的关键是“有没有配对”。</p></div></div></div>
+<div class="lc-mission"><b>今日任务——用动态图表确认的 4 个现实案例</b><ol><li><a href="#life-1">吸烟者与非吸烟者的肺功能 — 独立样本 t 检验</a> <span class="lc-tag">独立样本</span></li><li><a href="#life-2">免疫 4 周前后 — 同一批人两次</a> <span class="lc-tag">配对样本</span></li><li><a href="#life-3">把同样的数据误当独立样本分析</a> <span class="lc-tag">分析失误</span></li><li><a href="#life-4">A/B 测试 — 每天变化的转化率</a> <span class="lc-tag">比率比较</span></li></ol>
+<p>读完正文各步骤后，可在下方 <a href="#life">生活案例</a> 中直接看图表运动。可以播放、暂停、回放，也能拖动条形到想看的场景。</p></div>
+</div></section>
 <section class="level" id="why">
 <div class="wrap">
 <h2>为什么学这个主题</h2>
@@ -401,7 +415,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="pair"><div><div class="tag fly">用日常来比喻</div><p>用少数拼图碎片推测整幅画面就是估计。把两幅拼图并排放，找出不同之处就是两个群体的估计。</p></div><div><div class="tag nn">用统计学来看</div><p>统计学的估计是利用样本数据掌握总体特征的过程。<b>单一群体</b>中用样本均值、样本比例估计总体均值、总体比例，比起单一数值，给出置信区间更准确。<b>两个群体</b>中用均值差、比例差估计总体间的差异，同样用置信区间给出差异范围。</p></div></div>
 <figure class="fig"><div class="tw"><table class="tb"><tr><th></th><th>单一群体</th><th>两个群体</th></tr><tr><td>估计对象</td><td>总体均值 μ，总体比例 p</td><td>均值差 μ₁ − μ₂，比例差 p₁ − p₂</td></tr><tr><td>点估计</td><td>x̄, p̂</td><td>x̄₁ − x̄₂, p̂₁ − p̂₂</td></tr><tr><td>区间估计</td><td>x̄ ± t × s/√n</td><td>(x̄₁ − x̄₂) ± t × 标准误（差）</td></tr><tr><td>例</td><td>巴老师的平均长度 (3.2)</td><td>吸烟者 vs 非吸烟者肺损伤（今天）</td></tr></table></div><figcaption><b>[图1]</b> 总体与样本 · [图2] 置信区间与参数 · [图3] 两个群体的统计估计</figcaption></figure>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>从一组到两组 — 差异的分布</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>两组均值差（x̄₁ − x̄₂）模拟 2,000 次。真实差为 0 时集中在 0 附近。</p></div></div></div><figure class="lc-fig"><canvas aria-label="从一组到两组 — 差异的分布"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "sum", "of": [{"t": "mean", "n": 30, "of": {"t": "norm", "m": 80, "s": 9}}, {"t": "mean", "n": 30, "of": {"t": "norm", "m": 80, "s": 9}, "mul": -1}]}, "n": 2000, "bins": [-8, 8, 40], "xl": "x̄₁ − x̄₂", "obs": {"v": 5.2, "side": "two", "c": 0, "label": "观测差异"}, "h": 290}</script></figure></div><p class="lc-take"><b>要点</b> 两组检验 = 用均值差的分布来判断。</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -415,7 +432,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="tw"><table class="tb"><tr><th></th><th>独立样本 t 检验</th><th>配对样本 t 检验</th></tr><tr><td>定义</td><td>比较两个独立样本群体的均值</td><td>比较相互对应的两个样本群体的均值差</td></tr><tr><td>目的</td><td>两组之间是否存在显著差异</td><td>相互对应的两组之间是否存在显著差异</td></tr><tr><td>假设</td><td>两组独立、正态分布、方差齐性</td><td>成对差值服从正态分布</td></tr><tr><td>例</td><td>100 名男性与 100 名女性的平均身高</td><td>用药前后的体重变化</td></tr></table></div>
 <figure class="fig"><div class="flow"><span class="s on">两个群体的均值比较</span><span class="s">是同一对象的配对吗？</span><span class="s on">是 → 配对样本 t（差值均值 vs 0）</span><span class="s on">否 → 方差齐性检验</span><span class="s">p &gt; 0.05 → 独立样本 t（方差齐）</span><span class="s">p ≤ 0.05 → Welch t</span></div><figcaption><b>[图4]</b> 两个群体的估计：均值比较 — 如何选择检验</figcaption></figure>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>独立样本与配对样本 — 有配对时</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>同样 20 人的前后测量。</p></div></div></div><figure class="lc-fig"><canvas aria-label="独立样本与配对样本 — 有配对时"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "paired", "d": {"t": "norm", "m": 50, "s": 12}, "n": 20, "eff": 3, "esd": 4, "yl": "测量值", "dg": 2, "seed": 29}</script></figure></div><p class="lc-take"><b>要点</b> 有配对时，用差值来做检验。</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -424,12 +444,15 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="lvhead"><div class="hexno">3<small>吸烟</small></div><div><h2>独立的两组均值比较 — 吸烟者与非吸烟者的肺损伤</h2><p class="sub"><span class="lvtag g">方法：方差齐性检验 → 独立样本 t</span><span class="lvtag">现场：健康体检比较</span></p></div></div>
 <div class="sec-h"><b>3-1</b><h3>Summary</h3></div>
 <div class="whymath"><div class="why"><h4>为什么用这种方法</h4><p><b>问题情境</b>：两组的平均值相差8.2。这个差异是偶然（样本波动）造成的吗？</p><p><b>解法</b> — 用差值除以"差值的标准误"得到 t 来判定。若两组方差相同，则用合并方差 s<sub>p</sub>² 求标准误。</p><p class="easy"><b>简单来说</b> — 量一量两个均值之间的距离相当于几个波动。</p></div>
-<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>t = (x̄₁ − x̄₂) ÷ (s<sub>p</sub> √(1/n₁ + 1/n₂)) 中的 s<sub>p</sub> 是什么？</p></div></div><p>合并标准差：s<sub>p</sub>² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] ÷ (n₁ + n₂ − 2)。是两组方差的加权平均。</p><p><b>代入数字算一次</b> — s₁ = 5.945，s₂ = 7.322，各 10 人：s<sub>p</sub>² = (9 × 35.34 + 9 × 53.61) ÷ 18 = 44.48 → s<sub>p</sub> = 6.669。标准误 = 6.669 × √0.2 = 2.983。t = (43.3 − 51.5) ÷ 2.983 = <b>−2.749</b>。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>均值差 8.2 约为波动 2.98 的 2.7 倍，所以显著！</p></div></div></div></div>
+<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>t = (x̄₁ − x̄₂) ÷ (s<sub>p</sub> √(1/n₁ + 1/n₂)) 中的 s<sub>p</sub> 是什么？</p></div></div><p>合并标准差：s<sub>p</sub>² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] ÷ (n₁ + n₂ − 2)。是两组方差的加权平均。</p><p><b>代入数字算一次</b> — s₁ = 5.945，s₂ = 7.322，各 10 人：s<sub>p</sub>² = (9 × 35.34 + 9 × 53.61) ÷ 18 = 44.48 → s<sub>p</sub> = 6.669。标准误 = 6.669 × √0.2 = 2.983。t = (43.3 − 51.5) ÷ 2.983 = <b>−2.749</b>。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>均值差 8.2 约为波动 2.98 的 2.7 倍，所以显著！</p></div></div></div></div>
 <div class="sec-h"><b>3-2</b><h3>Case</h3></div>
 <div class="prob"><div class="ph"><span class="k">案例</span>按是否吸烟比较肺破坏数值</div><div class="pb"><p>测量了 10 名非吸烟者与 10 名吸烟者的肺破坏（损伤）数值。在显著性水平 5% 下检验吸烟者与非吸烟者的肺损伤程度是否存在差异。</p><div class="given"><span>非吸烟者：51, 44, 30, 42, 42, 48, 41, 46, 40, 49</span><span>吸烟者：54, 53, 48, 49, 38, 53, 50, 65, 46, 59</span></div></div></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dots&quot;, &quot;title&quot;: &quot;肺破坏数值&quot;, &quot;groups&quot;: [{&quot;l&quot;: &quot;非吸烟者&quot;, &quot;v&quot;: [51, 44, 30, 42, 42, 48, 41, 46, 40, 49]}, {&quot;l&quot;: &quot;吸烟者&quot;, &quot;v&quot;: [54, 53, 48, 49, 38, 53, 50, 65, 46, 59]}], &quot;grand&quot;: true, &quot;h&quot;: 250}' aria-label="肺破坏数值"></canvas></div><figcaption><b>[图5]</b> 两组的肺损伤数值</figcaption></figure>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>吸烟者与非吸烟者 — 独立样本 t</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>各 40 人。</p></div></div></div><figure class="lc-fig"><canvas aria-label="吸烟者与非吸烟者 — 独立样本 t"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "groups", "groups": [{"d": {"t": "norm", "m": 78, "s": 9}, "n": 40, "label": "吸烟者"}, {"d": {"t": "norm", "m": 84, "s": 9}, "n": 40, "label": "非吸烟者"}], "yl": "肺功能评分", "dg": 1, "seed": 31}</script></figure></div><p class="lc-take"><b>要点</b> 不同的人 = 独立样本。</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -454,7 +477,10 @@ print(stats.levene(non, smk, center=&quot;mean&quot;))      # F = 0.269, p = 0.6
 print(stats.ttest_ind(non, smk))                  # t = -2.749, p = 0.013 (假设方差相等)
 print(stats.ttest_ind(non, smk, equal_var=False)) # Welch</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>等方差检验 — 方差比 F</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>若两组方差相同，则 S₁²/S₂² ~ F(39, 39)。观测 1.3。</p></div></div></div><figure class="lc-fig"><canvas aria-label="等方差检验 — 方差比 F"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "fdist", "d1": 39, "d2": 39}, "n": 2000, "bins": [0, 3, 40], "xl": "方差比", "obs": {"v": 1.3, "side": "right", "label": "观测", "note": "单侧尾部约 21% → 双侧约 0.42，保持等方差假设"}, "h": 290}</script></figure></div><p class="lc-take"><b>要点</b> 先用 Levene 或 F 检验确认等方差，再选择 t 检验的公式。</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -464,7 +490,7 @@ print(stats.ttest_ind(non, smk, equal_var=False)) # Welch</code></pre></div></de
 <div class="sec-h"><b>4-1</b><h3>Summary</h3></div>
 <p>与独立样本 t 检验一样检验两个群体的总体均值是否相同。但两组样本是<b>同一对象</b>，因此不做方差齐性检验，而是计算每人的<b>差值（前 − 后）</b>，看其均值是否为 0。</p>
 <div class="whymath"><div class="why"><h4>为什么用这种方法</h4><p><b>问题情境</b> — 每人原始数值从 35 到 68 差异很大。这种个体差异掩盖了变化。</p><p><b>解法</b> — 计算每人的前后差 d，个体差异即被消除。t = d̄ ÷ (s<sub>d</sub>/√n)，自由度 n − 1。</p><p class="easy"><b>简单来说</b> — 每人与自己比较。</p></div>
-<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>差值怎么计算？</p></div></div><p>前 − 后：−4, 6, −5, −3, −2, −7, −7, −4, −4, −11 → 平均 d̄ = <b>−4.1</b>，标准差 s<sub>d</sub> = 4.383，标准误 4.383 ÷ √10 = 1.386，t = −4.1 ÷ 1.386 = <b>−2.958</b>。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>十人中有九人上升，所以显著！</p></div></div></div></div>
+<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>差值怎么计算？</p></div></div><p>前 − 后：−4, 6, −5, −3, −2, −7, −7, −4, −4, −11 → 平均 d̄ = <b>−4.1</b>，标准差 s<sub>d</sub> = 4.383，标准误 4.383 ÷ √10 = 1.386，t = −4.1 ÷ 1.386 = <b>−2.958</b>。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>十人中有九人上升，所以显著！</p></div></div></div></div>
 <div class="sec-h"><b>4-2</b><h3>Case</h3></div>
 <div class="prob"><div class="ph"><span class="k">案例</span>免疫前后健康状态比较</div><div class="pb"><p>比较同 10 人免疫 4 周前与 4 周后的健康状态分数。在 5% 显著性水平下用配对样本 t 检验判断免疫前后状态是否相同。</p><div class="given"><span>4 周前：55, 35, 64, 38, 67, 58, 51, 60, 45, 68</span><span>4 周后：59, 29, 69, 41, 69, 65, 58, 64, 49, 79</span></div></div></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;pairs&quot;, &quot;title&quot;: &quot;免疫 4 周前 → 4 周后&quot;, &quot;a&quot;: [55, 35, 64, 38, 67, 58, 51, 60, 45, 68], &quot;b&quot;: [59, 29, 69, 41, 69, 65, 58, 64, 49, 79], &quot;la&quot;: &quot;4周前（平均 54.1）&quot;, &quot;lb&quot;: &quot;4周后（平均 58.2）&quot;, &quot;h&quot;: 260}' aria-label="免疫 4 周前 → 4 周后"></canvas></div><figcaption><b>[图7]</b> 10 人的前后变化（绿色 = 上升，红色 = 下降）</figcaption></figure>
@@ -479,15 +505,59 @@ post = [59, 29, 69, 41, 69, 65, 58, 64, 49, 79]
 print(stats.ttest_rel(pre, post))   # t = -2.958, p = 0.016
 print(stats.ttest_ind(pre, post))   # (错误的分析) t = -0.687, p = 0.501</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>免疫 4 周前后 — 配对样本 t</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>30 人的前后测量。</p></div></div></div><figure class="lc-fig"><canvas aria-label="免疫 4 周前后 — 配对样本 t"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "paired", "d": {"t": "norm", "m": 50, "s": 12}, "n": 30, "eff": 3, "esd": 4, "yl": "免疫数值", "dg": 2, "seed": 37}</script></figure></div><p class="lc-take"><b>要点</b> 去掉个体差异，小效应也能看出来。</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
 <section class="level" id="duel">
 <div class="wrap">
-<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 把免疫前后数据错当成独立样本 t 检验，p 值是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与实际 p 值的差距（越小越胜）</span><span class="lvtag">实验室：同样的数据，不同的检验</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">配对样本 t 检验的 p 值是 0.016。如果把同样的 20 个数字当作"两个不同的群体"做独立样本 t 检验，p 值是多少？</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："大约 0.5"</b><p>"每人原始差异很大，效果会被掩盖吧。"</p><span class="lvtag">预测 0.5</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝："就是 0.016"</b><p>"数字一样，p 值也一样吧！"</p><span class="lvtag">预测 0.016</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">同样数据按独立样本 t 检验（假设方差相等）计算 · 平手范围 ±0.03。</p></div></div>
+<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 把免疫前后数据错当成独立样本 t 检验，p 值是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与实际 p 值的差距（越小越胜）</span><span class="lvtag">实验室：同样的数据，不同的检验</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">配对样本 t 检验的 p 值是 0.016。如果把同样的 20 个数字当作"两个不同的群体"做独立样本 t 检验，p 值是多少？</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："大约 0.5"</b><p>"每人原始差异很大，效果会被掩盖吧。"</p><span class="lvtag">预测 0.5</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝："就是 0.016"</b><p>"数字一样，p 值也一样吧！"</p><span class="lvtag">预测 0.016</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">同样数据按独立样本 t 检验（假设方差相等）计算 · 平手范围 ±0.03。</p></div></div>
 </div>
 </section>
+<section class="level lc-sec" id="life"><div class="wrap">
+<h2>实际生活动画案例 — 用动态图表观看</h2>
+<p class="lc-lead">学员提问后，助教准备资料，解说团队（博士、算盘宝、果蝇研究员）进行讲解。图表在进入视野时会自动播放，也能用下方的条形前后切换场景。数字仅为说明用的示例值。</p>
+<article class="lcase" id="life-1">
+<header><span class="lc-no">案例 1</span><h3>吸烟者与非吸烟者的肺功能 — 独立样本 t 检验</h3><span class="lc-tag">独立样本</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>两组的肺功能评分均值不同吗？</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>把吸烟者 40 人、非吸烟者 40 人画成点，比较均值。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>是不同的人，所以用独立样本 t 检验。两组的离散度都要用上。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>先看等方差检验（Levene），再选公式（合并方差 / Welch）。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="吸烟者与非吸烟者的肺功能 — 独立样本 t 检验动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "groups", "groups": [{"d": {"t": "norm", "m": 78, "s": 9}, "n": 40, "label": "吸烟者"}, {"d": {"t": "norm", "m": 84, "s": 9}, "n": 40, "label": "非吸烟者"}], "yl": "肺功能评分", "dg": 1, "beats": [[0, "点不断累积"], [0.65, "均值线与 t、p 值"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 两组不同的人，用独立样本 t 检验来比较。</p>
+</article><article class="lcase" id="life-2">
+<header><span class="lc-no">案例 2</span><h3>免疫 4 周前后 — 同一批人两次</h3><span class="lc-tag">配对样本</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>同一批人前后怎么比较？</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>把 30 人的前后数值用线连起来。绿色是上升的人，红色是下降的人。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>把每人的差值（后 − 前）当作一组数据做 t 检验。去掉个体差异后会更灵敏。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>大多数线都向上走了！</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="免疫 4 周前后 — 同一批人两次动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "paired", "d": {"t": "norm", "m": 50, "s": 12}, "n": 30, "eff": 3, "esd": 4, "yl": "免疫数值", "dg": 2, "beats": [[0, "一人一人连起前后"], [0.85, "配对 t 与 p 值"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 成对数据先算差值，再做配对样本 t 检验。</p>
+</article><article class="lcase" id="life-3">
+<header><span class="lc-no">案例 3</span><h3>把同样的数据误当独立样本分析</h3><span class="lc-tag">分析失误</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>如果把前面的前后数据当两组处理呢？</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>同样的分布（均值 50 vs 53，标准差 12），却当作两组各 30 人的独立样本来检验。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>个体差异（标准差 12）仍然保留，差值 3 被淹没。p 值会变得很大。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>数据一样，结论却翻转了！</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="把同样的数据误当独立样本分析动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "groups", "groups": [{"d": {"t": "norm", "m": 50, "s": 12}, "n": 30, "label": "前"}, {"d": {"t": "norm", "m": 53, "s": 12.5}, "n": 30, "label": "后"}], "yl": "免疫数值", "dg": 1, "seed": 23, "beats": [[0, "前后分开画点"], [0.65, "p 值变大 — 漏掉了差异"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 忽略数据结构（配对）会大大降低检验力。</p>
+</article><article class="lcase" id="life-4">
+<header><span class="lc-no">案例 4</span><h3>A/B 测试 — 每天变化的转化率</h3><span class="lc-tag">比率比较</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e09" alt="" aria-hidden="true"><div><b class="lc-name">西娅<small>学员</small></b><p>B 方案连续几天领先，什么时候下结论？</p></div></div><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>每天更新 A·B 的累计转化率。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>早期领先可能只是偶然。等达到事先定好的样本量，再做两比率检验。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>边看结果边每天检验、一看到显著就停，第一类错误会变大。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="A/B 测试 — 每天变化的转化率动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["A 方案", "B 方案"], "frames": [[3.0, 4.5], [3.4, 3.9], [3.2, 3.8], [3.3, 3.9], [3.25, 3.85], [3.2, 3.82]], "labels": ["第 1 天（各 200 人）", "第 3 天", "第 5 天", "第 7 天", "第 10 天", "第 14 天（各 5,000 人）"], "unit": "转化率 %", "suf": "%", "dg": 2, "ymax": 6, "colors": ["#5f6479", "#118a5a"], "beats": [[0, "第 1 天：B 看似大幅领先"], [0.5, "随着天数增加，差距在缩小"], [0.9, "第 14 天：3.20% vs 3.82%"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 比率比较也要事先确定样本量再检验。</p>
+</article>
+</div></section>
 <section class="level" id="sum">
 <div class="wrap">
 <h2>总结——何时用什么</h2>
@@ -497,8 +567,8 @@ print(stats.ttest_ind(pre, post))   # (错误的分析) t = -0.687, p = 0.501</c
 </section>
 <section class="level" id="outro">
 <div class="wrap">
-<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士在总结，果蝇研究员抱着胳膊，算盘宝有些尴尬的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" data-img="fly_e16" data-face="right" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="robo" data-mood="blush" data-img="robo_e14" data-face="left" style="left:52%;height:56%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三句话。<br>① 不同的群体 → 独立样本 t，同一对象的配对 → 配对样本 t。<br>② 独立样本要先用方差齐性检验来决定读哪一行。<br>③ 配对样本比较的是差值的均值与 0。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="blush" data-img="robo_e14" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>同样的数字，p 值从 0.016 变成 0.50……选错检验，效果就会消失。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" data-img="fly_e16" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>首先要问数据是怎么收集的。</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>下一节 3.5 将介绍一次比较三个以上群体的方差分析。</p></div></div>
-</div>
+<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士在总结，果蝇研究员抱着胳膊，算盘宝有些尴尬的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" data-img="fly_e16" data-face="right" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="robo" data-mood="blush" data-img="robo_e14" data-face="left" style="left:52%;height:56%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三句话。<br>① 不同的群体 → 独立样本 t，同一对象的配对 → 配对样本 t。<br>② 独立样本要先用方差齐性检验来决定读哪一行。<br>③ 配对样本比较的是差值的均值与 0。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="blush" data-img="robo_e14" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>同样的数字，p 值从 0.016 变成 0.50……选错检验，效果就会消失。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" data-img="fly_e16" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>首先要问数据是怎么收集的。</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>下一节 3.5 将介绍一次比较三个以上群体的方差分析。</p></div></div>
+<div class="lc-hook"><div class="lc-tl">下一个故事预告</div><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e13" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>超过两组时，要做多次 t 检验吗？</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>不行。下一篇方差分析会讲原因。</p></div></div></div></div>
 </section>
 <section class="level" id="kg">
 <div class="wrap">
@@ -521,7 +591,7 @@ print(stats.ttest_ind(pre, post))   # (错误的分析) t = -0.687, p = 0.501</c
 <div class="wrap">
   <h2>本体·文献包 — 带走本页的知识</h2>
   <section class="kpis" id="exk"></section>
-  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p><span id="exsay"></span></p></div></div>
+  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p><span id="exsay"></span></p></div></div>
   <h3>引用本页</h3>
   <div class="ctrl"><button class="chip ex-cf" data-f="txt" aria-pressed="true">普通文本</button><button class="chip ex-cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="chip ex-cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt" id="excopy">复制</button></div>
   <div class="citebox" id="excite"></div>
@@ -1112,4 +1182,4 @@ Duel({el:'#duelBox',scaleMax:0.6,digits:3,higherIsBetter:false,drawMargin:0.03,l
 LabStart();
 })();
 </script>
-</body></html>
+<script src="../assets/lifecase/lc_sprites.js"></script><script src="../assets/lifecase/lifeanim.js"></script></body></html>

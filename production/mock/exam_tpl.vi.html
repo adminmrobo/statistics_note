@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "exam_tpl.html", "en": "exam_tpl.en.html", "zh": "exam_tpl.zh.html", "ja": "exam_tpl.ja.html", "uz": "exam_tpl.uz.html", "ru": "exam_tpl.ru.html", "vi": "exam_tpl.vi.html"}, "cur": "vi", "auto": true, "key": "statistics_note_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử thực chiến 55 câu · 40 phút — Khoa học Ngẫu nhiên: Thống kê học Chương 1·2</title>
+<meta name="description" content="Đề thi thử thực chiến 55 câu trong 40 phút cho Thống kê học Chương 1·2 và hướng dẫn lưu ý khi thi trực tuyến">
+<meta property="og:title" content="Đề thi thử thực chiến 55 câu · 40 phút — Khoa học Ngẫu nhiên: Thống kê học Chương 1·2">
+<meta property="og:description" content="Đề thi thử thực chiến 55 câu trong 40 phút cho Thống kê học Chương 1·2 và hướng dẫn lưu ý khi thi trực tuyến">
+<meta property="og:image" content="https://adminmrobo.github.io/statistics_note/mock/assets/og_exam.png">
+<meta name="citation_author" content="Ahn Sangsun">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/Galmuri.css">
+<style>
+/*BASECSS*/
+a{color:var(--blue);}
+.top2{font-size:12px; margin-bottom:12px; display:flex; gap:14px; flex-wrap:wrap;}
+.lead2{font-size:13.5px; line-height:1.9;}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0;}
+.facts div{background:var(--panel2); border:2px solid var(--line); border-radius:8px; padding:10px; text-align:center; font-size:12px; color:var(--dim);}
+.facts b{display:block; font-size:19px; color:var(--amber); margin-bottom:2px;}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr;}}
+.startbtn{width:100%; padding:16px; font-size:17px; border:0; border-radius:8px; background:var(--pink); color:#0c1220; box-shadow:0 4px 0 #9c3f69; margin-top:6px;}
+.startbtn.sub{background:var(--blue); box-shadow:0 4px 0 #35529e;}
+.g{margin-top:18px; padding:18px;}
+.g h2{font-size:18px; color:var(--amber); margin-bottom:4px;}
+.g h3{font-size:15px; color:var(--blue); margin:20px 0 6px; padding-top:14px; border-top:2px dashed var(--line);}
+.g p,.g li{font-size:13.5px; line-height:1.95;}
+.g ul,.g ol{padding-left:22px; margin:6px 0;} .g li{margin:4px 0;}
+.g .tip{background:#332a14; border:2px solid var(--amber); border-radius:8px; padding:10px 12px; margin:10px 0;}
+.g .key{color:var(--green);}
+.g figure{margin:14px 0 4px;} .g figure img,.g figure svg{width:100%; height:auto; display:block; border:3px solid var(--line); border-radius:8px;}
+.g figcaption{font-size:12px; color:var(--dim); line-height:1.8; margin-top:6px;}
+.tw2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:center;}
+@media (max-width:640px){.tw2{grid-template-columns:minmax(0,1fr);}}
+#bar{position:sticky; top:0; z-index:20; background:var(--bg); padding:10px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+#clock{font-size:20px; color:var(--green); border:3px solid var(--line); border-radius:8px; background:var(--panel2); padding:5px 12px; font-variant-numeric:tabular-nums;}
+#clock.warn{color:var(--amber); border-color:var(--amber);} #clock.danger{color:var(--red); border-color:var(--red);}
+#bar .sp{flex:1;}
+.mini{padding:9px 14px; font-size:13px; border-radius:8px; border:3px solid var(--line); background:var(--panel2); color:var(--text);}
+.mini.go{border-color:var(--pink); color:var(--pink);} .mini[aria-pressed="true"]{border-color:var(--amber); color:var(--amber);}
+.mini:disabled{opacity:.4;}
+.opt.sel{border-color:var(--blue); background:#1a2340;}
+.navrow{display:flex; gap:10px; margin-top:18px; justify-content:space-between; flex-wrap:wrap;}
+.ansin{width:100%; font:inherit; font-size:17px; padding:12px 13px; background:#10141c; color:var(--text); border:3px solid var(--line); border-radius:8px; margin-top:14px;}
+.ansin:focus{outline:none; border-color:var(--blue);}
+.pal{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:6px; margin-top:10px;}
+.pal button{height:40px; border-radius:6px; border:2px solid var(--line); background:var(--panel); color:var(--dim); font-size:13px; position:relative;}
+.pal button.done{background:#1a2340; border-color:var(--blue); color:var(--text);}
+.pal button.cur{outline:3px solid var(--amber);} .pal button.flag::after{content:"★"; position:absolute; top:-5px; right:-2px; color:var(--amber); font-size:12px;}
+.pal button.ok{background:#16302a; border-color:var(--green); color:var(--green);} .pal button.no{background:#331b1e; border-color:var(--red); color:var(--red);}
+#cf{position:fixed; inset:0; background:rgba(5,8,14,.75); z-index:40; display:flex; align-items:center; justify-content:center; padding:16px;}
+#cf>div{padding:20px; max-width:420px; width:100%; font-size:14px; line-height:1.9;}
+.typetb{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;} .typetb td,.typetb th{border:1px solid var(--line); padding:7px; text-align:center;} .typetb th{color:var(--amber); background:var(--panel2);}
+.rv{background:var(--panel2); border:2px solid var(--line); border-left:7px solid var(--red); border-radius:8px; padding:12px; margin:10px 0; font-size:13.5px; line-height:1.85;}
+.rv.ok{border-left-color:var(--green);} .rv .mine{color:var(--dim); font-size:12.5px;} .rv .cor{color:var(--amber);}
+.rv .fix{margin-top:8px; font-size:12px; padding:6px 10px; border:2px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text);}
+.pdfl a{display:inline-block; margin:4px 8px 4px 0; padding:9px 13px; border:3px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--text); text-decoration:none; font-size:13px;}
+.foot{text-align:center; color:var(--dim); font-size:11px; margin-top:24px; line-height:1.8;}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="exam_tpl.html"><link rel="alternate" hreflang="en" href="exam_tpl.en.html"><link rel="alternate" hreflang="zh-CN" href="exam_tpl.zh.html"><link rel="alternate" hreflang="ja" href="exam_tpl.ja.html"><link rel="alternate" hreflang="uz" href="exam_tpl.uz.html"><link rel="alternate" hreflang="ru" href="exam_tpl.ru.html"><link rel="alternate" hreflang="vi" href="exam_tpl.vi.html"><link rel="alternate" hreflang="x-default" href="exam_tpl.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body><div class="wrap">
+<div class="top2"><a href="../index.html">← Mục lục toàn bộ Khoa học Ngẫu nhiên: Thống kê học</a><a href="index.html">Đề luyện tập 100 câu</a></div>
+
+<section id="p-guide">
+  <div class="pxbox">
+    <div class="hero0" id="scr-title"><div class="hero"><img src="assets/cover_mock.jpg" alt="Những người trong phòng thí nghiệm quây quanh bảng có vẽ đồ thị thống kê"><div class="glow"></div>
+      <div class="ttl"><h1><span class="p">Đề thi thử thực chiến</span> · <span class="b">55 câu 40 phút</span></h1><p>Khoa học Ngẫu nhiên: Thống kê học Chương 1 Cơ sở thống kê học · Chương 2 Phép toán xác suất và định lý Bayes</p></div></div></div>
+    <div class="pad" style="padding:18px">
+      <div class="facts"><div><b>55 câu</b>Chương 1 · 27 · Chương 2 · 28</div><div><b>40 phút</b>Tự động nộp khi hết giờ</div><div><b>25 · 15 · 15</b>Trắc nghiệm · điền ngắn · tính toán</div><div><b>100 điểm</b>Mỗi câu cùng điểm</div></div>
+      <button class="startbtn hidden" id="b-resume"></button>
+      <button class="startbtn" id="b-start">Bắt đầu làm bài ▶</button>
+      <p class="lead2" style="margin-top:14px">🧮 <b style="color:var(--green)">Được dùng máy tính</b> · 📖 <b style="color:var(--green)">Được mở tài liệu</b></p>
+      <p class="notice"><b>Hướng dẫn màn hình thi</b> — bạn có thể chuyển qua lại giữa các câu và sửa đáp án; đáp án đúng và lời giải chỉ hiện sau khi nộp bài. Đáp án được lưu trong trình duyệt này, nên nếu lỡ đóng cửa sổ vẫn có thể mở lại và làm tiếp. Thời gian vẫn trôi khi cửa sổ đóng. Thứ tự câu hỏi và đáp án được xáo trộn mỗi lần bắt đầu.<br><b>Cách ghi đáp án</b> — câu điền ngắn ghi thuật ngữ. Đáp án của câu tính toán làm tròn đến chữ số thập phân thứ hai và được chấm đúng khi viết 0.35, 35% hoặc 7/20.</p>
+      <p class="notice"><b>Đề thi thử này dành cho luyện tập.</b> Bạn có thể làm bài mà không cần bật camera hay Zoom, và điểm cũng như đáp án không được gửi đi đâu cả.</p>
+    </div>
+  </div>
+
+  <div class="pxbox g" id="guide">
+    <h2>📋 Lưu ý tại phòng thi</h2>
+    <p>Vui lòng đọc kỹ trước khi thi thật. Bạn cũng nên làm <a href="#g5"><b>bài kiểm tra môi trường thử</b></a> trước kỳ thi (dự kiến đăng ngày 25 tháng 12).</p>
+    <h3>1. Phạm vi được mở tài liệu</h3>
+    <p>Bài thi có <b>khoảng 50–55 câu và được mở tài liệu</b>. Bạn có thể mở file PDF bài giảng trên màn hình.</p>
+    <div class="tip"><b>Nên in sẵn PDF để xem.</b> Có trường hợp bài thi kết thúc vì thao tác chưa quen khiến bạn bấm nhầm.</div>
+    <ul><li>Ghi chú tóm tắt tự làm: <b class="key">được dùng</b></li><li>Giáo trình bài giảng: <b class="key">được dùng</b></li><li>PDF bài giảng: <b class="key">được mở trên màn hình</b> (nên dùng bản in)</li></ul>
+    <h3>2. Zamver và chuyển hướng nhìn</h3>
+    <p>Quá trình làm bài được kiểm tra bằng <b>Zamver</b>. Vì là thi mở tài liệu nên việc nhìn xuống là tự nhiên, và cho đến nay chưa có trường hợp nào bị coi là gian lận chỉ vì hướng nhìn. Xin hiểu đây là quy trình nhằm ngăn thi hộ hoặc làm bài cùng người quen.</p>
+    <h3>3. Sử dụng máy tính</h3>
+    <p><b class="key">Được phép dùng máy tính.</b> Tất nhiên bạn cứ dùng.</p>
+    <h3>4. Kết nối Zoom bằng điện thoại</h3>
+    <p>Giám thị qua Zoom bằng điện thoại là hình thức được áp dụng <b>từ kỳ thi cuối kỳ học kỳ 2 năm 2026</b>. Cách kết nối và các chuẩn bị sẽ được hướng dẫn chi tiết trước kỳ thi.</p>
+    <ol><li><b>Trước khi thi:</b> cài Zoom lên điện thoại thông minh.</li><li><b>Ngày thi:</b> bấm vào liên kết Zoom trong thông báo để kết nối bằng điện thoại.</li><li>Sau khi kết nối, <b>bật camera.</b></li><li>Đặt điện thoại <b>nằm ngang</b> ở <b>bên cạnh (nghiêng) hoặc phía sau chéo (hậu nghiêng)</b> của thí sinh.</li><li>Kiểm tra trên màn hình xem có <b>nhìn thấy thí sinh</b> đang thi trên màn hình PC hay không.</li></ol>
+    <figure><img src="assets/pose_phone.webp?v=2" width="1200" height="660" alt="Thí sinh ngồi ghế làm bài trên màn hình PC, điện thoại nằm ngang trên giá ba chân phía sau chéo, màn hình hiển thị lưng thí sinh cùng màn hình máy tính"><figcaption>Đặt điện thoại phía sau chéo. Thí sinh và màn hình PC đều lọt vào khung hình, nhưng để góc nghiêng để không đọc được chữ trên màn hình.</figcaption></figure>
+    <div class="tw2"><figure><svg viewBox="0 0 420 330" role="img" aria-label="Nhìn từ trên xuống. Hai vị trí đặt điện thoại: bên cạnh và phía sau chéo của thí sinh đang ngồi đối diện màn hình PC trên bàn" font-family="inherit" shape-rendering="crispEdges">
+      <rect width="420" height="330" fill="#d6dcf0"/>
+      <polygon points="388,176 140,34 140,226" fill="#6f9bff" opacity=".28"/><polygon points="366,262 100,96 220,36" fill="#ff77b0" opacity=".3"/>
+      <rect x="80" y="40" width="200" height="74" fill="#c4926a" stroke="#1c1830" stroke-width="3"/>
+      <rect x="126" y="50" width="108" height="12" fill="#3e4058" stroke="#1c1830" stroke-width="3"/><rect x="146" y="84" width="58" height="14" fill="#fff" stroke="#1c1830" stroke-width="2"/>
+      <rect x="140" y="142" width="80" height="62" rx="8" fill="#626eb0" stroke="#1c1830" stroke-width="3"/>
+      <rect x="146" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/><rect x="200" y="108" width="14" height="50" fill="#f0eef6" stroke="#1c1830" stroke-width="2"/>
+      <g shape-rendering="auto"><ellipse cx="180" cy="160" rx="42" ry="18" fill="#f0eef6" stroke="#1c1830" stroke-width="3"/><circle cx="180" cy="154" r="22" fill="#f08488" stroke="#1c1830" stroke-width="3"/><circle cx="157" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/><circle cx="203" cy="156" r="9" fill="#d8646c" stroke="#1c1830" stroke-width="2"/></g>
+      <rect x="382" y="150" width="14" height="52" rx="4" fill="#22243a" stroke="#fff" stroke-width="2"/><rect x="346" y="257" width="52" height="14" rx="4" fill="#22243a" stroke="#fff" stroke-width="2" transform="rotate(-57 372 264)"/>
+      <g shape-rendering="auto" font-size="15" font-weight="700" fill="#1c1830"><text x="180" y="30" text-anchor="middle">Màn hình PC</text><text x="180" y="228" text-anchor="middle">Thí sinh</text><text x="410" y="140" text-anchor="end" fill="#2a50b8">Bên cạnh</text><text x="398" y="312" text-anchor="end" fill="#b02a68">Phía sau chéo</text></g>
+    </svg><figcaption>Nhìn từ trên xuống. Đặt điện thoại ở một trong hai vị trí này là được.</figcaption></figure>
+    <div><p><b>Kiểm tra sau khi đặt</b></p><ul><li>Điện thoại có đang nằm ngang không?</li><li>Có thấy góc nghiêng hoặc lưng thí sinh không?</li><li>Có thấy màn hình PC đang làm bài không?</li><li>Góc có nghiêng đến mức không đọc được chữ trên màn hình không?</li><li>Camera có đang bật không?</li></ul></div></div>
+    <h3 id="g5">5. Hướng dẫn chương trình chống gian lận và kiểm tra môi trường thử</h3>
+    <p>Xem hướng dẫn sử dụng chương trình chống gian lận (Zamver, Xamver) tại <a href="https://www.cu12.ac.kr/el/info/info_notice_view_form.acl?ARTL_NUM=105&amp;b=G01" target="_blank" rel="noopener"><b>thông báo của Đại học Liên kết</b></a>.</p>
+    <div class="tip"><b>Hãy làm bài kiểm tra môi trường thử trước kỳ thi.</b> Dự kiến đăng bài kiểm tra môi trường thử vào ngày 25 tháng 12.</div>
+    <button class="startbtn sub" id="b-start2">Tôi đã đọc các lưu ý. Bắt đầu làm bài ▶</button>
+  </div>
+  <div class="pxbox g pdfl"><h2>📄 PDF để in</h2><p>Dùng khi muốn làm thử trên giấy. Trang cuối của đề là bảng đáp án.</p><a href="pdfs/exam55-sheet.pdf">✏️ Đề 55 câu</a><a href="pdfs/exam55-answers.pdf">📝 Đáp án và lời giải 55 câu</a></div>
+</section>
+
+<section id="p-exam" class="hidden">
+  <div id="bar"><span id="clock" role="timer" aria-label="Thời gian còn lại">40:00</span><span class="stat">Câu đã làm <b id="e-done">0</b> / 55</span><span class="sp"></span><button class="mini go" id="b-submit">Nộp bài</button></div>
+  <div class="pxbox qcard"><div id="e-badge"></div><div class="qtext" id="e-q"></div><div id="e-body"></div>
+    <div class="navrow"><button class="mini" id="b-prev">◀ Trước</button><button class="mini" id="b-flag" aria-pressed="false">★ Câu cần xem lại</button><button class="mini" id="b-next">Tiếp ▶</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><div style="font-size:12px;color:var(--dim)">Bấm số để tới câu đó. Màu xanh là câu đã trả lời, ★ là câu cần xem lại.</div><div class="pal" id="e-pal"></div></div>
+</section>
+
+<section id="p-res" class="hidden">
+  <div class="pxbox qcard" style="text-align:center"><div style="font-size:14px;color:var(--dim)" id="r-how"></div><div class="score"><span id="r-sc"></span><small> / 100 điểm</small></div><div id="r-line" style="font-size:14px"></div>
+    <table class="typetb"><thead id="r-th"></thead><tbody id="r-tb"></tbody></table>
+    <div class="btnrow"><button class="bigbtn b1" id="b-again">🔄 Làm lại bài thi</button><button class="bigbtn b2" id="b-wrong">Chỉ xem câu sai</button></div></div>
+  <div class="pxbox qcard" style="margin-top:14px"><h2 style="font-size:16px;color:var(--amber)">Lời giải từng câu</h2><p style="font-size:12px;color:var(--dim);line-height:1.8">Câu điền ngắn được chấm tự động bằng cách so khớp thuật ngữ. Nếu bạn viết bằng cách diễn đạt khác có cùng nghĩa, hãy bấm [Đổi thành đáp án đúng].</p><div class="pal" id="r-pal"></div><div id="r-list"></div></div>
+</section>
+<div id="cf" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="pxbox"><p id="cf-t"></p><div class="btnrow"><button class="mini" id="cf-no">Tiếp tục làm bài</button><button class="mini go" id="cf-yes">Nộp bài</button></div></div></div>
+<p class="foot">Tác giả · Ahn Sangsun (Giám đốc điều hành M-Robo) · <a href="../index.html">Khoa học Ngẫu nhiên: Thống kê học</a></p>
+</div>
+<script>
+const Q=/*DATA*/;
+const LIMIT=40*60, KEY="statnote-exam55-v1", N=["①","②","③","④"], TN={mc:"Trả lời ngắn",short:"Trắc nghiệm",calc:"Phép tính"}, $=i=>document.getElementById(i);
+let S=null, tid=null, cur=0, onlyWrong=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.order&&s.order.length===Q.length?s:null;}catch(e){return null;}};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const show=id=>{for(const p of["p-guide","p-exam","p-res"])$(p).classList.toggle("hidden",p!==id);scrollTo(0,0);};
+const it=i=>Q[S.order[i]];
+const filled=i=>S.ans[i]!==null&&String(S.ans[i]).trim()!=="";
+function start(){
+  S={order:shuffle(Q.map((_,i)=>i)),opt:null,ans:Q.map(()=>null),flag:Q.map(()=>0),fix:{},end:Date.now()+LIMIT*1000,done:0};
+  S.opt=S.order.map(q=>Q[q].t==="mc"?shuffle([0,1,2,3]):null); save(); run(0);
+}
+function run(i){ show("p-exam"); go(i); clearInterval(tid); tid=setInterval(tick,250); tick(); }
+function tick(){
+  const left=Math.max(0,Math.ceil((S.end-Date.now())/1000)), c=$("clock");
+  c.textContent=fmt(left); c.classList.toggle("warn",left<=600&&left>180); c.classList.toggle("danger",left<=180);
+  if(left<=0) submit(true);
+}
+function pal(){
+  $("e-done").textContent=S.ans.filter((_,i)=>filled(i)).length;
+  $("e-pal").innerHTML=S.order.map((_,i)=>`<button data-i="${i}" class="${filled(i)?"done ":""}${S.flag[i]?"flag ":""}${i===cur?"cur":""}" aria-label="Câu ${i+1}${filled(i)?" 답 씀":""}${S.flag[i]?" 다시 볼 문제":""}">${i+1}</button>`).join("");
+}
+function go(i){
+  cur=i; const q=it(i);
+  $("e-badge").innerHTML=`<span class="badge b-star">Câu ${i+1}</span><span class="badge b-ch">Chương ${q.c}</span><span class="badge b-type">${TN[q.t]}</span>`;
+  $("e-q").innerHTML=q.q; const b=$("e-body");
+  if(q.t==="mc"){
+    b.innerHTML=`<div class="opts" role="group" aria-label="Đáp án">${S.opt[i].map((o,k)=>`<button class="opt${S.ans[i]===o?" sel":""}" data-o="${o}" aria-pressed="${S.ans[i]===o}"><span class="no">${N[k]}</span><span>${esc(q.o[o])}</span></button>`).join("")}</div>`;
+  }else{
+    b.innerHTML=`<input class="ansin" id="e-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nhập đáp án" placeholder="${q.t==="calc"?"답을 숫자로 쓰세요"+(q.u?" (단위: "+q.u+")":""):"용어를 쓰세요"}">${q.t==="calc"?'<div class="calchint">🧮 계산기를 사용할 수 있습니다. 답은 소수 둘째 자리에서 딱 떨어집니다.</div>':""}`;
+    $("e-in").value=S.ans[i]||""; $("e-in").oninput=e=>{S.ans[i]=e.target.value;save();pal();};
+    if(matchMedia("(pointer:fine)").matches) $("e-in").focus({preventScroll:true});
+  }
+  $("b-prev").disabled=i===0; $("b-next").textContent=i===Q.length-1?"Nộp bài ▶":"Tiếp ▶"; $("b-flag").setAttribute("aria-pressed",!!S.flag[i]); pal();
+}
+const next=()=>cur<Q.length-1?go(cur+1):ask();
+function ask(){
+  const n=S.ans.filter((_,i)=>!filled(i)).length;
+  $("cf-t").textContent=n?`Còn ${n} câu chưa trả lời. Bạn có muốn nộp bài ngay không? Sau khi nộp sẽ không thể sửa đáp án.`:"Bạn đã trả lời tất cả các câu. Bạn có muốn nộp bài không? Sau khi nộp sẽ không thể sửa đáp án.";
+  $("cf").classList.remove("hidden"); $("cf-no").focus();
+}
+const closeCf=()=>$("cf").classList.add("hidden");
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,"").replace(/[\s.,·'’\-_]/g,"");
+function num(t){
+  t=String(t).trim().replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[^\d.\-+%\/]+$/,"");
+  let m=t.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if(m) return +m[1]/+m[2];
+  m=t.match(/^([-+]?(?:\d+\.?\d*|\.\d+))(%?)$/); return m?+m[1]/(m[2]?100:1):NaN;
+}
+function auto(i){
+  const q=it(i),a=S.ans[i]; if(!filled(i)) return false;
+  if(q.t==="mc") return a===q.a; if(q.t==="calc") return Math.abs(num(a)-q.a)<1e-9;
+  return q.a.map(norm).includes(norm(a));
+}
+const right=i=>i in S.fix?S.fix[i]:auto(i);
+function submit(late){
+  if(!S||S.done) return; clearInterval(tid); S.done=1; S.late=!!late; S.used=Math.min(LIMIT,Math.round((Date.now()-(S.end-LIMIT*1000))/1000)); save(); closeCf(); onlyWrong=false; show("p-res"); result();
+}
+function result(){
+  const ok=S.order.map((_,i)=>right(i)), n=ok.filter(Boolean).length;
+  $("r-how").textContent=S.late?"Hết giờ nên bài đã được nộp tự động":"Đã hoàn thành nộp bài";
+  $("r-sc").textContent=(n/Q.length*100).toFixed(1).replace(/\.0$/,"");
+  $("r-line").textContent=`Đúng ${n}/55 câu · Thời gian làm bài ${fmt(S.used)}`;
+  const cnt=(c,t)=>{let a=0,b=0;S.order.forEach((_,i)=>{const q=it(i);if(q.c===c&&q.t===t){b++;a+=ok[i];}});return `${a} / ${b}`;};
+  $("r-th").innerHTML=`<tr><th></th>${Object.values(TN).map(x=>`<th>${x}</th>`).join("")}</tr>`;
+  $("r-tb").innerHTML=["1","2"].map(c=>`<tr><th>Chương ${c}</th>${Object.keys(TN).map(t=>`<td>${cnt(c,t)}</td>`).join("")}</tr>`).join("");
+  $("r-pal").innerHTML=ok.map((o,i)=>`<button data-i="${i}" class="${o?"ok":"no"}" aria-label="Câu ${i+1} ${o?"정답":"오답"}">${i+1}</button>`).join("");
+  $("b-wrong").textContent=onlyWrong?"Xem tất cả câu hỏi":"Chỉ xem câu sai";
+  $("r-list").innerHTML=S.order.map((_,i)=>{const q=it(i); if(onlyWrong&&ok[i]) return "";
+    const lab=o=>N[S.opt[i].indexOf(o)]+" "+esc(q.o[o]);
+    const mine=!filled(i)?"Chưa trả lời":q.t==="mc"?lab(S.ans[i]):esc(S.ans[i]);
+    const cor=q.t==="mc"?lab(q.a):q.t==="calc"?q.s.replace("-","−")+(q.u?" "+q.u:""):esc(q.a[0]);
+    return `<div class="rv${ok[i]?" ok":""}" id="rv${i}"><span class="badge b-star">Câu ${i+1} ${ok[i]?"정답":"오답"}</span><span class="badge b-ch">Chương ${q.c}</span><span class="badge b-type">${TN[q.t]}</span><div class="qtext">${q.q}</div><div class="mine">Bài làm của bạn: ${mine}</div><div>Đáp án đúng: <b class="cor">${cor}</b></div><div class="expl" style="margin-top:8px">${q.e}</div>${q.t==="short"&&filled(i)?`<button class="fix" data-f="${i}">${ok[i]?"틀린 답으로 바꾸기":"맞은 답으로 바꾸기"}</button>`:""}</div>`;}).join("");
+}
+$("e-body").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.ans[cur]=+b.dataset.o;save();go(cur);});
+$("e-pal").addEventListener("click",e=>{if(e.target.dataset.i)go(+e.target.dataset.i);});
+$("r-pal").addEventListener("click",e=>{const i=e.target.dataset.i;if(!i)return;if(!$("rv"+i)){onlyWrong=false;result();}$("rv"+i).scrollIntoView({block:"start"});});
+$("r-list").addEventListener("click",e=>{const f=e.target.dataset.f;if(f===undefined)return;S.fix[f]=!right(+f);save();result();});
+$("b-prev").onclick=()=>go(cur-1); $("b-next").onclick=next;
+$("b-flag").onclick=()=>{S.flag[cur]^=1;save();go(cur);};
+$("b-submit").onclick=ask; $("cf-no").onclick=closeCf; $("cf-yes").onclick=()=>submit(false);
+$("b-start").onclick=$("b-start2").onclick=start;
+$("b-again").onclick=()=>{show("p-guide");boot();};
+$("b-wrong").onclick=()=>{onlyWrong=!onlyWrong;result();};
+document.addEventListener("keydown",e=>{
+  if(!$("cf").classList.contains("hidden")){if(e.key==="Escape")closeCf();return;}
+  if($("p-exam").classList.contains("hidden")||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.id==="e-in"){if(e.key==="Enter"){e.preventDefault();next();}return;}
+  if(it(cur).t==="mc"&&/^[1-4]$/.test(e.key)){S.ans[cur]=S.opt[cur][e.key-1];save();go(cur);}
+  else if(e.key==="ArrowRight"&&cur<Q.length-1)go(cur+1); else if(e.key==="ArrowLeft"&&cur>0)go(cur-1);
+});
+function boot(){
+  const s=load(), b=$("b-resume"); b.classList.add("hidden"); $("b-start").textContent="Bắt đầu làm bài ▶"; if(!s)return;
+  b.classList.remove("hidden"); $("b-start").textContent="Bắt đầu lại ▶";
+  if(s.done){b.textContent="Xem lại kết quả bài thi trước";b.onclick=()=>{S=s;onlyWrong=false;show("p-res");result();};}
+  else if(s.end>Date.now()){b.textContent=`Tiếp tục bài thi đang làm (còn khoảng ${Math.ceil((s.end-Date.now())/60000)} phút)`;b.onclick=()=>{S=s;const f=S.ans.findIndex((_,i)=>!filled(i));run(f<0?0:f);};}
+  else{b.textContent="Xem kết quả của bài đã hết giờ";b.onclick=()=>{S=s;submit(true);};}
+}
+boot();
+</script>
+</body></html>

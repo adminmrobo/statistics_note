@@ -43,8 +43,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="citation_title" content="“巴”老师的总体“均值”估计——用公寓14只蟑螂进行区间估计与t检验"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/20">
 <meta name="dc.title" content="“巴”老师的总体“均值”估计——用公寓14只蟑螂进行区间估计与t检验"><meta name="dc.creator" content="Ahn Sangsun"><meta name="dc.date" content="2026-11-20"><meta name="dc.language" content="ko">
 <meta name="dcterms.isPartOf" content="偶然的科学统计学 · 第 5 章 统计假设检验">
-<meta property="og:title" content="“巴”老师的总体“均值”估计——用公寓14只蟑螂进行区间估计与t检验"><meta property="og:description" content="《偶然的科学统计学》3.2：用在公寓发现的14只蟑螂体长，求均值的90·95·99%置信区间，并用单侧与双侧t检验判定均值4.5cm的假设"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch05/3-2_cockroach_mean.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch05/assets/og_3_2.png">
-<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch05/3-2_cockroach_mean.html">
+<meta property="og:title" content="“巴”老师的总体“均值”估计——用公寓14只蟑螂进行区间估计与t检验"><meta property="og:description" content="《偶然的科学统计学》3.2：用在公寓发现的14只蟑螂体长，求均值的90·95·99%置信区间，并用单侧与双侧t检验判定均值4.5cm的假设"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch05/3-2_cockroach_mean.zh.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch05/assets/og_3_2.png">
+<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch05/3-2_cockroach_mean.zh.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>:root{
@@ -341,16 +341,15 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </style>
 
 
-<link rel="alternate" hreflang="ko" href="3-2_cockroach_mean.html"><link rel="alternate" hreflang="en" href="3-2_cockroach_mean.en.html"><link rel="alternate" hreflang="zh-CN" href="3-2_cockroach_mean.zh.html"><link rel="alternate" hreflang="ja" href="3-2_cockroach_mean.ja.html"><link rel="alternate" hreflang="uz" href="3-2_cockroach_mean.uz.html"><link rel="alternate" hreflang="ru" href="3-2_cockroach_mean.ru.html"><link rel="alternate" hreflang="vi" href="3-2_cockroach_mean.vi.html"><link rel="alternate" hreflang="x-default" href="3-2_cockroach_mean.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head><body>
+
+<link rel="stylesheet" href="../assets/lifecase/lifecase.css" id="lc-css"><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="3-2_cockroach_mean.html"><link rel="alternate" hreflang="en" href="3-2_cockroach_mean.en.html"><link rel="alternate" hreflang="zh-CN" href="3-2_cockroach_mean.zh.html"><link rel="alternate" hreflang="ja" href="3-2_cockroach_mean.ja.html"><link rel="alternate" hreflang="uz" href="3-2_cockroach_mean.uz.html"><link rel="alternate" hreflang="ru" href="3-2_cockroach_mean.ru.html"><link rel="alternate" hreflang="vi" href="3-2_cockroach_mean.vi.html"><link rel="alternate" hreflang="x-default" href="3-2_cockroach_mean.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="章节快速导航">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>假设检验 3.2</a>
-  <div class="links"><a href="#three">三句话总结</a><a href="#cast">登场人物</a><a href="#why">为什么</a><a href="#map">整体概览</a><a href="##lv1">① 案例1 · 均值</a><a href="##lv2">② 置信区间</a><a href="##lv3">③ 案例2 · 双侧</a><a href="##lv4">④ 单侧（左侧）</a><a href="#duel">对决</a><a href="#sum">总结</a><a href="#outro">结束语</a><a href="#kg">知识索引</a><a href="#export">导出包</a></div>
+  <div class="links"><a href="#three">3 行摘要</a><a href="#cast">登场人物</a><a href="#story">今日故事</a><a href="#why">为什么</a><a href="#map">全景图</a><a href="##lv1">① 案例 1 · 均值</a><a href="##lv2">② 置信区间</a><a href="##lv3">③ 案例 2 · 双侧</a><a href="##lv4">④ 单侧（左侧）</a><a href="#duel">对决</a><a href="#life">生活案例</a><a href="#sum">总结</a><a href="#outro">片尾</a><a href="#kg">知识索引</a><a href="#export">资料包</a></div>
 </nav>
-<header class="cover" id="cover" role="img" aria-label="公寓房间与卷尺，惊讶的角色们的封面（替代封面）">
-  <div class="row"><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"></div>
-  <span class="cover-chip">《偶然的科学统计学》· 第5章 统计假设检验 · 3.2</span>
+<header class="cover" id="cover" role="img" aria-label="&quot;巴&quot;老师对总体均值的估计 — 用 14 只得出结论 — 讲解团队·学员·助教的封面"><img class="cv" src="assets/cover_3-2_cockroach_mean.webp" alt="">
 </header>
 <header class="hero" id="top">
   <div class="wrap hero-grid">
@@ -361,7 +360,7 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
       <p class="lead">用在公寓发现的“巴”老师（蟑螂）14只的体长，求<b>均值的置信区间</b>（90·95·99%），并用<b>双侧</b>与<b>单侧</b> t检验判定“平均体长为4.5cm”的假设。同样的t值，因备择假设的方向不同结论也会不同，我们也来看看原因。</p>
       <section class="kpis" aria-label="数字概览"><div class="kpi g"><b>案例1</b><span>用14只估计均值</span></div><div class="kpi a"><b>三种置信水平</b><span>90·95·99%区间</span></div><div class="kpi m"><b>案例2 · 双侧t检验</b><span>均值是否为4.5cm</span></div><div class="kpi b"><b>单侧（左侧）检验</b><span>是否小于4.5cm</span></div><div class="kpi r"><b>方向的陷阱</b><span>同样的t，不同的结论</span></div></section>
     </div>
-    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>据说外来种平均超过7cm。仅凭14只能说出这栋楼里蟑螂的平均长度吗？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>我们把14只的体长逐一相加，并算出偏差吧。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>是不是只抓到了大的？我想相信是偶然……</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>平均7.94cm！确认是外来种！</p></div></div></div></div>
+    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>据说外来种平均超过7cm。仅凭14只能说出这栋楼里蟑螂的平均长度吗？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>我们把14只的体长逐一相加，并算出偏差吧。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>是不是只抓到了大的？我想相信是偶然……</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>平均7.94cm！确认是外来种！</p></div></div></div></div>
   </div>
 </header>
 <section class="level" id="three">
@@ -373,14 +372,29 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </section>
 <section class="level" id="cast">
 <div class="wrap">
-<h2>登场人物与本页用法</h2><div class="cast">
-    <div style="border-top-color:var(--c-doc)"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>实验室负责人，也是亲切的老师。带着大家逐行把例题算完。</p></div>
-    <div style="border-top-color:var(--c-asst)"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><b style="color:var(--c-asst)">助手（Haru）</b><p>替看不懂公式的读者逐个符号发问，并负责汇报计算结果。</p></div>
-    <div style="border-top-color:var(--c-fly)"><img data-who="fly" data-mood="clip" data-img="fly_e10" alt="" aria-hidden="true"><b style="color:var(--c-fly)">果蝇研究员</b><p>持怀疑态度的一方。“真的是这样吗？点这个看看。”</p></div>
-    <div style="border-top-color:var(--c-robo)"><img data-who="robo" data-mood="smile" data-img="robo_e13" alt="" aria-hidden="true"><b style="color:var(--c-robo)">算盘宝</b><p>急于下结论的一方。像“AI给出的答案”一样，需要复核。</p></div>
-  </div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
+<h2>登场人物与本页用法</h2><div class="lc-castwrap">
+<div class="lc-grp"><h4>讲解的人 — 解说团队</h4><div class="lc-cast">
+<div class="lc-doc"><img class="lc-av" data-lc="doc_e08" alt="" aria-hidden="true"><b>博士</b><p>研究室负责人。负责原理与定理。一步步讲清“数字背后的理由”。</p></div>
+<div class="lc-robo"><img class="lc-av" data-lc="robo_e01" alt="" aria-hidden="true"><b>算盘宝</b><p>计算担当解说员。像算盘一样快速给出数字，但有时太急，会被复核。</p></div>
+<div class="lc-fly"><img class="lc-av" data-lc="fly_e08" alt="" aria-hidden="true"><b>果蝇研究员</b><p>反例担当解说员。用“真的是这样吗？”来指出陷阱与注意事项。</p></div></div></div>
+<div class="lc-grp"><h4>学习的人 — 学员</h4><div class="lc-cast">
+<div class="lc-asst"><img class="lc-av" data-lc="asst_e01" alt="" aria-hidden="true"><b>哈鲁</b><p>在街角咖啡店打工。从销售和客流数据里提出问题。</p></div>
+<div class="lc-sia"><img class="lc-av" data-lc="sia_e01" alt="" aria-hidden="true"><b>西娅</b><p>投资社团总务。对股票、币圈、民调数字很感兴趣。</p></div>
+<div class="lc-moa"><img class="lc-av" data-lc="moa_e01" alt="" aria-hidden="true"><b>茉雅</b><p>保健专业。带来医院、健康、工厂实验的数据。</p></div></div></div>
+<div class="lc-grp"><h4>帮忙的人 — 助教</h4><div class="lc-cast">
+<div class="lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><b>X1</b><p>资料收集担当。从问卷、公共数据、API 收集资料。</p></div>
+<div class="lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><b>X2</b><p>模拟担当。运行动态图表，展示数字如何变化。</p></div>
+<div class="lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><b>X3</b><p>复核担当。最后检查计算与结论是否正确，并找出陷阱。</p></div></div></div>
+</div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
 </div>
 </section>
+<section class="level lc-sec" id="story"><div class="wrap">
+<h2>今日故事 — 公寓灭虫大作战</h2>
+<p class="lc-place">📍 小晴的公寓，周日晚上</p>
+<div class="lc-scene"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e13" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>公寓里出现了"巴"老师！灭虫公司说平均是 4.5cm 的虫子，但抓到的 14 只明显更大。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>14 只平均 7.94cm！确定是另一个物种！</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>（微微发抖）用 14 只就下结论太草率了。先算算碰巧只抓到大个子的概率吧。</p></div></div><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>我已整理好长度数据。接下来依次做置信区间与双侧、单侧检验。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>区间估计与假设检验是一枚硬币的两面。两个都试试看吧。</p></div></div></div>
+<div class="lc-mission"><b>今日任务——用动态图表确认的 4 个现实案例</b><ol><li><a href="#life-1">抓到的 14 只 — 长度分布</a> <span class="lc-tag">样本描述统计</span></li><li><a href="#life-2">4.5cm 假设 — 双侧 t 检验</a> <span class="lc-tag">双侧检验</span></li><li><a href="#life-3">90% · 95% · 99% 区间 — 4.5cm 在哪里？</a> <span class="lc-tag">区间与检验的关系</span></li><li><a href="#life-4">单侧检验 — 若问"是否小于 4.5cm"</a> <span class="lc-tag">单侧 vs 双侧</span></li></ol>
+<p>读完正文各步骤后，可在下方 <a href="#life">生活案例</a> 中直接看图表运动。可以播放、暂停、回放，也能拖动条形到想看的场景。</p></div>
+</div></section>
 <section class="level" id="why">
 <div class="wrap">
 <h2>为什么学这个主题</h2>
@@ -404,7 +418,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;dots&quot;, &quot;title&quot;: &quot;巴先生 14 只&quot;, &quot;groups&quot;: [{&quot;l&quot;: &quot;长度 (cm)&quot;, &quot;v&quot;: [8.4, 9.2, 8.2, 8.8, 6.4, 9.3, 7.8, 7.8, 7.4, 8.1, 9.2, 5.4, 6.4, 8.8]}], &quot;h&quot;: 220}' aria-label="巴先生 14 只"></canvas></div><figcaption><b>[图1]</b> 14 只体长的点图（cm）</figcaption></figure>
 <div class="sol"><h4>题目解析 — 平均值</h4><ol><li>数据个数：<span class="calcl">n = 14</span></li><li>数据之和：<span class="calcl">Σx = 8.4 + 9.2 + 8.2 + 8.8 + 6.4 + 9.3 + 7.8 + 7.8 + 7.4 + 8.1 + 9.2 + 5.4 + 6.4 + 8.8 = 111.2</span></li><li>样本平均：<span class="calcl">x̄ = Σx ÷ n = 111.2 ÷ 14 = 7.943 ≈ 7.94</span></li></ol></div>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>14 只的波动 — 如果是同一物种</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>在平均 4.5cm、标准差 1.5cm 的物种中，每次抽 14 只，累积样本均值。观测的 7.94cm 在哪里？</p></div></div></div><figure class="lc-fig"><canvas aria-label="14 只的波动 — 如果是同一物种"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "mean", "n": 14, "of": {"t": "norm", "m": 4.5, "s": 1.5}}, "n": 2000, "bins": [3, 8.5, 44], "xl": "14 只平均长度（cm）", "obs": {"v": 7.94, "side": "right", "label": "观测", "note": "2,000 次中 0 次 — 如果是同一物种，几乎不可能"}, "h": 290}</script></figure></div><p class="lc-take"><b>核心</b> 若观测值位于零假设分布之外，则拒绝。</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -412,7 +429,7 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="wrap">
 <div class="lvhead"><div class="hexno">2<small>区间</small></div><div><h2>置信区间计算 — 90%、95%、99%</h2><p class="sub"><span class="lvtag g">方法：x̄ ± t(13) × s/√14</span><span class="lvtag">比喻：三道安全网</span></p></div></div>
 <div class="whymath"><div class="why"><h4>为什么用这种方法</h4><p><b>问题情境</b> — 只有 14 只，而且不知道总体标准差。</p><p><b>解法</b> — 用样本标准差 s 求标准误，再用自由度 13 的 t 分布临界值。</p><p class="easy"><b>简单说</b> — 样本小就用大网。同时撒三张网（90%、95%、99%）来看看。</p></div>
-<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>偏差平方和真的要一个个手算吗？</p></div></div><p>每个值减去平均值 7.943 再平方。例如：(8.4 − 7.943)² = 0.209，(5.4 − 7.943)² = 6.466。14 个全部加起来是 <b>18.334</b>。</p><table class="tb"><tr><th>值</th><th>8.4</th><th>9.2</th><th>8.2</th><th>8.8</th><th>6.4</th><th>9.3</th><th>7.8</th></tr><tr><td>偏差²</td><td>0.209</td><td>1.580</td><td>0.066</td><td>0.735</td><td>2.380</td><td>1.842</td><td>0.020</td></tr><tr><th>值</th><th>7.8</th><th>7.4</th><th>8.1</th><th>9.2</th><th>5.4</th><th>6.4</th><th>8.8</th></tr><tr><td>偏差²</td><td>0.020</td><td>0.295</td><td>0.025</td><td>1.580</td><td>6.466</td><td>2.380</td><td>0.735</td></tr></table><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>5.4cm 这一个值贡献了最大的 6.47！</p></div></div></div></div>
+<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>偏差平方和真的要一个个手算吗？</p></div></div><p>每个值减去平均值 7.943 再平方。例如：(8.4 − 7.943)² = 0.209，(5.4 − 7.943)² = 6.466。14 个全部加起来是 <b>18.334</b>。</p><table class="tb"><tr><th>值</th><th>8.4</th><th>9.2</th><th>8.2</th><th>8.8</th><th>6.4</th><th>9.3</th><th>7.8</th></tr><tr><td>偏差²</td><td>0.209</td><td>1.580</td><td>0.066</td><td>0.735</td><td>2.380</td><td>1.842</td><td>0.020</td></tr><tr><th>值</th><th>7.8</th><th>7.4</th><th>8.1</th><th>9.2</th><th>5.4</th><th>6.4</th><th>8.8</th></tr><tr><td>偏差²</td><td>0.020</td><td>0.295</td><td>0.025</td><td>1.580</td><td>6.466</td><td>2.380</td><td>0.735</td></tr></table><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>5.4cm 这一个值贡献了最大的 6.47！</p></div></div></div></div>
 <div class="sol"><h4>置信区间计算</h4><ol><li>样本方差：<span class="calcl">s² = Σ(x − x̄)² ÷ (n − 1) = 18.334 ÷ 13 = 1.410</span></li><li>样本标准差：<span class="calcl">s = √1.410 = 1.188</span></li><li>标准误：<span class="calcl">s ÷ √n = 1.188 ÷ √14 = 1.188 ÷ 3.742 = 0.317</span></li><li>自由度 <span class="calcl">df = n − 1 = 13</span></li><li><b>90%</b>: t₀.₀₅(13) = 1.771 → <span class="calcl">7.943 ± 1.771 × 0.317 = 7.943 ± 0.562 → (7.38, 8.50)</span></li><li><b>95%</b>: t₀.₀₂₅(13) = 2.160 → <span class="calcl">7.943 ± 2.160 × 0.317 = 7.943 ± 0.686 → (7.26, 8.63)</span></li><li><b>99%</b>: t₀.₀₀₅(13) = 3.012 → <span class="calcl">7.943 ± 3.012 × 0.317 = 7.943 ± 0.956 → (6.99, 8.90)</span></li></ol></div>
 <div class="ttwrap"><table class="ttab"><tr><th>自由度 ＼ 右尾面积</th><th>0.1</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th></tr><tr><th>10</th><td class="">1.372</td><td class="">1.812</td><td class="hcol">2.228</td><td class="">2.764</td><td class="">3.169</td></tr><tr><th>11</th><td class="">1.363</td><td class="">1.796</td><td class="hcol">2.201</td><td class="">2.718</td><td class="">3.106</td></tr><tr><th>12</th><td class="">1.356</td><td class="">1.782</td><td class="hcol">2.179</td><td class="">2.681</td><td class="">3.055</td></tr><tr><th>13</th><td class="hrow">1.350</td><td class="hrow">1.771</td><td class="hit">2.160</td><td class="hrow">2.650</td><td class="hrow">3.012</td></tr><tr><th>14</th><td class="">1.345</td><td class="">1.761</td><td class="hcol">2.145</td><td class="">2.624</td><td class="">2.977</td></tr><tr><th>15</th><td class="">1.341</td><td class="">1.753</td><td class="hcol">2.131</td><td class="">2.602</td><td class="">2.947</td></tr><tr><th>16</th><td class="">1.337</td><td class="">1.746</td><td class="hcol">2.120</td><td class="">2.583</td><td class="">2.921</td></tr></table></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;ci&quot;, &quot;title&quot;: &quot;平均体长（cm）&quot;, &quot;x&quot;: [6.5, 9.3], &quot;items&quot;: [{&quot;l&quot;: &quot;90%&quot;, &quot;lo&quot;: 7.381, &quot;hi&quot;: 8.505, &quot;m&quot;: 7.943, &quot;c&quot;: &quot;#2a63c9&quot;}, {&quot;l&quot;: &quot;95%&quot;, &quot;lo&quot;: 7.257, &quot;hi&quot;: 8.629, &quot;m&quot;: 7.943, &quot;c&quot;: &quot;#118a5a&quot;}, {&quot;l&quot;: &quot;99%&quot;, &quot;lo&quot;: 6.987, &quot;hi&quot;: 8.899, &quot;m&quot;: 7.943, &quot;c&quot;: &quot;#cf4430&quot;}], &quot;ref&quot;: [7, &quot;外来种标准 7cm&quot;], &quot;h&quot;: 220, &quot;l&quot;: 60}' aria-label="平均体长（cm）"></canvas></div><figcaption><b>[图2]</b> “巴”先生平均体长的 90·95·99% 置信区间</figcaption></figure>
@@ -435,7 +452,10 @@ for (conf in c(0.90, 0.95, 0.99)) {
   print(c(conf, m - tv * s / sqrt(n), m + tv * s / sqrt(n)))
 }</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>90 · 95 · 99% 区间 — 4.5 不在任何一个里</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>t(13) 临界值 1.771、2.160、3.012。</p></div></div></div><figure class="lc-fig"><canvas aria-label="90% · 95% · 99% 区间 — 4.5 不在任何一个区间内"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "frames": [{"df": 13, "shade": {"m": "btw", "a": -1.771, "b": 1.771}}, {"df": 13, "shade": {"m": "btw", "a": -2.16, "b": 2.16}}, {"df": 13, "shade": {"m": "btw", "a": -3.012, "b": 3.012}}], "labels": ["90%", "95%", "99%"], "xl": "t（自由度 13）", "h": 270}</script></figure></div><p class="lc-take"><b>要点</b> 置信水平越高，临界值和区间就越大。</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -448,7 +468,10 @@ for (conf in c(0.90, 0.95, 0.99)) {
 <div class="ans"><b class="k">答 · </b>在 1%、5%、10% 显著性水平下均拒绝原假设。数据与“平均体长为 4.5cm”的假设不符，即公寓里“巴”先生的平均体长看来不是 4.5cm。</div>
 <div class="fix"><h4>再确认一次</h4><ul><li>若按 s = 1.188 计算，t = 10.85（若取 s = 1.063 则为 12.09）。无论哪种，都远大于临界值，结论相同。</li></ul></div>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>双侧检验 — 观测 t = 8.58</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>拒绝域 ±2.160 与观测值。</p></div></div></div><figure class="lc-fig"><canvas aria-label="双侧检验 — 观测 t = 8.58"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-10, 10], "frames": [{"df": 13, "shade": {"m": "two", "a": 2.16}}, {"df": 13, "shade": {"m": "two", "a": 8.58}}], "labels": ["拒绝域", "观测"], "xl": "t", "h": 270}</script></figure></div><p class="lc-take"><b>要点</b> 观测 t 落入拒绝域深处 → 拒绝。</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -471,15 +494,59 @@ for alpha in [0.01, 0.05, 0.10]:
     t_crit = t.ppf(alpha, df)              # 左侧临界值（负数）
     print(alpha, round(t_crit, 3), &quot;拒绝&quot; if t_stat &lt; t_crit else &quot;无法拒绝&quot;)</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>单侧 — 先确定问题的方向</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>左侧单侧（更小？）拒绝域 t < −1.771.</p></div></div></div><figure class="lc-fig"><canvas aria-label="单侧 — 先确定问题的方向"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "frames": [{"df": 13, "shade": {"m": "left", "a": -1.771}}], "xl": "t", "h": 260}</script></figure></div><p class="lc-take"><b>要点</b> 方向要在看数据之前确定。</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
 <section class="level" id="duel">
 <div class="wrap">
-<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 样本 14 只，平均 7.94cm。若真实平均是 4.5cm，出现这样样本的概率是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与实际 p 值的数量级差</span><span class="lvtag">实验室：t(13) 尾部概率</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">计算双侧 t 检验的 p 值。果蝇和算盘宝各自预测了 p 值。</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："大概100次中有一次吧"</b><p>“也可能只是碰巧抓到了大的啊。”</p><span class="lvtag">预测 0.01</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝：“千万次里一次都不到”</b><p>“7.94 和 4.5 差太远了！”</p><span class="lvtag">预测 0.0000001</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">按 p 值对数（数量级）差判定 · 平局范围 ±0.5 个数量级。</p></div></div>
+<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 样本 14 只，平均 7.94cm。若真实平均是 4.5cm，出现这样样本的概率是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与实际 p 值的数量级差</span><span class="lvtag">实验室：t(13) 尾部概率</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">计算双侧 t 检验的 p 值。果蝇和算盘宝各自预测了 p 值。</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："大概100次中有一次吧"</b><p>“也可能只是碰巧抓到了大的啊。”</p><span class="lvtag">预测 0.01</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝：“千万次里一次都不到”</b><p>“7.94 和 4.5 差太远了！”</p><span class="lvtag">预测 0.0000001</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">按 p 值对数（数量级）差判定 · 平局范围 ±0.5 个数量级。</p></div></div>
 </div>
 </section>
+<section class="level lc-sec" id="life"><div class="wrap">
+<h2>实际生活动画案例 — 用动态图表观看</h2>
+<p class="lc-lead">学员提问后，助教准备资料，解说团队（博士、算盘宝、果蝇研究员）进行讲解。图表在进入视野时会自动播放，也能用下方的条形前后切换场景。数字仅为说明用的示例值。</p>
+<article class="lcase" id="life-1">
+<header><span class="lc-no">案例 1</span><h3>抽到的 14 只 — 长度分布</h3><span class="lc-tag">样本描述统计</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>想用图看看这 14 只的长度。</p></div></div><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>逐个累加样本。平均约 7.9cm，标准差约 1.5cm。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>样本小，柱子稀疏，所以用 t 分布。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>4.5cm 附近一只都没有啊……</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="抽到的 14 只 — 长度分布动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "norm", "m": 7.94, "s": 1.5}, "n": 14, "bins": [3, 13, 20], "xl": "长度（cm）", "dg": 2, "seed": 12, "beats": [[0, "一只一只"], [0.85, "离 4.5cm 很远"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 小样本难以确定分布形状，所以用 t。</p>
+</article><article class="lcase" id="life-2">
+<header><span class="lc-no">案例 2</span><h3>4.5cm 假设 — 双侧 t 检验</h3><span class="lc-tag">双侧检验</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>t 值是多少？</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>t = (7.94 − 4.5)/(1.5/√14) ≈ 8.58，自由度 13。与拒绝域 ±2.160 比较。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>8.58 远超拒绝域。p 值远小于 0.0001。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>如果真实均值是 4.5cm，这样的样本几乎不可能出现。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="4.5cm 假设 — 双侧 t 检验动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-10, 10], "frames": [{"df": 13, "shade": {"m": "two", "a": 2.16}}, {"df": 13, "shade": {"m": "two", "a": 8.58}}], "labels": ["拒绝域 |t| > 2.160", "观测 |t| = 8.58"], "xl": "t（自由度 13）", "beats": [[0, "5% 拒绝域"], [0.6, "观测值在右端之外"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 检验统计量落入拒绝域，就拒绝原假设。</p>
+</article><article class="lcase" id="life-3">
+<header><span class="lc-no">案例 3</span><h3>90% · 95% · 99% 区间 — 4.5cm 在哪里？</h3><span class="lc-tag">区间与检验的关系</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>用区间看也能得出同样的结论吗？</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>按各置信水平计算 7.94 ± t × 1.5/√14（下限、上限）。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>99% 区间也是 (6.73, 9.15)。4.5 不在任何区间内。区间之外 = 与拒绝相同的结论。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>一个区间就能把检验也做完！</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="90% · 95% · 99% 区间 — 4.5cm 在哪里？动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["90% 下限", "90% 上限", "95% 下限", "95% 上限", "99% 下限", "99% 上限", "假设值 4.5"], "frames": [[7.23, 8.65, 7.07, 8.81, 6.73, 9.15, 4.5]], "unit": "cm", "dg": 2, "colors": ["#118a5a", "#118a5a", "#2a63c9", "#2a63c9", "#7445cf", "#7445cf", "#c93a3a"], "ymax": 10, "beats": [[0, "区间的两端"], [0.7, "4.5 位于所有区间之下"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 假设值落在 (1 − α) 置信区间之外，则在显著性水平 α 下拒绝。</p>
+</article><article class="lcase" id="life-4">
+<header><span class="lc-no">案例 4</span><h3>单侧检验 — 若问“是否小于 4.5cm”</h3><span class="lc-tag">单侧 vs 双侧</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>改变问题的方向，结果会不同吗？</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>左侧单侧 5% 拒绝域（t < −1.771)과 오른쪽 단측, 양측을 차례로 칠해요.</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>问的是“更小”，样本再大，结果也不会落入左尾。必须在看数据前确定问题的方向。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>看了结果再改方向，那是作弊。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="单侧检验 — 若问“是否小于 4.5cm”动画图"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "t", "range": [-5, 5], "frames": [{"df": 13, "shade": {"m": "left", "a": -1.771}}, {"df": 13, "shade": {"m": "right", "a": 1.771}}, {"df": 13, "shade": {"m": "two", "a": 2.16}}], "labels": ["左侧单侧（更小？）", "右侧单侧（更大？）", "双侧（不同？）"], "xl": "t（自由度 13）", "beats": [[0, "左侧单侧"], [0.45, "右侧单侧"], [0.85, "双侧"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 备择假设的方向决定拒绝域的位置。</p>
+</article>
+</div></section>
 <section class="level" id="sum">
 <div class="wrap">
 <h2>总结——何时用什么</h2>
@@ -489,8 +556,8 @@ for alpha in [0.01, 0.05, 0.10]:
 </section>
 <section class="level" id="outro">
 <div class="wrap">
-<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士总结，果蝇研究员愁眉苦脸，算盘宝兴高采烈的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="fly" data-mood="cry" data-img="fly_e21" data-face="right" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="robo" data-mood="happy" data-img="robo_e12" data-face="left" style="left:52%;height:56%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三句话。<br>① σ 未知的小样本平均：x̄ ± t(n − 1) × s/√n。<br>② 比较 t = (x̄ − μ₀) ÷ (s/√n) 与拒绝域。<br>③ 先确定拒绝域的方向（双侧、右侧、左侧）。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="cry" data-img="fly_e21" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>不是碰巧抓到大的……外来种的可能性很高。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" data-img="robo_e12" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>这次是我说对了吧？7.94cm！</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>接下来 3.3 中，我们将练习饮料容量、生活垃圾、电池重量方差这三道例题。</p></div></div>
-</div>
+<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士总结，果蝇研究员愁眉苦脸，算盘宝兴高采烈的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="fly" data-mood="cry" data-img="fly_e21" data-face="right" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="robo" data-mood="happy" data-img="robo_e12" data-face="left" style="left:52%;height:56%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三句话。<br>① σ 未知的小样本平均：x̄ ± t(n − 1) × s/√n。<br>② 比较 t = (x̄ − μ₀) ÷ (s/√n) 与拒绝域。<br>③ 先确定拒绝域的方向（双侧、右侧、左侧）。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="cry" data-img="fly_e21" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>不是碰巧抓到大的……外来种的可能性很高。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" data-img="robo_e12" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>这次是我说对了吧？7.94cm！</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>接下来 3.3 中，我们将练习饮料容量、生活垃圾、电池重量方差这三道例题。</p></div></div>
+<div class="lc-hook"><div class="lc-tl">下一个故事预告</div><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e13" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>想用其他例子多练习。饮料、废弃物、电池……</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>下一篇的练习题中，你会选择 z、t、卡方检验来使用。</p></div></div></div></div>
 </section>
 <section class="level" id="kg">
 <div class="wrap">
@@ -513,7 +580,7 @@ for alpha in [0.01, 0.05, 0.10]:
 <div class="wrap">
   <h2>本体·文献包 — 带走本页的知识</h2>
   <section class="kpis" id="exk"></section>
-  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p><span id="exsay"></span></p></div></div>
+  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p><span id="exsay"></span></p></div></div>
   <h3>引用本页</h3>
   <div class="ctrl"><button class="chip ex-cf" data-f="txt" aria-pressed="true">普通文本</button><button class="chip ex-cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="chip ex-cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt" id="excopy">复制</button></div>
   <div class="citebox" id="excite"></div>
@@ -1098,10 +1165,10 @@ function pmfGeo(k,p){return Math.pow(1-p,k-1)*p;}
 function pmfNB(k,r,p){return k<r?0:Math.exp(lchoose(k-1,r-1)+r*Math.log(p)+(k-r)*Math.log(1-p));}
 
 fxInit();
-Duel({el:'#duelBox',scaleMax:6,digits:2,higherIsBetter:false,drawMargin:0.5,lesson:'t = 10.85면 p값이 1천만분의 1 수준이에요. 우연으로 보기는 어렵습니다',
+Duel({el:'#duelBox',scaleMax:6,digits:2,higherIsBetter:false,drawMargin:0.5,lesson:'t = 10.85 时 p 值约为千万分之一。很难认为是偶然。',
    run:function(){var d=[8.4,9.2,8.2,8.8,6.4,9.3,7.8,7.8,7.4,8.1,9.2,5.4,6.4,8.8], m=mean(d), se=sdev(d,1)/Math.sqrt(14), t=(m-4.5)/se, p=2*(1-tcdf(t,13)); p=Math.max(p,1e-12);
     var L=-Math.log10(p); return {fly:Math.abs(2-L),robo:Math.abs(7-L),say:'t = '+t.toFixed(2)+', p ≈ '+p.toExponential(1)+' （10 的 −'+L.toFixed(1)+'次方）。'};}});
 LabStart();
 })();
 </script>
-</body></html>
+<script src="../assets/lifecase/lc_sprites.js"></script><script src="../assets/lifecase/lifeanim.js"></script></body></html>

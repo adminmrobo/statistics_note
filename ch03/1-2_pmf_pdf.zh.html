@@ -43,8 +43,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="citation_title" content="概率质量函数与概率密度函数 — 骰子、1到6之间的数、均匀分布"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/20">
 <meta name="dc.title" content="概率质量函数与概率密度函数 — 骰子、1到6之间的数、均匀分布"><meta name="dc.creator" content="Ahn Sangsun"><meta name="dc.date" content="2026-11-20"><meta name="dc.language" content="ko">
 <meta name="dcterms.isPartOf" content="偶然的科学统计学 · 第3章 离散概率分布">
-<meta property="og:title" content="概率质量函数与概率密度函数 — 骰子、1到6之间的数、均匀分布"><meta property="og:description" content="偶然的科学统计学 1.2：概率质量函数（骰子）、连续随机变量中一点概率为0的原因、区间概率与概率密度函数、离散均匀分布与累积分布、连续均匀分布的PDF·CDF·均值·方差、R·Python实践"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch03/1-2_pmf_pdf.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch03/assets/og_1_2.png">
-<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch03/1-2_pmf_pdf.html">
+<meta property="og:title" content="概率质量函数与概率密度函数 — 骰子、1到6之间的数、均匀分布"><meta property="og:description" content="偶然的科学统计学 1.2：概率质量函数（骰子）、连续随机变量中一点概率为0的原因、区间概率与概率密度函数、离散均匀分布与累积分布、连续均匀分布的PDF·CDF·均值·方差、R·Python实践"><meta property="og:url" content="https://adminmrobo.github.io/statistics_note/ch03/1-2_pmf_pdf.zh.html"><meta property="og:image" content="https://adminmrobo.github.io/statistics_note/ch03/assets/og_1_2.png">
+<link rel="canonical" href="https://adminmrobo.github.io/statistics_note/ch03/1-2_pmf_pdf.zh.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>:root{
@@ -341,16 +341,15 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </style>
 
 
-<link rel="alternate" hreflang="ko" href="1-2_pmf_pdf.html"><link rel="alternate" hreflang="en" href="1-2_pmf_pdf.en.html"><link rel="alternate" hreflang="zh-CN" href="1-2_pmf_pdf.zh.html"><link rel="alternate" hreflang="ja" href="1-2_pmf_pdf.ja.html"><link rel="alternate" hreflang="uz" href="1-2_pmf_pdf.uz.html"><link rel="alternate" hreflang="ru" href="1-2_pmf_pdf.ru.html"><link rel="alternate" hreflang="vi" href="1-2_pmf_pdf.vi.html"><link rel="alternate" hreflang="x-default" href="1-2_pmf_pdf.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head><body>
+
+<link rel="stylesheet" href="../assets/lifecase/lifecase.css" id="lc-css"><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><link rel="alternate" hreflang="ko" href="1-2_pmf_pdf.html"><link rel="alternate" hreflang="en" href="1-2_pmf_pdf.en.html"><link rel="alternate" hreflang="zh-CN" href="1-2_pmf_pdf.zh.html"><link rel="alternate" hreflang="ja" href="1-2_pmf_pdf.ja.html"><link rel="alternate" hreflang="uz" href="1-2_pmf_pdf.uz.html"><link rel="alternate" hreflang="ru" href="1-2_pmf_pdf.ru.html"><link rel="alternate" hreflang="vi" href="1-2_pmf_pdf.vi.html"><link rel="alternate" hreflang="x-default" href="1-2_pmf_pdf.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="章节快速导航">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>离散概率分布 1.2</a>
-  <div class="links"><a href="#three">三行摘要</a><a href="#cast">登场人物</a><a href="#why">为什么</a><a href="#map">整体概览</a><a href="##lv1">① 概率质量函数</a><a href="##lv2">② 概率密度函数</a><a href="##lv3">③ 离散均匀分布</a><a href="##lv4">④ 连续均匀分布</a><a href="##lv5">⑤ 实践</a><a href="#duel">对决</a><a href="#sum">总结</a><a href="#outro">结语</a><a href="#kg">知识索引</a><a href="#export">导出</a></div>
+  <div class="links"><a href="#three">三句话总结</a><a href="#cast">登场人物</a><a href="#story">今日故事</a><a href="#why">为什么</a><a href="#map">大图景</a><a href="##lv1">① 概率质量函数</a><a href="##lv2">② 概率密度函数</a><a href="##lv3">③ 离散均匀分布</a><a href="##lv4">④ 连续均匀分布</a><a href="##lv5">⑤ 实操</a><a href="#duel">对决</a><a href="#dict">分布词典</a><a href="#concept">概念动画</a><a href="#life">生活案例</a><a href="#sum">总结</a><a href="#outro">片尾</a><a href="#kg">知识索引</a><a href="#export">资料包</a></div>
 </nav>
-<header class="cover" id="cover" role="img" aria-label="骰子与放有尺子的实验室黑板前的四个角色（替代封面）">
-  <div class="row"><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"></div>
-  <span class="cover-chip">偶然的科学统计学 · 第3章 离散概率分布 · 1.2</span>
+<header class="cover" id="cover" role="img" aria-label="概率质量函数与概率密度函数——点的概率与区间的面积——讲解团队、学员与助教的封面"><img class="cv" src="assets/cover_1-2_pmf_pdf.webp" alt="">
 </header>
 <header class="hero" id="top">
   <div class="wrap hero-grid">
@@ -361,7 +360,7 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
       <p class="lead">像骰子点数这样可数的值用<b>概率质量函数</b>为每个值给出概率。但1到6之间的实数这样无限多的值，每个点的概率都是0，因此必须用<b>区间的面积</b>来表示概率。计算该面积的函数就是<b>概率密度函数</b>，最简单的例子是<b>均匀分布</b>。</p>
       <section class="kpis" aria-label="数字概览"><div class="kpi g"><b>概率质量函数</b><span>骰子每个点数 1/6</span></div><div class="kpi a"><b>一点的概率 = 0</b><span>连续时用区间表示</span></div><div class="kpi m"><b>概率密度函数</b><span>面积即概率</span></div><div class="kpi b"><b>离散·连续均匀分布</b><span>所有值等可能</span></div><div class="kpi r"><b>R·Python实践</b><span>dunif, punif</span></div></section>
     </div>
-    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>从1到6之间的实数中任取一个，恰好取到5的概率是多少？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>我会逐步缩小区间，展示概率如何变化。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>0？那5绝对不会出现吗？</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>有6个数字，所以是1/6吧！</p></div></div></div></div>
+    <div class="hero-side"><div class="dialog"><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" data-img="doc_e09" alt="" aria-hidden="true"><div><b class="name">博士</b><p>从1到6之间的实数中任取一个，恰好取到5的概率是多少？</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>我会逐步缩小区间，展示概率如何变化。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" data-img="fly_e08" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>0？那5绝对不会出现吗？</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="coin" data-img="robo_e16" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>有6个数字，所以是1/6吧！</p></div></div></div></div>
   </div>
 </header>
 <section class="level" id="three">
@@ -373,14 +372,29 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 </section>
 <section class="level" id="cast">
 <div class="wrap">
-<h2>登场人物与本页用法</h2><div class="cast">
-    <div style="border-top-color:var(--c-doc)"><img data-who="doc" data-mood="front" data-img="doc_e08" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>实验室负责人，也是亲切的老师。带着大家逐行把例题算完。</p></div>
-    <div style="border-top-color:var(--c-asst)"><img data-who="asst" data-mood="smile" data-img="asst_e13" alt="" aria-hidden="true"><b style="color:var(--c-asst)">助手（Haru）</b><p>替看不懂公式的读者逐个符号发问，并负责汇报计算结果。</p></div>
-    <div style="border-top-color:var(--c-fly)"><img data-who="fly" data-mood="clip" data-img="fly_e10" alt="" aria-hidden="true"><b style="color:var(--c-fly)">果蝇研究员</b><p>持怀疑态度的一方。“真的是这样吗？点这个看看。”</p></div>
-    <div style="border-top-color:var(--c-robo)"><img data-who="robo" data-mood="smile" data-img="robo_e13" alt="" aria-hidden="true"><b style="color:var(--c-robo)">算盘宝</b><p>急于下结论的一方。像“AI给出的答案”一样，需要复核。</p></div>
-  </div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
+<h2>登场人物与本页用法</h2><div class="lc-castwrap">
+<div class="lc-grp"><h4>讲解的人 — 解说团队</h4><div class="lc-cast">
+<div class="lc-doc"><img class="lc-av" data-lc="doc_e08" alt="" aria-hidden="true"><b>博士</b><p>研究室负责人。负责原理与定理。一步步讲清“数字背后的理由”。</p></div>
+<div class="lc-robo"><img class="lc-av" data-lc="robo_e01" alt="" aria-hidden="true"><b>算盘宝</b><p>计算担当解说员。像算盘一样快速给出数字，但有时太急，会被复核。</p></div>
+<div class="lc-fly"><img class="lc-av" data-lc="fly_e08" alt="" aria-hidden="true"><b>果蝇研究员</b><p>反例担当解说员。用“真的是这样吗？”来指出陷阱与注意事项。</p></div></div></div>
+<div class="lc-grp"><h4>学习的人 — 学员</h4><div class="lc-cast">
+<div class="lc-asst"><img class="lc-av" data-lc="asst_e01" alt="" aria-hidden="true"><b>哈鲁</b><p>在街角咖啡店打工。从销售和客流数据里提出问题。</p></div>
+<div class="lc-sia"><img class="lc-av" data-lc="sia_e01" alt="" aria-hidden="true"><b>西娅</b><p>投资社团总务。对股票、币圈、民调数字很感兴趣。</p></div>
+<div class="lc-moa"><img class="lc-av" data-lc="moa_e01" alt="" aria-hidden="true"><b>茉雅</b><p>保健专业。带来医院、健康、工厂实验的数据。</p></div></div></div>
+<div class="lc-grp"><h4>帮忙的人 — 助教</h4><div class="lc-cast">
+<div class="lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><b>X1</b><p>资料收集担当。从问卷、公共数据、API 收集资料。</p></div>
+<div class="lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><b>X2</b><p>模拟担当。运行动态图表，展示数字如何变化。</p></div>
+<div class="lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><b>X3</b><p>复核担当。最后检查计算与结论是否正确，并找出陷阱。</p></div></div></div>
+</div><p class="note" style="margin-top:14px">点击或把鼠标悬停在黄色虚线下划线上，就会显示释义。右下角的小工具可以把下划线切换为<b>核心 → 全部 → 关闭</b>。橙色边框框是<b>例题</b>，蓝色线框是<b>解答</b>，绿色框是<b>答案</b>。</p>
 </div>
 </section>
+<section class="level lc-sec" id="story"><div class="wrap">
+<h2>今日故事——公交车站之谜——正好等 3 分钟的概率</h2>
+<p class="lc-place">📍 学校门口公交站,周五早晨</p>
+<div class="lc-scene"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e13" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>公交车每 10 分钟一班。我正好等 3 分钟的概率是多少?</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>0~10 分钟里等 3 分钟,所以是 1/10!10%!</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>正好 3.000…分钟?一直到小数点后都是 3 的概率是 0。</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>所以我们同时准备了骰子(可数的值)和公交等待时间(不可数的值)。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>可以数出来时,按每个值给概率(概率质量函数);无法数时,用区间的面积给概率(概率密度函数)。</p></div></div></div>
+<div class="lc-mission"><b>今日任务——用动态图表确认的 4 个现实案例</b><ol><li><a href="#life-1">骰子——离散均匀分布 1/6 如何显现</a> <span class="lc-tag">离散均匀 · PMF</span></li><li><a href="#life-2">公交等待时间——面积即概率</a> <span class="lc-tag">连续均匀 · PDF</span></li><li><a href="#life-3">2,000 名学生的身高——直方图如何变成密度曲线</a> <span class="lc-tag">PDF · 直方图</span></li><li><a href="#life-4">身高正好 170cm 的概率</a> <span class="lc-tag">连续 · 一点的概率</span></li></ol>
+<p>读完正文各步骤后，可在下方 <a href="#life">生活案例</a> 中直接看图表运动。可以播放、暂停、回放，也能拖动条形到想看的场景。</p></div>
+</div></section>
 <section class="level" id="why">
 <div class="wrap">
 <h2>为什么学这个主题</h2>
@@ -402,7 +416,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="prob"><div class="ph"><span class="k">例</span>掷一次骰子时</div><div class="pb"><p>设掷一次骰子所得的值为随机变量X，则概率质量函数为 f<sub>X</sub>(x) = 1/6（x = 1, 2, …, 6）。</p></div></div>
 <figure class="fig"><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;P(X = x) = 1/6&quot;, &quot;labels&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;], &quot;values&quot;: [0.1667, 0.1667, 0.1667, 0.1667, 0.1667, 0.1667], &quot;pct&quot;: true, &quot;max&quot;: 0.25, &quot;h&quot;: 220}' aria-label="P(X = x) = 1/6"></canvas></div><figcaption><b>[图1]</b> 骰子每个点数出现的概率</figcaption></figure>
 
-<div class="quiz" data-quiz="lv1"></div>
+<div class="lc-inline" id="anim-lv1"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>PMF——两个骰子之和的柱状图</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>把 36 种结果按和归类。</p></div></div></div><figure class="lc-fig"><canvas aria-label="PMF——两个骰子之和的柱状图"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "rvmap", "out": [["1+1", 2, null], ["1+2", 3, null], ["1+3", 4, null], ["1+4", 5, null], ["1+5", 6, null], ["1+6", 7, null], ["2+1", 3, null], ["2+2", 4, null], ["2+3", 5, null], ["2+4", 6, null], ["2+5", 7, null], ["2+6", 8, null], ["3+1", 4, null], ["3+2", 5, null], ["3+3", 6, null], ["3+4", 7, null], ["3+5", 8, null], ["3+6", 9, null], ["4+1", 5, null], ["4+2", 6, null], ["4+3", 7, null], ["4+4", 8, null], ["4+5", 9, null], ["4+6", 10, null], ["5+1", 6, null], ["5+2", 7, null], ["5+3", 8, null], ["5+4", 9, null], ["5+5", 10, null], ["5+6", 11, null], ["6+1", 7, null], ["6+2", 8, null], ["6+3", 9, null], ["6+4", 10, null], ["6+5", 11, null], ["6+6", 12, null]], "cols": 6, "omLabel": "36 种", "h": 320, "dur": 9000}</script></figure></div><p class="lc-take"><b>核心</b> 每个可数的值都有概率 = PMF。</p></div><div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
 
@@ -423,7 +440,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="steps"><div><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;U(1, 6)：高0.2 × 长5 = 1&quot;, &quot;labels&quot;: [&quot;1~2&quot;, &quot;2~3&quot;, &quot;3~4&quot;, &quot;4~5&quot;, &quot;5~6&quot;], &quot;values&quot;: [0.2, 0.2, 0.2, 0.2, 0.2], &quot;pct&quot;: true, &quot;max&quot;: 0.3, &quot;h&quot;: 210}' aria-label="U(1, 6)：高0.2 × 长5 = 1"></canvas></div></div><div><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;normal&quot;, &quot;title&quot;: &quot;N(0, 1)：−1.96 ~ 1.96 面积95%&quot;, &quot;x&quot;: [-4, 4], &quot;curves&quot;: [{&quot;mu&quot;: 0, &quot;sd&quot;: 1}], &quot;shade&quot;: {&quot;mu&quot;: 0, &quot;sd&quot;: 1, &quot;a&quot;: -1.96, &quot;b&quot;: 1.96}, &quot;marks&quot;: [[-1.96, &quot;−1.96&quot;], [1.96, &quot;1.96&quot;]], &quot;h&quot;: 210}' aria-label="N(0, 1)：−1.96 ~ 1.96 面积95%"></canvas></div></div></div><figcaption><b>[图4]</b> 概率密度函数：连续均匀分布（左）与标准正态分布（右）</figcaption></figure>
 <p>右图是均值0、方差1的<b>标准正态分布</b>。设所求的值为z，则z位于−1.96与1.96之间的概率为95%（第4章详述）。</p>
 
-<div class="quiz" data-quiz="lv2"></div>
+<div class="lc-inline" id="anim-lv2"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>PDF——区间变窄,面积趋于 0</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>在标准正态上分别涂出 [0, 1] → [0, 0.1] → [0, 0.01] 的面积。</p></div></div></div><figure class="lc-fig"><canvas aria-label="PDF——区间变窄,面积趋于 0"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "norm", "range": [-3.5, 3.5], "frames": [{"m": 0, "s": 1, "shade": {"m": "btw", "a": 0, "b": 1}}, {"m": 0, "s": 1, "shade": {"m": "btw", "a": 0, "b": 0.1}}, {"m": 0, "s": 1, "shade": {"m": "btw", "a": 0, "b": 0.01}}], "labels": ["宽 1", "宽 0.1", "宽 0.01"], "xl": "x", "h": 280}</script></figure></div><p class="lc-take"><b>核心</b> 连续情形下一点的概率为 0,区间的面积即为概率。</p></div><div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
 
@@ -436,7 +456,10 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <figure class="fig"><div class="steps"><div><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;PMF&quot;, &quot;labels&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;], &quot;values&quot;: [0.1667, 0.1667, 0.1667, 0.1667, 0.1667, 0.1667], &quot;pct&quot;: true, &quot;max&quot;: 0.25, &quot;h&quot;: 210}' aria-label="PMF"></canvas></div></div><div><div class="cwrap"><canvas class="fx" data-fx='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;CDF P(X ≤ x)&quot;, &quot;labels&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;], &quot;values&quot;: [0.1667, 0.3333, 0.5, 0.6667, 0.8333, 1], &quot;pct&quot;: true, &quot;max&quot;: 1.1, &quot;h&quot;: 210}' aria-label="CDF P(X ≤ x)"></canvas></div></div></div><figcaption><b>[图5]</b> 离散均匀分布的概率质量函数 · [图6] 累积分布函数（阶梯状）</figcaption></figure>
 <p><b>累积分布</b>表示随机变量不超过某值的概率。在离散均匀分布中，每个值跳升1/6，形成<b>阶梯</b>形状。</p>
 
-<div class="quiz" data-quiz="lv3"></div>
+<div class="lc-inline" id="anim-lv3"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>离散均匀——n 增大,柱子变矮</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>1~n 每个值概率相同,n = 2 → 4 → 6 → 10。</p></div></div></div><figure class="lc-fig"><canvas aria-label="离散均匀——n 增大,柱子变矮"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "dunif", "range": [1, 10], "frames": [{"a": 1, "b": 2}, {"a": 1, "b": 4}, {"a": 1, "b": 6}, {"a": 1, "b": 10}], "labels": ["n = 2", "n = 4", "n = 6", "n = 10"], "xl": "值", "ms": true, "h": 270}</script></figure></div><p class="lc-take"><b>核心</b> 离散均匀的均值 (n+1)/2,方差 (n²−1)/12。</p></div><div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
 
@@ -445,10 +468,13 @@ table.ttab td.hit{background:var(--amber);color:#fff;font-weight:700;outline:3px
 <div class="lvhead"><div class="hexno">4<small>连续均匀</small></div><div><h2>均匀分布 ② 连续均匀分布 U(a, b)</h2><p class="sub"><span class="lvtag g">分布：f(x) = 1/(b − a)</span><span class="lvtag">日常：公交发车间隔的等待时间</span></p></div></div>
 <p><b>连续均匀分布</b>（continuous uniform distribution）是在特定范围[a, b]内均匀出现的连续概率分布，记作U(a, b)。U(0, 1)称为<b>标准连续均匀分布</b>。（条件：0 &lt; a &lt; b &lt; ∞）</p>
 <div class="whymath"><div class="why"><h4>为什么用这种方法</h4><p><b>问题情境</b> — 想计算范围内任何位置等可能出现的值的概率。</p><p><b>解法</b> — 将密度取为恒定高度1/(b − a)，则总面积 = 高 × 长 = 1。</p><p class="easy"><b>简单来说</b> — 一个矩形。区间概率 = 区间长度 ÷ 总长度。</p></div>
-<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>请一次整理PDF、CDF、均值、方差。</p></div></div><table class="tb"><tr><th>项目</th><th>公式</th><th>U(0, 5)</th></tr><tr><td>概率密度函数</td><td>a ≤ x ≤ b时为1/(b − a)，范围外为0</td><td>0.2</td></tr><tr><td>累积分布函数</td><td>x &lt; a时为0，a ≤ x ≤ b时为(x − a)/(b − a)，x &gt; b时为1</td><td>F(3) = 0.6</td></tr><tr><td>期望值·中位数</td><td>(a + b)/2</td><td>2.5</td></tr><tr><td>方差</td><td>(b − a)²/12</td><td>25/12 ≈ 2.083</td></tr><tr><td>不对称程度</td><td>0</td><td>0</td></tr></table><p><b>用中学数学看</b> — 矩形面积与一次函数（CDF是斜率为1/(b − a)的直线）。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>CDF从0笔直上升到1的直线！</p></div></div></div></div>
+<div class="mq"><h4>不擅长数学公式的助手替大家提问</h4><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="ask" data-img="asst_e24" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>请一次整理PDF、CDF、均值、方差。</p></div></div><table class="tb"><tr><th>项目</th><th>公式</th><th>U(0, 5)</th></tr><tr><td>概率密度函数</td><td>a ≤ x ≤ b时为1/(b − a)，范围外为0</td><td>0.2</td></tr><tr><td>累积分布函数</td><td>x &lt; a时为0，a ≤ x ≤ b时为(x − a)/(b − a)，x &gt; b时为1</td><td>F(3) = 0.6</td></tr><tr><td>期望值·中位数</td><td>(a + b)/2</td><td>2.5</td></tr><tr><td>方差</td><td>(b − a)²/12</td><td>25/12 ≈ 2.083</td></tr><tr><td>不对称程度</td><td>0</td><td>0</td></tr></table><p><b>用中学数学看</b> — 矩形面积与一次函数（CDF是斜率为1/(b − a)的直线）。</p><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="got" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>CDF从0笔直上升到1的直线！</p></div></div></div></div>
 <figure class="fig"><div class="calc" data-calc="{&quot;f&quot;: &quot;var a=v.a, b=v.b; if(b&lt;=a) throw 0; var f=(v.x&gt;=a&amp;&amp;v.x&lt;=b)?1/(b-a):0, F=v.x&lt;a?0:v.x&gt;b?1:(v.x-a)/(b-a);\nreturn {rows:[[&#x27;밀도 f(x) (dunif)&#x27;,f.toFixed(4)],[&#x27;누적 F(x) (punif)&#x27;,F.toFixed(4)],[&#x27;평균&#x27;,((a+b)/2).toFixed(3)],[&#x27;분산&#x27;,((b-a)*(b-a)/12).toFixed(4)]],fx:{type:&#x27;bars&#x27;,title:&#x27;U(&#x27;+a+&#x27;, &#x27;+b+&#x27;) — 구간을 5등분한 밀도&#x27;,labels:[0,1,2,3,4].map(function(i){return (a+(b-a)*i/5).toFixed(1)+&#x27;~&#x27;;}),values:[0,1,2,3,4].map(function(){return 1/(b-a);}),max:1.5/(b-a),h:200},say:&#x27;밀도는 어디서나 &#x27;+(1/(b-a)).toFixed(3)+&#x27;이고, x 이하일 확률은 &#x27;+(F*100).toFixed(0)+&#x27;%예요.&#x27;};&quot;}"><h4>U(a, b) 计算器</h4><div class="ins"><label>a<input type="number" step="any" data-k="a" value="0"></label><label>b<input type="number" step="any" data-k="b" value="5"></label><label>x<input type="number" step="any" data-k="x" value="3"></label><button class="bt creset" type="button">恢复初始值</button></div><div class="cgrid"><div class="cout" aria-live="polite"></div><div class="cwrap"><canvas aria-label="U(a, b) 计算器"></canvas></div></div></div><figcaption><b>[图7]</b> 连续均匀分布的概率密度函数 · [图8] 累积分布函数</figcaption></figure>
 
-<div class="quiz" data-quiz="lv4"></div>
+<div class="lc-inline" id="anim-lv4"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>连续均匀——宽度变大,高度变低</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>U(0, b) 中 b = 1 → 2 → 4,面积始终为 1。</p></div></div></div><figure class="lc-fig"><canvas aria-label="连续均匀——宽度变大,高度变低"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "unif", "range": [-0.5, 4.5], "ymax": 1.15, "frames": [{"a": 0, "b": 1, "shade": {"m": "btw", "a": 0, "b": 0.5}}, {"a": 0, "b": 2, "shade": {"m": "btw", "a": 0, "b": 0.5}}, {"a": 0, "b": 4, "shade": {"m": "btw", "a": 0, "b": 0.5}}], "labels": ["U(0, 1)", "U(0, 2)", "U(0, 4)"], "xl": "值", "h": 270}</script></figure></div><p class="lc-take"><b>核心</b> 高度 = 1 / (b − a),面积 = 概率。</p></div><div class="quiz" data-quiz="lv4"></div>
 </div>
 </section>
 
@@ -493,15 +519,117 @@ x = list(range(0, 6))
 df3 = pd.DataFrame({&quot;x&quot;: x, &quot;prob&quot;: uniform.cdf(x, loc=0, scale=5)})
 plt.plot(df3[&quot;x&quot;], df3[&quot;prob&quot;]); plt.title(&quot;Uniform(0, 5) CDF&quot;); plt.ylabel(&quot;Cumulative Probability&quot;); plt.show()</code></pre></div></details>
 
-<div class="quiz" data-quiz="lv5"></div>
+<div class="lc-inline" id="anim-lv5"><div class="lc-ihead"><span class="lc-no lc-no-i">▶ 动态图</span><b>累积 runif 结果——平坦的直方图</b></div>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>累积 1,500 个随机数。虚线为理论密度 1/10。</p></div></div></div><figure class="lc-fig"><canvas aria-label="累积 runif 结果——平坦的直方图"></canvas><div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "unif", "a": 0, "b": 10}, "n": 1500, "bins": [0, 10, 20], "xl": "值", "pdf": {"kind": "unif", "a": 0, "b": 10, "label": "理论:高 0.1"}, "marks": false, "h": 280}</script></figure></div><p class="lc-take"><b>核心</b> 随机数生成的结果会趋近理论分布。</p></div><div class="quiz" data-quiz="lv5"></div>
 </div>
 </section>
 
 <section class="level" id="duel">
 <div class="wrap">
-<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 在U(1, 6)中取到2与4之间的数的概率是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与精确概率的差距（越小越胜）</span><span class="lvtag">实验室：矩形面积</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">在1到6之间均匀取一个实数。取到2以上4以下的概率是多少？</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："40%"</b><p>"区间长度2，总长度5。"</p><span class="lvtag">预测 0.40</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝："33%"</b><p>"整数2、3、4三个 / 共六个！"</p><span class="lvtag">预测 0.33</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">连续均匀分布的面积 (4 − 2)/(6 − 1)，平局区间 ±0.01。</p></div></div>
+<div class="lvhead"><div class="hexno gray">VS<small>对决</small></div><div><h2>对决 — 在U(1, 6)中取到2与4之间的数的概率是多少？</h2><p class="sub"><span class="lvtag g">判定标准：预测与精确概率的差距（越小越胜）</span><span class="lvtag">实验室：矩形面积</span></p></div></div><div class="duel" id="duelBox"><div class="duel-head"><div><img data-who="fly" data-mood="point" data-img="fly_e08" data-face="right" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">果蝇研究员</b></div></div><div class="vs">VS</div><div><img data-who="robo" data-mood="coin" data-img="robo_e16" data-face="left" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">算盘宝</b></div></div></div><p style="margin:12px 0 0">在1到6之间均匀取一个实数。取到2以上4以下的概率是多少？</p><div class="choices"><div class="cf"><b style="color:var(--c-fly)">果蝇："40%"</b><p>"区间长度2，总长度5。"</p><span class="lvtag">预测 0.40</span></div><div class="cr"><b style="color:var(--c-robo)">算盘宝："33%"</b><p>"整数2、3、4三个 / 共六个！"</p><span class="lvtag">预测 0.33</span></div></div><div class="guess"><span class="glabel">先猜一猜：</span><button class="bt" aria-pressed="false">我觉得果蝇会赢</button><button class="bt" aria-pressed="false">果蝇看起来会赢</button><button class="bt" aria-pressed="false">看起来会平手</button><span class="glabel gmsg" aria-live="polite"></span></div><button class="bt primary reveal">看结果</button><div class="after"><div class="bars" aria-live="polite"></div><div class="say asst" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_e12" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p></p></div></div><div class="say verdict" data-who="doc"><img class="who" data-who="doc" data-mood="judge" data-img="doc_e10" alt="" aria-hidden="true"><div><b class="name">博士</b><p></p></div></div><p class="note">连续均匀分布的面积 (4 − 2)/(6 − 1)，平局区间 ±0.01。</p></div></div>
 </div>
 </section>
+<section class="level lc-sec" id="dict"><div class="wrap">
+<h2>概率分布词典——本篇出现的分布</h2>
+<p class="lc-lead">每种分布都汇总了故事、公式、均值与方差、用途以及 Python 调用方式。图表展示参数变化时形状如何改变,紫色带为均值 ± 1 个标准差。21 种分布的关系图可在 <a href="https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html">概率分布词典</a>中查看。</p>
+<article class="lc-dcard" id="dict-discunif">
+<header><h3>离散均匀 <small>Discrete uniform</small></h3><code>DU{1, …, n}</code><span class="lc-tag">像骰子一样每个值概率相同</span></header>
+<p class="lc-dstory">n 个值各自的概率都是 1/n。是随机抽签和随机分配的基础。</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>取值范围</th><td>{1, …, n}</td></tr><tr><th>概率公式</th><td>P(X=k)=1/n</td></tr><tr><th>平均值</th><td>(n+1)/2</td></tr><tr><th>方差</th><td>(n²−1)/12</td></tr></table>
+<b class="lc-dsub">用在哪里</b><ul><li>抽签、随机分配</li><li>自助法中抽取索引</li><li>公平性检验的原假设</li></ul>
+<details><summary>用 Python(scipy)调用</summary><pre>X = stats.randint(1, 7)       # 1~6(终点 7 不包含)
+X.pmf(3), X.mean()             # 1/6, 3.5
+np.random.default_rng(0).integers(1, 7, size=10)</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="离散均匀分布形状随参数变化的动画"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "dunif", "range": [1, 10], "frames": [{"a": 1, "b": 2}, {"a": 1, "b": 4}, {"a": 1, "b": 6}, {"a": 1, "b": 10}], "labels": ["n = 2", "n = 4", "n = 6", "n = 10"], "xl": "值", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article><article class="lc-dcard" id="dict-uniform">
+<header><h3>均匀 <small>Uniform</small></h3><code>U(0, 1)</code><span class="lc-tag">所有随机数的起点</span></header>
+<p class="lc-dstory">0 到 1 之间处处等可能。把 U 代入 cdf 的反函数,就能得到任意分布的样本(逆变换抽样),是所有模拟的起点。</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>取值范围</th><td>(0, 1)</td></tr><tr><th>概率公式</th><td>f(x)=1</td></tr><tr><th>平均值</th><td>1/2</td></tr><tr><th>方差</th><td>1/12</td></tr></table>
+<b class="lc-dsub">用在哪里</b><ul><li>蒙特卡洛模拟</li><li>逆变换抽样(−ln U → 指数)</li><li>原假设下 p 值的分布</li><li>权重初始化(Xavier 均匀)、超参数随机搜索</li></ul>
+<details><summary>用 Python(scipy)调用</summary><pre>U = stats.uniform(loc=0, scale=1)     # 区间 [loc, loc+scale]
+u = U.rvs(5, random_state=0)
+-np.log(u) / 2.0                        # 指数(λ=2)随机数
+stats.norm.ppf(u)                       # 标准正态随机数</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="均匀分布形状随参数变化的动画"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "unif", "range": [-0.5, 4.5], "frames": [{"a": 0, "b": 1}, {"a": 0, "b": 2}, {"a": 0, "b": 4}], "labels": ["U(0, 1)", "U(0, 2)", "U(0, 4)"], "xl": "值", "h": 260, "ms": true, "dur": 8000, "ymax": 1.15}</script></figure></div></article><article class="lc-dcard" id="dict-exponential">
+<header><h3>指数 <small>Exponential</small></h3><code>Exp(λ)</code><span class="lc-tag">到下一次事件的等待时间</span></header>
+<p class="lc-dstory">泊松过程中等待下一次事件发生的时间。已经等过的时间不影响之后要等的时间(无记忆性)。</p>
+<div class="lc-dgrid"><div><table class="lc-dtab"><tr><th>取值范围</th><td>[0, ∞)</td></tr><tr><th>概率公式</th><td>f(x)=λe^(−λx)</td></tr><tr><th>平均值</th><td>1/λ</td></tr><tr><th>方差</th><td>1/λ²</td></tr></table>
+<b class="lc-dsub">用在哪里</b><ul><li>顾客到达间隔、排队论</li><li>故障率恒定的零件寿命</li><li>生存分析的基本模型</li></ul>
+<details><summary>用 Python(scipy)调用</summary><pre>lam = 2.0
+X = stats.expon(scale=1/lam)      # 不是 rate,是 scale=1/λ
+X.mean(), X.sf(1.0)               # 0.5, e^(−2)
+loc, scale = stats.expon.fit(gaps, floc=0)
+1/scale                           # λ 的估计 = 1/样本均值</pre></details></div>
+<figure class="lc-fig"><canvas aria-label="指数分布形状随参数变化的动画"></canvas><div class="lc-beat"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div><div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "expr", "range": [0, 5], "frames": [{"l": 0.5}, {"l": 1}, {"l": 2}, {"l": 3}], "labels": ["λ = 0.5", "λ = 1", "λ = 2", "λ = 3"], "xl": "等待时间", "h": 260, "ms": true, "dur": 8000}</script></figure></div></article></div></section><section class="level lc-sec" id="concept"><div class="wrap">
+<h2>核心概念动画 — 从头到尾观看过程</h2>
+<p class="lc-lead">把公式背后的过程展开成场景。步骤名称会随图表变化而出现，拖动条形可回到任意步骤。</p>
+<article class="lcase" id="concept-1">
+<header><span class="lc-no lc-no-c">概念 1</span><h3>离散均匀→连续均匀:刻度变细密时</h3><span class="lc-tag">离散与连续的桥梁</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>PMF 的柱子与 PDF 的曲线是两个不同的世界吗?</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>先从 1~n 中选一个再除以 n 得到一个值。把 n = 5 → 20 → 100 增大,每次抽 2,000 个。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>从 1~n 中选一个再除以 n,n 越大刻度越细,就会变成 0~1 的连续均匀。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>单个柱子的高度(概率)会趋于 0,但所有柱子的面积之和始终为 1。所以在连续情形下要用面积来说明。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="离散均匀→连续均匀:刻度变细密时 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "series": [{"d": {"t": "list", "v": [0.2, 0.4, 0.6, 0.8, 1.0]}, "n": 2000, "label": "n = 5", "col": "#c93a3a"}, {"d": {"t": "list", "v": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25, 0.26, 0.27, 0.28, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4, 0.41, 0.42, 0.43, 0.44, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.57, 0.58, 0.59, 0.6, 0.61, 0.62, 0.63, 0.64, 0.65, 0.66, 0.67, 0.68, 0.69, 0.7, 0.71, 0.72, 0.73, 0.74, 0.75, 0.76, 0.77, 0.78, 0.79, 0.8, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88, 0.89, 0.9, 0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1.0]}, "n": 2000, "label": "n = 100", "col": "#2a63c9"}], "bins": [0, 1, 40], "xl": "值 (X ÷ n)", "marks": false, "h": 320, "beats": [[0, "红色:只集中在五个值上"], [0.6, "蓝色:在 0~1 上均匀分布,密度平坦"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 离散的刻度变细密就成了连续分布。从那一刻起,概率就是面积。</p>
+</article><article class="lcase" id="concept-2">
+<header><span class="lc-no lc-no-c">概念 2</span><h3>把标准正态值平方后相加——就得到卡方</h3><span class="lc-tag">分布是如何产生的</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>你说分布不是凭空出现的,而是彼此生成的?</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>抽 3 个标准正态值,平方后相加,重复 1,500 次并累积。黄线为卡方(3)密度。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>抽 ν 个标准正态值,各自平方后相加就是卡方。由于是平方,不会出现负数,并向右拉长。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>均值正好等于自由度 3!</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="把标准正态值平方后相加——就得到卡方 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "chisq", "k": 3}, "n": 1500, "bins": [0, 15, 40], "xl": "Z₁² + Z₂² + Z₃²", "pdf": {"kind": "chi", "df": 3, "label": "卡方(3)密度"}, "marks": ["mean"], "h": 320, "beats": [[0, "一个个累积"], [0.8, "直方图贴合黄色曲线"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 密度曲线是“无限累积的直方图的轮廓”。卡方由 Z² 的和构成。</p>
+</article></div></section>
+<section class="level lc-sec" id="life"><div class="wrap">
+<h2>实际生活动画案例 — 用动态图表观看</h2>
+<p class="lc-lead">学员提问后，助教准备资料，解说团队（博士、算盘宝、果蝇研究员）进行讲解。图表在进入视野时会自动播放，也能用下方的条形前后切换场景。数字仅为说明用的示例值。</p>
+<article class="lcase" id="life-1">
+<header><span class="lc-no">案例 1</span><h3>骰子——离散均匀分布 1/6 如何显现</h3><span class="lc-tag">离散均匀 · PMF</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>说每个点数都是 1/6,可实际掷出来却参差不齐。</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>依次展示掷 12 次、60 次、600 次、6,000 次的比例,以及理论值 16.7%。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>离散均匀分布的概率质量函数 P(X = x) = 1/6。每一根柱子都是一个概率。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>把所有柱子加起来总是 1(100%),这是 PMF 的规则。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="骰子——离散均匀分布 1/6 如何显现 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "bars", "cats": ["1", "2", "3", "4", "5", "6"], "frames": [[16.7, 16.7, 8.3, 8.3, 41.7, 8.3], [13.3, 18.3, 10.0, 21.7, 20.0, 16.7], [16.8, 14.8, 16.7, 16.3, 19.5, 15.8], [16.6, 16.4, 17.7, 16.8, 16.4, 16.1], [16.7, 16.7, 16.7, 16.7, 16.7, 16.7]], "labels": ["12 次", "60 次", "600 次", "6,000 次", "理论值 1/6"], "unit": "%", "suf": "%", "dg": 1, "ymax": 40, "beats": [[0, "12 次:参差不齐"], [0.6, "6,000 次:都接近 16.7%"], [0.9, "理论值:恰好 1/6"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 可数的值按每个值给概率(PMF)。柱子高度之和为 1。</p>
+</article><article class="lcase" id="life-2">
+<header><span class="lc-no">案例 2</span><h3>公交等待时间——面积即概率</h3><span class="lc-tag">连续均匀 · PDF</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-asst"><img class="lc-av" data-lc="asst_e09" alt="" aria-hidden="true"><div><b class="lc-name">哈鲁<small>学员</small></b><p>那 2 分钟到 4 分钟之间来车的概率呢?</p></div></div><div class="lc-say lc-x3"><img class="lc-av" data-lc="x3_e13" alt="" aria-hidden="true"><div><b class="lc-name">X3<small>助教</small></b><p>等待时间 U(0, 10) 的密度是高为 1/10 的矩形。改变涂色区间看看。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>P(2 ≤ X ≤ 4) = (4 − 2) × 1/10 = 0.2。概率是面积而不是密度的高度。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>区间越窄,面积也越接近 0!</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="公交等待时间——面积即概率 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "unif", "range": [-1, 11], "ymax": 0.14, "frames": [{"a": 0, "b": 10, "shade": {"m": "btw", "a": 2, "b": 4}}, {"a": 0, "b": 10, "shade": {"m": "btw", "a": 2.9, "b": 3.1}}, {"a": 0, "b": 10, "shade": {"m": "btw", "a": 2.995, "b": 3.005}}], "labels": ["2 分钟 ~ 4 分钟", "2.9 分钟 ~ 3.1 分钟", "2.995 分钟 ~ 3.005 分钟"], "xl": "等待时间(分钟)", "beats": [[0, "2~4 分钟:面积 0.2"], [0.45, "2.9~3.1 分钟:0.02"], [0.85, "区间缩为一点时,面积 → 0"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 连续随机变量用区间的面积给概率。一点的概率为 0。</p>
+</article><article class="lcase" id="life-3">
+<header><span class="lc-no">案例 3</span><h3>2,000 名学生的身高——直方图如何变成密度曲线</h3><span class="lc-tag">PDF · 直方图</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-moa"><img class="lc-av" data-lc="moa_e09" alt="" aria-hidden="true"><div><b class="lc-name">茉雅<small>学员</small></b><p>直方图和概率密度函数是什么关系?</p></div></div><div class="lc-say lc-x1"><img class="lc-av" data-lc="x1_e13" alt="" aria-hidden="true"><div><b class="lc-name">X1<small>助教</small></b><p>像体检数据那样,模拟 2,000 名学生的身高,逐个累积。</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>数据越多、区间划分越细,直方图的顶线就会趋于平滑曲线(密度函数)。</p></div></div><div class="lc-say lc-fly"><img class="lc-av" data-lc="fly_e07" alt="" aria-hidden="true"><div><b class="lc-name">果蝇研究员<small>解说</small></b><p>纵轴从“频数”改为“频数 ÷(总数 × 区间宽度)”,面积之和就是 1。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="2,000 名学生的身高——直方图如何变成密度曲线 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "hist", "d": {"t": "norm", "m": 170, "s": 6}, "n": 2000, "bins": [150, 190, 40], "xl": "身高(cm)", "dg": 1, "beats": [[0, "身高一个个累积"], [0.6, "钟形越来越清晰"], [0.85, "这条光滑的顶线就是概率密度函数"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 概率密度函数是“数据无限多时直方图的顶线”。</p>
+</article><article class="lcase" id="life-4">
+<header><span class="lc-no">案例 4</span><h3>身高正好 170cm 的概率</h3><span class="lc-tag">连续 · 一点的概率</span></header>
+<div class="lc-body"><div class="lc-talk"><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e09" alt="" aria-hidden="true"><div><b class="lc-name">西娅<small>学员</small></b><p>朋友说身高“正好 170cm”。这个概率是多少?</p></div></div><div class="lc-say lc-x2"><img class="lc-av" data-lc="x2_e13" alt="" aria-hidden="true"><div><b class="lc-name">X2<small>助教</small></b><p>在均值 170、标准差 6 的正态分布中,把 170 附近的区间逐渐缩小。</p></div></div><div class="lc-say lc-robo"><img class="lc-av" data-lc="robo_e07" alt="" aria-hidden="true"><div><b class="lc-name">算盘宝<small>解说</small></b><p>最常见的身高,所以概率应该最高吧!</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>密度虽然最高,但区间宽度为 0 时面积也为 0。所以要用“170 ± 0.5cm”这样的区间来说。</p></div></div></div>
+<figure class="lc-fig"><canvas aria-label="身高正好 170cm 的概率 动画图表"></canvas>
+<div class="lc-beat" aria-live="polite"></div>
+<div class="lc-ctrl"><button type="button" class="bt lc-play">▶ 播放</button><button type="button" class="bt lc-re">↺ 从头开始</button><input type="range" class="lc-sl" min="0" max="1000" value="0" aria-label="场景切换"></div>
+<div class="lc-read"></div>
+<script type="application/json">{"type": "curve", "kind": "norm", "range": [150, 190], "frames": [{"m": 170, "s": 6, "shade": {"m": "btw", "a": 165, "b": 175}}, {"m": 170, "s": 6, "shade": {"m": "btw", "a": 169.5, "b": 170.5}}, {"m": 170, "s": 6, "shade": {"m": "btw", "a": 169.95, "b": 170.05}}], "labels": ["165 ~ 175cm", "169.5 ~ 170.5cm", "169.95 ~ 170.05cm"], "xl": "身高(cm)", "beats": [[0, "±5cm:约 59.5%"], [0.45, "±0.5cm:约 6.6%"], [0.85, "±0.05cm:0.7% → 还在继续变小"]]}</script></figure></div>
+<p class="lc-take"><b>一句话总结</b> 连续数据中“恰好某一个值”的概率为 0,概率总是用区间来询问。</p>
+</article>
+</div></section>
 <section class="level" id="sum">
 <div class="wrap">
 <h2>总结——何时用什么</h2>
@@ -511,8 +639,8 @@ plt.plot(df3[&quot;x&quot;], df3[&quot;prob&quot;]); plt.title(&quot;Uniform(0, 
 </section>
 <section class="level" id="outro">
 <div class="wrap">
-<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士在整理，算盘宝叹气，果蝇研究员抱臂的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="robo" data-mood="sigh" data-img="robo_e20" data-face="left" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" data-img="fly_e16" data-face="right" style="left:52%;height:54%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三行总结。<br>① 离散用PMF（每个值有概率），连续用PDF（面积即概率）。<br>② 连续时一点的概率为0，因此用区间表示。<br>③ 均匀分布：密度 1/(b − a)，均值 (a + b)/2，方差 (b − a)²/12。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="sigh" data-img="robo_e20" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>我说有6个数字所以是1/6……但实数是没有尽头的啊。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" data-img="fly_e16" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>概率为0并不代表"绝对不会出现"。因为是连续的，所以才这样。</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p>下一章第4章，我们将从最著名的PDF——正态分布开始学习推断。</p></div></div>
-</div>
+<h2>结语</h2><div class="outro-stage" role="img" aria-label="博士在整理，算盘宝叹气，果蝇研究员抱臂的场景"><img data-who="doc" data-mood="magic" data-img="doc_e16" style="left:3%" alt="" aria-hidden="true"><img data-who="robo" data-mood="sigh" data-img="robo_e20" data-face="left" style="left:27%;height:58%" alt="" aria-hidden="true"><img data-who="fly" data-mood="arms" data-img="fly_e16" data-face="right" style="left:52%;height:54%" alt="" aria-hidden="true"><img data-who="asst" data-mood="spark" data-img="asst_e01" style="right:3%" alt="" aria-hidden="true"></div><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="magic" data-img="doc_e16" alt="" aria-hidden="true"><div><b class="name">博士</b><p>今天的三行总结。<br>① 离散用PMF（每个值有概率），连续用PDF（面积即概率）。<br>② 连续时一点的概率为0，因此用区间表示。<br>③ 均匀分布：密度 1/(b − a)，均值 (a + b)/2，方差 (b − a)²/12。</p></div></div><div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="sigh" data-img="robo_e20" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>我说有6个数字所以是1/6……但实数是没有尽头的啊。</p></div></div><div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="arms" data-img="fly_e16" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>概率为0并不代表"绝对不会出现"。因为是连续的，所以才这样。</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="spark" data-img="asst_e01" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p>下一章第4章，我们将从最著名的PDF——正态分布开始学习推断。</p></div></div>
+<div class="lc-hook"><div class="lc-tl">下一个故事预告</div><div class="lc-say lc-sia"><img class="lc-av" data-lc="sia_e13" alt="" aria-hidden="true"><div><b class="lc-name">西娅<small>学员</small></b><p>用样本估计总体均值是什么时候学?</p></div></div><div class="lc-say lc-doc"><img class="lc-av" data-lc="doc_e07" alt="" aria-hidden="true"><div><b class="lc-name">博士<small>解说</small></b><p>第 4 章“统计推断”中会学。今天学的“面积 = 概率”正是置信区间的基础。</p></div></div></div></div>
 </section>
 <section class="level" id="kg">
 <div class="wrap">
@@ -535,7 +663,7 @@ plt.plot(df3[&quot;x&quot;], df3[&quot;prob&quot;]); plt.title(&quot;Uniform(0, 
 <div class="wrap">
   <h2>本体·文献包 — 带走本页的知识</h2>
   <section class="kpis" id="exk"></section>
-  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">助手（Haru）</b><p><span id="exsay"></span></p></div></div>
+  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="report" data-img="asst_e07" alt="" aria-hidden="true"><div><b class="name">哈鲁</b><p><span id="exsay"></span></p></div></div>
   <h3>引用本页</h3>
   <div class="ctrl"><button class="chip ex-cf" data-f="txt" aria-pressed="true">普通文本</button><button class="chip ex-cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="chip ex-cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt" id="excopy">复制</button></div>
   <div class="citebox" id="excite"></div>
@@ -1125,4 +1253,4 @@ Duel({el:'#duelBox',scaleMax:0.2,digits:2,higherIsBetter:false,drawMargin:0.01,l
 LabStart();
 })();
 </script>
-</body></html>
+<script src="../assets/lifecase/lc_sprites.js"></script><script src="../assets/lifecase/lifeanim.js"></script></body></html>
